@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Menu · Ndalem Kemetiran Malioboro</title>
+<meta property="og:title" content="Menu · Ndalem Kemetiran Malioboro">
+<meta property="og:description" content="Pilih menu sarapan atau makan malam Anda.">
+<style>
+  body { margin: 0; background: #FBF7F2; color: #2B1B1F; font: 16px -apple-system, Segoe UI, Roboto, sans-serif; text-align: center; padding: 80px 24px; }
+  h1 { font: 400 24px Georgia, serif; }
+  a { display: inline-block; margin-top: 18px; background: #6E1D3D; color: #fff; padding: 14px 22px; border-radius: 12px; font-weight: 700; text-decoration: none; }
+</style>
+</head>
+<body>
+<h1>Ndalem Kemetiran Malioboro</h1>
+<p id="msg">Membuka menu…</p>
+<a id="go" href="#" hidden>Buka Menu</a>
+<script>
+// Paste your NK Guest Menu Web app URL (ends in /exec) between the quotes.
+var GUEST_PAGE = 'https://script.google.com/macros/s/AKfycbwftq95sx4bmxs6dLOnjjWl-tirJxVnSoFfSzcF3IaT1kKYIfdMRm9wpcMrCDRk093C/exec';
+
+var t = new URLSearchParams(location.search).get('t') || '';
+if (/^[a-f0-9]{32}$/.test(t) && /\/exec$/.test(GUEST_PAGE)) {
+  var url = GUEST_PAGE + '?t=' + t, a = document.getElementById('go');
+  a.href = url; a.hidden = false;
+  location.replace(url);
+} else {
+  document.getElementById('msg').textContent = 'Link ini tidak berlaku. Silakan hubungi resepsionis.';
+}
+</script>
+</body>
+</html>
