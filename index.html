@@ -1,35 +1,301 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Menu · Ndalem Kemetiran Malioboro</title>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<meta name="referrer" content="no-referrer">
-<title>Menu · Ndalem Kemetiran Malioboro</title>
-<meta property="og:title" content="Menu · Ndalem Kemetiran Malioboro">
-<meta property="og:description" content="Pilih menu sarapan atau makan malam Anda.">
+<meta name="theme-color" content="#6E1D3D">
 <style>
-  body { margin: 0; background: #FBF7F2; color: #2B1B1F; font: 16px -apple-system, Segoe UI, Roboto, sans-serif; text-align: center; padding: 80px 24px; }
-  h1 { font: 400 24px Georgia, serif; }
-  a { display: inline-block; margin-top: 18px; background: #6E1D3D; color: #fff; padding: 14px 22px; border-radius: 12px; font-weight: 700; text-decoration: none; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #EDE7DF; color: #2B1B1F; font: 15px -apple-system, Segoe UI, Roboto, sans-serif; padding: 12px 16px 28px; }
+  #app { max-width: 460px; margin: 0 auto; background: #FBF7F2; border-radius: 22px; padding: 18px 14px; display: grid; gap: 11px; }
+  .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .t { font: 400 23px Georgia, serif; } .s { color: #7A6A62; font-size: 13.5px; }
+  .lang { display: flex; border: 1.5px solid #E4D9CC; border-radius: 9px; overflow: hidden; flex: 0 0 auto; }
+  .lang button { border: 0; background: #fff; padding: 6px 10px; font-weight: 800; font-size: 12px; color: #7A6A62; }
+  .lang button.on { background: #6E1D3D; color: #fff; }
+  .cat { font-size: 11px; font-weight: 800; letter-spacing: 1.5px; color: #7A6A62; margin-top: 4px; }
+  button, a.btn { font: inherit; cursor: pointer; color: inherit; }
+  .g { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: start; }
+  .it { background: #fff; border: 2px solid transparent; border-radius: 12px; overflow: hidden; text-align: left; font-weight: 700; cursor: pointer; }
+  .it.on { border-color: #6E1D3D; } .it img, .it .no { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: grid; place-items: center; background: #EFE7DC; color: #C9B8A6; font: 700 30px Georgia, serif; }
+  .it span { display: block; padding: 6px 8px 8px; font-size: 13.5px; }
+  .vs { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 6px 8px; } .vs b { flex: 1; text-align: center; border: 1.5px solid #E4D9CC; border-radius: 8px; padding: 7px 4px; font-size: 12.5px; }
+  .vs b.on, .chip.on, .sl button.on { background: #6E1D3D; color: #fff; border-color: #6E1D3D; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { background: #fff; border: 1.5px solid #E4D9CC; border-radius: 10px; padding: 9px 12px; font-weight: 700; }
+  .btn { display: block; width: 100%; background: #6E1D3D; color: #fff; border: 0; border-radius: 13px; padding: 15px; text-align: center; font-weight: 800; text-decoration: none; }
+  .btn.ghost { background: #fff; color: #6E1D3D; border: 1.5px solid #6E1D3D; } .btn.wa { background: #1FA855; }
+  .btn:disabled { opacity: .35; cursor: default; }
+  .big { width: 100%; background: #fff; border: 1.5px solid #E4D9CC; border-radius: 15px; padding: 18px; font-weight: 800; font-size: 18px; text-align: left; }
+  .big small { display: block; font-weight: 500; font-size: 13px; color: #7A6A62; margin-top: 4px; }
+  .big.done { background: #F2EEF8; border-color: #D9CFEA; cursor: default; }
+  .sl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .sl button { background: #fff; border: 1.5px solid #E4D9CC; border-radius: 10px; padding: 11px 0; font-weight: 700; }
+  .sl button:disabled { color: #C9B8A6; cursor: default; }
+  .box { background: #fff; border-radius: 14px; padding: 13px; line-height: 1.7; }
+  .warn { background: #FFF1D6; color: #5C3D00; border-radius: 12px; padding: 12px 13px; font-weight: 700; }
+  .skip { background: none; border: 0; color: #7A6A62; text-decoration: underline; padding: 4px; }
+  input.free { width: 100%; font: inherit; padding: 11px 12px; border-radius: 10px; border: 1.5px solid #E4D9CC; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #2B1B1F; color: #fff; padding: 12px 18px; border-radius: 12px; font-weight: 600; max-width: 90vw; }
+  .ok { font-size: 46px; color: #1FA855; text-align: center; }
+  .load { text-align: center; color: #7A6A62; padding: 40px 0; }
 </style>
 </head>
 <body>
-<h1>Ndalem Kemetiran Malioboro</h1>
-<p id="msg">Membuka menu…</p>
-<a id="go" href="#" hidden>Buka Menu</a>
+<script>window.NK_API = "https://script.google.com/macros/s/AKfycbwftq95sx4bmxs6dLOnjjWl-tirJxVnSoFfSzcF3IaT1kKYIfdMRm9wpcMrCDRk093C/exec"; window.NK_PHOTOS = {"1":"photos/1.jpg","2":"photos/2.jpg","3":"photos/3.jpg","4":"photos/4.jpg","5":"photos/5.jpg","6":"photos/6.jpg","7":"photos/7.jpg","8":"photos/8.jpg","A":"photos/A.jpg","B":"photos/B.jpg"};</script>
+<div id="app"><div class="load">Memuat menu…</div></div>
 <script>
-// Paste your NK Guest Menu Web app URL (ends in /exec) between the quotes.
-var GUEST_PAGE = 'https://script.google.com/macros/s/AKfycbwftq95sx4bmxs6dLOnjjWl-tirJxVnSoFfSzcF3IaT1kKYIfdMRm9wpcMrCDRk093C/exec';
-
-var t = new URLSearchParams(location.search).get('t') || '';
-if (/^[a-f0-9]{32}$/.test(t) && /\/exec$/.test(GUEST_PAGE)) {
-  var url = GUEST_PAGE + '?t=' + t, a = document.getElementById('go');
-  a.href = url; a.hidden = false;
-  location.replace(url);
-} else {
-  document.getElementById('msg').textContent = 'Link ini tidak berlaku. Silakan hubungi resepsionis.';
+const T = {
+    id: { hi: 'Selamat datang', pick: 'Pilih menu Anda', bf: 'Sarapan', din: 'Makan Malam', bfBefore: 'pilih sebelum', change: 'Ubah Sarapan',
+        replaces: 'Menggantikan sarapan', ordered: 'Makan malam sudah dipesan', closed: 'Pilihan menu sudah ditutup. Silakan hubungi resepsionis.',
+        guest: 'Tamu', of: 'dari', one: 'pilih 1 makanan & 1 minuman', notes: 'Catatan', own: 'Tulis sendiri…', next: 'Lanjut', back: 'Kembali',
+        skipG: 'tidak ikut', when: 'Jam berapa dan di mana?', time: 'JAM', place: 'LOKASI', room: 'Diantar ke kamar', down: 'Makan di bawah',
+        confirm: 'Konfirmasi', sure: 'Yakin pesan makan malam?', sureWarn: 'Makan malam menggantikan sarapan {d} dan tidak bisa diubah.',
+        yes: 'Ya, Pesan Makan Malam', thanks: 'Terima kasih', saved: 'Pesanan Anda sudah tersimpan.', send: 'Kirim Pesan ke Ndalem Kemetiran',
+        sendHint: 'Ketuk untuk memberi tahu kami lewat WhatsApp.', home: 'Kembali ke Menu', lead: 'Pesan minimal 30 menit sebelumnya',
+        needFood: 'Pilih 1 makanan', needDrink: 'Pilih 1 minuman', needOpt: 'Pilih {o} untuk {n}', or: ' atau ', needTime: 'Pilih jam', needPlace: 'Pilih lokasi',
+        needBoth: 'Pilih jam dan lokasi', before: 'Sebelumnya', invalid: 'Link ini tidak berlaku. Silakan hubungi resepsionis.',
+        expired: 'Link ini sudah tidak berlaku. Terima kasih sudah menginap bersama kami.', error: 'Tidak bisa memuat. Periksa internet, lalu coba lagi.',
+        busy: 'Sedang sibuk, coba lagi sebentar.', closedNow: 'Waktu memilih sudah lewat. Silakan hubungi resepsionis.', retry: 'Coba Lagi',
+        msgBf: 'Hi Ndalem Kemetiran, saya {g} sudah {v} menu sarapan untuk {d} jam {t}.', msgDin: 'Hi Ndalem Kemetiran, saya {g} sudah memilih menu makan malam untuk {d} jam {t}.',
+        chose: 'memilih', changed: 'mengubah', pax: 'orang',
+        later: 'Hari berikutnya', moreDay: 'Pilih juga untuk {d}', optional: 'Tidak wajib. Bisa dipilih nanti lewat link yang sama.' },
+    en: { hi: 'Welcome', pick: 'Choose your meal', bf: 'Breakfast', din: 'Dinner', bfBefore: 'choose before', change: 'Change Breakfast',
+        replaces: 'Replaces breakfast on', ordered: 'Dinner is ordered', closed: 'Menu choice is closed. Please contact reception.',
+        guest: 'Guest', of: 'of', one: 'choose 1 food & 1 drink', notes: 'Notes', own: 'Write your own…', next: 'Next', back: 'Back',
+        skipG: 'will not eat', when: 'What time and where?', time: 'TIME', place: 'PLACE', room: 'Delivered to your room', down: 'At the café downstairs',
+        confirm: 'Confirm', sure: 'Order this dinner?', sureWarn: 'Dinner replaces breakfast on {d} and cannot be changed.',
+        yes: 'Yes, Order Dinner', thanks: 'Thank you', saved: 'Your order is saved.', send: 'Message Ndalem Kemetiran',
+        sendHint: 'Tap to let us know on WhatsApp.', home: 'Back to Menu', lead: 'Order at least 30 minutes ahead',
+        needFood: 'Choose 1 food', needDrink: 'Choose 1 drink', needOpt: 'Choose {o} for {n}', or: ' or ', needTime: 'Choose a time', needPlace: 'Choose a place',
+        needBoth: 'Choose a time and a place', before: 'Before', invalid: 'This link is not valid. Please contact reception.',
+        expired: 'This link has ended. Thank you for staying with us.', error: 'Could not load. Check your internet, then try again.',
+        busy: 'Busy, please try again in a moment.', closedNow: 'The time to choose has passed. Please contact reception.', retry: 'Try Again',
+        msgBf: 'Hi Ndalem Kemetiran, I am {g} and I have {v} my breakfast for {d} at {t}.', msgDin: 'Hi Ndalem Kemetiran, I am {g} and I have chosen my dinner for {d} at {t}.',
+        chose: 'chosen', changed: 'changed', pax: 'people',
+        later: 'Next day', moreDay: 'Also choose for {d}', optional: 'Optional. You can choose later with the same link.' }
+};
+const DAYS = { id: ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'], en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] };
+const MON = { id: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'], en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] };
+const DRINK = /bever|drink|minum/i;
+let TOKEN = '', G = null, P = {}, lang = 'id', loadedAt = 0, S = null;
+const t = k => T[lang][k];
+const fill = (s, o) => s.replace(/\{(\w)\}/g, (_, k) => o[k]);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const day = iso => { const [y, m, d] = iso.split('-').map(Number), w = new Date(Date.UTC(y, m - 1, d)).getUTCDay(); return DAYS[lang][w] + ', ' + d + ' ' + MON[lang][m - 1]; };
+const mins = x => Number(x.slice(0, 2)) * 60 + Number(x.slice(3, 5));
+const nowMin = () => G.nowMin + Math.floor((Date.now() - loadedAt) / 60000);
+const item = c => G.menu.items.find(i => i.code === c) || { code: c, name: c, cat: '', variants: [] };
+const name = (c, v) => item(c).name + (v ? ' ' + v : '');
+const API = window.NK_API || '';
+const run = (fn, ...a) => {
+    if (!API)
+        return new Promise((ok, no) => google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](...a));
+    if (fn === 'getPhotos')
+        return Promise.resolve(window.NK_PHOTOS || {});
+    const req = fn === 'saveGuest' ? fetch(API, { method: 'POST', body: JSON.stringify({ a: 'save', t: a[0], input: a[1] }) })
+        : fetch(API + '?a=get&t=' + encodeURIComponent(a[0]));
+    return req.then(r => { if (!r.ok)
+        throw new Error('http ' + r.status); return r.json(); });
+};
+function toast(m) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = m; document.body.appendChild(d); setTimeout(() => d.remove(), 3500); }
+async function load() {
+    document.getElementById('app').innerHTML = '<div class="load">…</div>';
+    try {
+        G = await run('getGuest', TOKEN);
+        loadedAt = Date.now();
+    }
+    catch (e) {
+        G = { ok: false, message: 'error' };
+    }
+    S = { step: 'start' };
+    draw();
+    if (G.ok && !Object.keys(P).length)
+        run('getPhotos', TOKEN).then(p => { P = p || {}; draw(); }).catch(() => { });
 }
+function begin(morning, meal) {
+    const d = G.days.find(x => x.morning === morning);
+    S = { step: 'menu', d, meal, g: 0, time: '', loc: '', picks: Array.from({ length: d.pax }, () => ({ food: '', fv: '', drink: '', dv: '', notes: [], free: '' })) };
+}
+const dinner = () => S.meal === 'Dinner';
+const foods = () => G.menu.items.filter(i => !DRINK.test(i.cat) && !(dinner() && /nasi\s*goreng/i.test(i.name)));
+const drinks = () => G.menu.items.filter(i => DRINK.test(i.cat));
+const slots = () => dinner() ? S.d.dinnerSlots.filter(x => S.d.dinnerDate > G.today || mins(x) - nowMin() >= 30) : G.menu.slots;
+const mealDay = () => dinner() ? S.d.dinnerDate : S.d.morning;
+function missing(p) {
+    const opt = (c, v) => c && item(c).variants.length && !v ? fill(t('needOpt'), { o: item(c).variants.join(t('or')), n: item(c).name }) : '';
+    return !p.food ? t('needFood') : opt(p.food, p.fv) || (!p.drink ? t('needDrink') : opt(p.drink, p.dv));
+}
+const hint = m => m ? ("<div class=\"warn\" role=\"status\">\uD83D\uDC46 " + (esc(m)) + "</div>") : '';
+const pickLine = (p, i) => ("" + (t('guest')) + " " + (i + 1) + " \u00B7 " + (esc(name(p.food, p.fv))) + " \u00B7 " + (esc(name(p.drink, p.dv))) + (p.notes.length || p.free ? ' (' + esc(p.notes.concat(p.free ? [p.free] : []).join(', ')) + ')' : ''));
+const placeName = l => l === 'Diantar ke kamar' ? t('room') : t('down');
+const summary = () => ("<div class=\"box\"><b>" + (dinner() ? t('din') : t('bf')) + " \u00B7 " + (esc(day(mealDay()))) + " \u00B7 " + (esc(S.time)) + "</b><br>" + (esc(placeName(S.loc))) + "<br>" + (S.picks.map(pickLine).join('<br>')) + "</div>");
+const orderText = o => o.items.map(x => x.qty + '× ' + name(x.code, x.variant) + (x.note ? ' (' + x.note + ')' : '')).join(', ');
+function draw() {
+    const top = ("<div class=\"top\"><div><div class=\"t\">" + (G && G.guest ? esc(t('hi') + ', ' + G.guest) : 'Ndalem Kemetiran') + "</div><div class=\"s\">Ndalem Kemetiran Malioboro</div></div>\n    <div class=\"lang\"><button data-lang=\"id\" class=\"" + (lang === 'id' ? 'on' : '') + "\">ID</button><button data-lang=\"en\" class=\"" + (lang === 'en' ? 'on' : '') + "\">EN</button></div></div>");
+    let h = '';
+    if (!G.ok)
+        h = ("<div class=\"box\">" + (esc(t(G.message === 'expired' ? 'expired' : G.message === 'invalid' ? 'invalid' : 'error'))) + "</div>" + (G.message === 'error' ? ("<button class=\"btn\" data-go=\"retry\">" + (t('retry')) + "</button>") : ''));
+    else if (S.step === 'start') {
+        const groups = G.days.map(d => {
+            const cards = [];
+            if (d.service === 'Dinner' || (d.order && d.order.service === 'Dinner'))
+                cards.push(("<div class=\"big done\">\uD83C\uDF7D " + (t('ordered')) + "<small>" + (esc(day(d.dinnerDate))) + (d.order ? ' · ' + esc(d.order.time) + ' · ' + esc(placeName(d.order.location)) : '') + "</small></div>"));
+            const has = d.order && d.order.items && d.order.items.length && d.order.service !== 'Dinner';
+            if (d.breakfastOpen)
+                cards.push(("<button class=\"big\" data-start=\"" + (d.morning) + "|Breakfast\">\uD83C\uDF73 " + (has ? t('change') : t('bf')) + "<small>" + (esc(day(d.morning))) + " \u00B7 " + (t('bfBefore')) + " " + (d.cutoff) + " " + (esc(day(d.dinnerDate))) + (has ? '<br>' + t('before') + ': ' + esc(d.order.time) + ' · ' + esc(orderText(d.order)) : '') + "</small></button>"));
+            if (d.dinnerOpen && d.dinnerSlots.some(x => d.dinnerDate > G.today || mins(x) - nowMin() >= 30))
+                cards.push(("<button class=\"big\" data-start=\"" + (d.morning) + "|Dinner\">\uD83C\uDF7D " + (t('din')) + "<small>" + (esc(day(d.dinnerDate))) + " \u00B7 " + (t('replaces')) + " " + (esc(day(d.morning))) + "</small></button>"));
+            return { d, cards };
+        }).filter(x => x.cards.length);
+        const first = groups[0], rest = groups.slice(1);
+        h = ("<div class=\"s\">" + (t('pick')) + "</div>" + (first ? first.cards.join('') : ("<div class=\"box\">" + (t('closed')) + "</div>"))) +
+            (rest.length ? S.more ? ("<div class=\"cat\">" + (t('later').toUpperCase()) + "</div>") + rest.map(x => x.cards.join('')).join('')
+                : ("<button class=\"btn ghost\" data-go=\"more\">\uFF0B " + (esc(fill(t('moreDay'), { d: day(rest[0].d.morning) }))) + "</button><div class=\"s\" style=\"text-align:center\">" + (t('optional')) + "</div>") : '');
+    }
+    else if (S.step === 'menu') {
+        const p = S.picks[S.g], tile = (i, kind) => {
+            const on = p[kind] === i.code, cur = kind === 'food' ? p.fv : p.dv;
+            return ("<div class=\"it" + (on ? ' on' : '') + "\" data-pick=\"" + (kind) + "|" + (esc(i.code)) + "\">" + (P[i.code] ? ("<img src=\"" + (P[i.code]) + "\" alt=\"\">") : ("<div class=\"no\">" + (esc(i.code)) + "</div>")) + "<span>" + (esc(i.code)) + ". " + (esc(i.name)) + "</span>" + (on && i.variants.length ? ("<div class=\"vs\">" + (i.variants.map(x => ("<b data-v=\"" + (esc(x)) + "\" class=\"" + (cur === x ? 'on' : '') + "\">" + (esc(x)) + "</b>")).join('')) + "</div>") : '') + "</div>");
+        };
+        const cats = [];
+        foods().forEach(i => { if (!cats.includes(i.cat))
+            cats.push(i.cat); });
+        const m = missing(p);
+        h = ("<div class=\"t\">" + (dinner() ? t('din') : t('bf')) + "</div><div class=\"s\">" + (esc(day(mealDay()))) + " \u00B7 " + (t('guest')) + " " + (S.g + 1) + " " + (t('of')) + " " + (S.picks.length) + " \u00B7 " + (t('one')) + "</div>") +
+            cats.map(c => ("<div class=\"cat\">" + (esc(c).toUpperCase()) + "</div><div class=\"g\">" + (foods().filter(i => i.cat === c).map(i => tile(i, 'food')).join('')) + "</div>")).join('') + ("<div class=\"cat\">" + (esc(((drinks()[0] || {}).cat || 'Beverage').toUpperCase())) + "</div><div class=\"g\">" + (drinks().map(i => tile(i, 'drink')).join('')) + "</div>\n      <div class=\"cat\">" + (t('notes').toUpperCase()) + "</div><div class=\"chips\">" + ((G.menu.notes || []).map(n => ("<button class=\"chip" + (p.notes.includes(n) ? ' on' : '') + "\" data-note=\"" + (esc(n)) + "\">" + (esc(n)) + "</button>")).join('')) + "</div>\n      <input class=\"free\" id=\"free\" maxlength=\"60\" placeholder=\"\u270E " + (t('own')) + "\" value=\"" + (esc(p.free)) + "\">\n      " + (S.g ? ("<button class=\"skip\" data-go=\"skipGuest\">\u2715 " + (t('guest')) + " " + (S.g + 1) + " " + (t('skipG')) + "</button>") : '') + "\n      " + (hint(m)) + "<button class=\"btn\" data-go=\"next\" " + (m ? 'disabled' : '') + ">" + (t('next')) + " \u2192</button><button class=\"btn ghost\" data-go=\"back\">\u2190 " + (t('back')) + "</button>");
+    }
+    else if (S.step === 'time') {
+        const list = slots(), need = !S.time && !S.loc ? t('needBoth') : !S.time ? t('needTime') : !S.loc ? t('needPlace') : '';
+        h = ("<div class=\"t\">" + (t('when')) + "</div><div class=\"s\">" + (esc(day(mealDay()))) + (dinner() && S.d.dinnerDate === G.today ? ' · ' + t('lead') : '') + "</div>\n      <div class=\"cat\">" + (t('time')) + "</div><div class=\"sl\">" + (list.map(x => ("<button data-time=\"" + (x) + "\" class=\"" + (S.time === x ? 'on' : '') + "\">" + (x) + "</button>")).join('')) + "</div>\n      <div class=\"cat\">" + (t('place')) + "</div><div class=\"chips\">" + (G.menu.locations.map((l, i) => ("<button class=\"chip" + (S.loc === l ? ' on' : '') + "\" data-loc=\"" + (esc(l)) + "\">" + (i ? '☕' : '🛏') + " " + (esc(placeName(l))) + "</button>")).join('')) + "</div>\n      " + (hint(need)) + "<button class=\"btn\" data-go=\"confirm\" " + (need ? 'disabled' : '') + ">" + (t('confirm')) + "</button><button class=\"btn ghost\" data-go=\"back\">\u2190 " + (t('back')) + "</button>");
+    }
+    else if (S.step === 'sure') {
+        h = ("<div class=\"t\">" + (t('sure')) + "</div>" + (summary()) + "<div class=\"warn\">" + (esc(fill(t('sureWarn'), { d: day(S.d.morning) }))) + "</div>\n      <button class=\"btn\" data-go=\"save\" " + (S.saving ? 'disabled' : '') + ">" + (t('yes')) + "</button><button class=\"btn ghost\" data-go=\"back\">\u2190 " + (t('back')) + "</button>");
+    }
+    else if (S.step === 'done') {
+        const msg = dinner() ? fill(t('msgDin'), { g: G.guest, d: day(mealDay()), t: S.time }) : fill(t('msgBf'), { g: G.guest, v: S.changed ? t('changed') : t('chose'), d: day(mealDay()), t: S.time });
+        h = ("<div class=\"ok\">\u2713</div><div class=\"t\" style=\"text-align:center\">" + (t('thanks')) + (G.guest ? ', ' + esc(G.guest) : '') + "!</div><div class=\"s\" style=\"text-align:center\">" + (t('saved')) + "</div>" + (summary()) + "\n      <div class=\"s\">" + (t('sendHint')) + "</div><a class=\"btn wa\" target=\"_blank\" rel=\"noopener\" href=\"https://wa.me/" + (esc(G.hotelWa)) + "?text=" + (encodeURIComponent(msg)) + "\">" + (t('send')) + "</a>\n      <button class=\"btn ghost\" data-go=\"home\">" + (t('home')) + "</button>");
+    }
+    document.getElementById('app').innerHTML = top + h;
+}
+async function save() {
+    if (S.saving)
+        return;
+    S.saving = true;
+    draw();
+    const input = { morning: S.d.morning, meal: S.meal, time: S.time, location: S.loc,
+        picks: S.picks.map(p => ({ food: p.food, fv: p.fv, drink: p.drink, dv: p.dv, notes: p.notes.concat(p.free.trim() ? [p.free.trim()] : []) })) };
+    let r;
+    try {
+        r = await run('saveGuest', TOKEN, input);
+    }
+    catch (e) {
+        r = { ok: false, message: 'error' };
+    }
+    S.saving = false;
+    if (!r.ok) {
+        toast(t(r.message === 'busy' ? 'busy' : r.message === 'error' ? 'error' : 'closedNow'));
+        if (r.message !== 'busy' && r.message !== 'error')
+            return load();
+        return draw();
+    }
+    S.changed = !!r.changed;
+    S.step = 'done';
+    window.scrollTo(0, 0);
+    draw();
+}
+document.addEventListener('input', e => { if (e.target.id === 'free')
+    S.picks[S.g].free = e.target.value.slice(0, 60); });
+document.addEventListener('click', e => {
+    const el = s => e.target.closest(s);
+    if (el('[data-lang]')) {
+        lang = el('[data-lang]').dataset.lang;
+        document.documentElement.lang = lang;
+        return draw();
+    }
+    if (!G || !G.ok) {
+        if (el('[data-go="retry"]'))
+            load();
+        return;
+    }
+    const p = S.picks && S.picks[S.g], top = () => window.scrollTo(0, 0);
+    if (el('[data-start]')) {
+        const [m, meal] = el('[data-start]').dataset.start.split('|');
+        begin(m, meal);
+        top();
+    }
+    else if (el('[data-pick]')) {
+        const [k, c] = el('[data-pick]').dataset.pick.split('|'), v = el('[data-v]'), key = k === 'food' ? 'fv' : 'dv';
+        if (v)
+            p[key] = v.dataset.v;
+        else if (p[k] !== c) {
+            p[k] = c;
+            p[key] = item(c).variants.length === 1 ? item(c).variants[0] : '';
+        }
+    }
+    else if (el('[data-note]')) {
+        const n = el('[data-note]').dataset.note, i = p.notes.indexOf(n);
+        if (i < 0)
+            p.notes.push(n);
+        else
+            p.notes.splice(i, 1);
+    }
+    else if (el('[data-time]'))
+        S.time = el('[data-time]').dataset.time;
+    else if (el('[data-loc]'))
+        S.loc = el('[data-loc]').dataset.loc;
+    else if (el('[data-go]')) {
+        const go = el('[data-go]').dataset.go;
+        if (go === 'more')
+            S.more = true;
+        else if (go === 'next') {
+            if (S.g < S.picks.length - 1)
+                S.g++;
+            else {
+                S.step = 'time';
+                if (!slots().includes(S.time))
+                    S.time = '';
+            }
+        }
+        else if (go === 'skipGuest') {
+            S.picks.splice(S.g, 1);
+            if (S.g >= S.picks.length) {
+                S.g = S.picks.length - 1;
+                S.step = 'time';
+            }
+        }
+        else if (go === 'confirm') {
+            if (dinner())
+                S.step = 'sure';
+            else
+                return save();
+        }
+        else if (go === 'save')
+            return save();
+        else if (go === 'home')
+            return load();
+        else if (S.step === 'sure')
+            S.step = 'time';
+        else if (S.step === 'time') {
+            S.step = 'menu';
+            S.g = S.picks.length - 1;
+        }
+        else if (S.g)
+            S.g--;
+        else
+            S = { step: 'start' };
+        top();
+    }
+    else
+        return;
+    draw();
+});
+if (API) {
+    TOKEN = new URLSearchParams(location.search).get('t') || '';
+    load();
+}
+else
+    google.script.url.getLocation(loc => { TOKEN = (loc && loc.parameter && loc.parameter.t) || ''; load(); });
 </script>
 </body>
 </html>
