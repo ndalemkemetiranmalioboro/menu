@@ -39,6 +39,11 @@
   .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #2B1B1F; color: #fff; padding: 12px 18px; border-radius: 12px; font-weight: 600; max-width: 90vw; }
   .ok { font-size: 46px; color: #1FA855; text-align: center; }
   .load { text-align: center; color: #7A6A62; padding: 40px 0; }
+  .stay { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; line-height: 1.5; }
+  .stay span { color: #7A6A62; } .stay b { text-align: right; }
+  .saving { text-align: center; padding: 60px 10px; display: grid; gap: 14px; justify-items: center; }
+  .spin { width: 48px; height: 48px; border: 5px solid #E4D9CC; border-top-color: #6E1D3D; border-radius: 50%; animation: spin .9s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
 </style>
 </head>
 <body>
@@ -59,6 +64,8 @@ const T = {
         busy: 'Sedang sibuk, coba lagi sebentar.', closedNow: 'Waktu memilih sudah lewat. Silakan hubungi resepsionis.', retry: 'Coba Lagi',
         msgBf: 'Hi Ndalem Kemetiran, saya {g} sudah {v} menu sarapan untuk {d} jam {t}.', msgDin: 'Hi Ndalem Kemetiran, saya {g} sudah memilih menu makan malam untuk {d} jam {t}.',
         chose: 'memilih', changed: 'mengubah', pax: 'orang',
+        ci: 'Check-in', co: 'Check-out', nights: 'malam', stayL: 'Menginap', bfPax: '{n} orang / pagi', roomOnly: 'Tanpa sarapan',
+        savingT: 'Menyimpan pesanan…', savingS: 'Mohon tunggu, jangan tutup halaman ini.',
         later: 'Hari berikutnya', moreDay: 'Pilih juga untuk {d}', optional: 'Tidak wajib. Bisa dipilih nanti lewat link yang sama.' },
     en: { hi: 'Welcome', pick: 'Choose your meal', bf: 'Breakfast', din: 'Dinner', bfBefore: 'choose before', change: 'Change Breakfast',
         replaces: 'Replaces breakfast on', ordered: 'Dinner is ordered', closed: 'Menu choice is closed. Please contact reception.',
@@ -73,6 +80,8 @@ const T = {
         busy: 'Busy, please try again in a moment.', closedNow: 'The time to choose has passed. Please contact reception.', retry: 'Try Again',
         msgBf: 'Hi Ndalem Kemetiran, I am {g} and I have {v} my breakfast for {d} at {t}.', msgDin: 'Hi Ndalem Kemetiran, I am {g} and I have chosen my dinner for {d} at {t}.',
         chose: 'chosen', changed: 'changed', pax: 'people',
+        ci: 'Check-in', co: 'Check-out', nights: 'nights', stayL: 'Stay', bfPax: '{n} people per morning', roomOnly: 'Room only',
+        savingT: 'Saving your order…', savingS: 'Please wait, do not close this page.',
         later: 'Next day', moreDay: 'Also choose for {d}', optional: 'Optional. You can choose later with the same link.' }
 };
 const DAYS = { id: ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'], en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] };
@@ -134,7 +143,9 @@ const orderText = o => o.items.map(x => x.qty + '× ' + name(x.code, x.variant) 
 function draw() {
     const top = ("<div class=\"top\"><div><div class=\"t\">" + (G && G.guest ? esc(t('hi') + ', ' + G.guest) : 'Ndalem Kemetiran') + "</div><div class=\"s\">Ndalem Kemetiran Malioboro</div></div>\n    <div class=\"lang\"><button data-lang=\"id\" class=\"" + (lang === 'id' ? 'on' : '') + "\">ID</button><button data-lang=\"en\" class=\"" + (lang === 'en' ? 'on' : '') + "\">EN</button></div></div>");
     let h = '';
-    if (!G.ok)
+    if (S && S.saving)
+        h = ("<div class=\"saving\" role=\"status\"><div class=\"spin\"></div><div class=\"t\">" + (t('savingT')) + "</div><div class=\"s\">" + (t('savingS')) + "</div></div>");
+    else if (!G.ok)
         h = ("<div class=\"box\">" + (esc(t(G.message === 'expired' ? 'expired' : G.message === 'invalid' ? 'invalid' : 'error'))) + "</div>" + (G.message === 'error' ? ("<button class=\"btn\" data-go=\"retry\">" + (t('retry')) + "</button>") : ''));
     else if (S.step === 'start') {
         const groups = G.days.map(d => {
@@ -149,7 +160,9 @@ function draw() {
             return { d, cards };
         }).filter(x => x.cards.length);
         const first = groups[0], rest = groups.slice(1);
-        h = ("<div class=\"s\">" + (t('pick')) + "</div>" + (first ? first.cards.join('') : ("<div class=\"box\">" + (t('closed')) + "</div>"))) +
+        const st = G.stay, nn = st ? Math.round((Date.parse(st.co) - Date.parse(st.ci)) / 86400000) : 0;
+        const stay = st && st.ci && st.co ? ("<div class=\"box stay\"><span>" + (t('ci')) + "</span><b>" + (esc(day(st.ci))) + "</b><span>" + (t('co')) + "</span><b>" + (esc(day(st.co))) + "</b><span>" + (t('stayL')) + "</span><b>" + (nn) + " " + (t('nights')) + "</b>\n      <span>" + (t('bf')) + "</span><b>" + (st.bf ? esc(fill(t('bfPax'), { n: st.bf })) : t('roomOnly')) + "</b></div>") : '';
+        h = ("" + (stay) + "<div class=\"s\">" + (t('pick')) + "</div>" + (first ? first.cards.join('') : ("<div class=\"box\">" + (t('closed')) + "</div>"))) +
             (rest.length ? S.more ? ("<div class=\"cat\">" + (t('later').toUpperCase()) + "</div>") + rest.map(x => x.cards.join('')).join('')
                 : ("<button class=\"btn ghost\" data-go=\"more\">\uFF0B " + (esc(fill(t('moreDay'), { d: day(rest[0].d.morning) }))) + "</button><div class=\"s\" style=\"text-align:center\">" + (t('optional')) + "</div>") : '');
     }
@@ -182,6 +195,7 @@ async function save() {
     if (S.saving)
         return;
     S.saving = true;
+    window.scrollTo(0, 0);
     draw();
     const input = { morning: S.d.morning, meal: S.meal, time: S.time, location: S.loc,
         picks: S.picks.map(p => ({ food: p.food, fv: p.fv, drink: p.drink, dv: p.dv, notes: p.notes.concat(p.free.trim() ? [p.free.trim()] : []) })) };
@@ -213,6 +227,8 @@ document.addEventListener('click', e => {
         document.documentElement.lang = lang;
         return draw();
     }
+    if (S && S.saving)
+        return;
     if (!G || !G.ok) {
         if (el('[data-go="retry"]'))
             load();
