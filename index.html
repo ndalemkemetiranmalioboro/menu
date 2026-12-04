@@ -37,6 +37,11 @@
   .sub { margin: 2px 0 0; font-size: 13.5px; line-height: 19px; color: var(--muted); }
   .muted { color: var(--muted); }
   .load { text-align: center; color: var(--muted); padding: 80px 0; }
+  .hero.bye h1 { max-width: none; font-size: 31px; line-height: 35px; }
+  .bye-c { display: flex; flex-direction: column; gap: 12px; padding: 18px; border-radius: 22px; }
+  .bye-c p { margin: 0; font-size: 15px; line-height: 22px; }
+  .bye-c .stars { font-size: 22px; letter-spacing: 3px; color: #C9962B; line-height: 1; }
+  .it.ro { cursor: default; }
   .msg { padding: 18px; border-radius: 20px; font-size: 15px; line-height: 22px; }
   
   .hero { position: relative; overflow: hidden; border-radius: 28px; padding: 22px 20px 20px; color: #FFFDF9; background: linear-gradient(150deg, #86304F 0%, #6E1D3D 48%, #4A1028 100%);
@@ -99,7 +104,7 @@
   
   .sua { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 22px 18px 18px; border-radius: 24px; background: linear-gradient(180deg, #F7F1EB, #EFE6DD); border: 1.5px solid #1F4A38;
     box-shadow: inset 0 0 0 4px #F7F1EB, inset 0 0 0 5px rgba(31,74,56,.3), 0 18px 30px -22px rgba(31,74,56,.7); color: #1F4A38; text-align: center; }
-  .sua-logo { width: 92px; height: auto; } .sua-word { font: 700 30px/1 var(--sans); letter-spacing: 4px; }
+  .sua-logo { width: 92px; height: auto; display: block; margin-bottom: 2px; } .sua-word { font: 700 30px/1 var(--sans); letter-spacing: 4px; }
   .sua-t { display: flex; flex-direction: column; align-items: center; line-height: 1; }
   .sua-t small { font: 700 15px/1 var(--sans); letter-spacing: 5px; text-transform: uppercase; padding-left: 5px; }
   .sua-t em { font: italic 600 46px/1 var(--serif); margin-top: -2px; }
@@ -113,6 +118,9 @@
   .sua-hrs div { padding: 10px 8px; border-radius: 14px; background: rgba(255,255,255,.72); border: 1px solid rgba(31,74,56,.18); }
   .sua-hrs span { display: block; font: 700 11px/14px var(--sans); letter-spacing: 1.5px; text-transform: uppercase; opacity: .75; }
   .sua-hrs b { display: block; margin-top: 3px; font: 700 16px/20px var(--sans); font-variant-numeric: tabular-nums; }
+  .sua-disc { align-self: stretch; display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px; background: #1F4A38; color: #F7F1EB; text-align: left; }
+  .sua-disc b { flex: 0 0 auto; font: 700 30px/1 var(--serif); font-variant-numeric: lining-nums; }
+  .sua-disc span { display: block; font: 700 13.5px/18px var(--sans); } .sua-disc small { display: block; font-size: 12px; line-height: 16px; opacity: .85; }
   .sua-end { margin: 2px 0 0; font: 700 11px/1 var(--sans); letter-spacing: 3px; text-transform: uppercase; opacity: .7; }
   
   .seg { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; gap: 4px; border-radius: 14px; }
@@ -243,16 +251,16 @@
 const T = {
     id: {
         sugeng: 'Sugeng rawuh', hi: 'Selamat datang', heroSub: 'Semua info menginap Anda, ada di sini.', nights: 'malam', bfPill: 'Sarapan {n} orang', roomOnly: 'Tanpa sarapan',
-        ctaBf: 'Pilih Menu Sarapan', howLink: 'Cara pesan · paling lambat 20:30', ctaCafe: 'Lapar? Pesan di SUA Coffee', addLink: 'Mau tambah sarapan?',
+        ctaBf: 'Pilih Menu Sarapan', howLink: 'Cara pesan · paling lambat 20:30', ctaCafe: 'Lapar? Pesan di SUA Cafe', addLink: 'Mau tambah sarapan?',
         explore: 'Jelajahi', exploreSub: 'Pilih yang Anda cari', tHouse: 'Housekeeping & Check-out', tHouseS: 'Kamar dibersihkan & kembalikan kunci', tWifi: 'Wi-Fi', tWifiS: 'Nama & password',
         tPlaces: 'Rekomendasi', tPlacesS: '{n} tempat favorit kami', tMeal: 'Sarapan & Makan Malam', tMealS: 'Cara pesan', tAdd: 'Tambah Sarapan', tAddS: '{p} / orang',
-        tCafe: 'Room Service · SUA Coffee', tCafeS: 'Makan & minum, diantar ke kamar', tContact: 'Hubungi Kami', tContactS: 'Chat resepsionis via WhatsApp', foot: 'Matur nuwun sudah menginap di sini',
+        tCafe: 'Room Service · SUA Cafe', tCafeS: 'Diskon 10% untuk tamu · diantar ke kamar', discT: 'Diskon 10% untuk tamu', discS: 'Untuk semua menu reguler SUA Cafe selama Anda menginap.', tContact: 'Hubungi Kami', tContactS: 'Chat resepsionis via WhatsApp', foot: 'Matur nuwun sudah menginap di sini',
         close: 'Tutup', back: 'Kembali', home: 'Beranda', wifiName: 'Nama Wi-Fi', password: 'Password', copy: 'Salin Password', copied: 'Password Disalin ✓',
         contactP: 'Ada yang bisa kami bantu? Langsung chat resepsionis Ndalem Kemetiran saja, ya.',
-        rs: 'Room Service', cafeP: 'Lapar atau haus? Pesan langsung ke SUA Coffee lewat WhatsApp, nanti diantar ke kamar Anda.', hours: 'Jam buka', cafeBtn: 'WhatsApp SUA Coffee',
-        cafeName: 'Jangan lupa sebutkan nama Anda saat pesan, ya.', cafeMsg: 'Halo SUA Coffee, saya {g} dari kamar {r} mau order nih!',
+        rs: 'Room Service', cafeP: 'Lapar atau haus? Pesan langsung ke SUA Cafe lewat WhatsApp, nanti diantar ke kamar Anda.', hours: 'Jam buka', cafeBtn: 'WhatsApp SUA Cafe',
+        cafeName: 'Sebutkan nama dan nomor kamar saat pesan untuk dapat diskon 10%.', cafeMsg: 'Halo SUA Cafe, saya {g} dari kamar {r} mau order nih!',
         addT: 'Tambah Sarapan', addP: 'Pesanan kamar Anda belum termasuk sarapan, tapi bisa ditambah, kok.', price: 'Harga', perPax: '{p} / orang', incl: 'Isi', inclV: '1 makanan + 1 minuman',
-        chatRec: 'Chat Resepsionis', orCafe: 'Atau pesan di SUA Coffee', addMsg: 'Halo, saya {g} dari kamar {r}, mau tambah sarapan untuk besok pagi.',
+        chatRec: 'Chat Resepsionis', orCafe: 'Atau pesan di SUA Cafe', addMsg: 'Halo, saya {g} dari kamar {r}, mau tambah sarapan untuk besok pagi.',
         howT: 'Cara Pesan', how1: 'Pilih menu sarapan untuk tiap tamu, paling lambat jam 20:30 malam sebelumnya.', how2: 'Tentukan jam dan tempatnya: diantar ke kamar atau makan di bawah.',
         how3: 'Lebih suka makan malam? Sarapan bisa ditukar makan malam, di malam sebelumnya atau malam harinya. Pesan minimal 30 menit sebelumnya.',
         houseEy: 'Selama menginap', houseT: 'Kamar & Check-out', hk: 'Housekeeping', co: 'Check-out',
@@ -263,10 +271,10 @@ const T = {
         water: 'Tetap kami isi ulang <b>air mineral</b>, diletakkan di <b>depan pintu</b> kamar Anda.',
         hkTip: 'Ketuk papan di atas untuk melihat bedanya. Ingin kamar dibersihkan? Gantung papan <b>Please Make Up Room</b> sebelum keluar kamar.',
         coLatest: 'Check-out paling lambat', noon: 'Siang hari', coLead: 'Cara mengembalikan kunci tergantung jam Anda check-out:', early: 'Sebelum 08:00',
-        earlyB: 'Tinggalkan kunci di dalam kamar', earlyS: 'Tidak perlu ke resepsionis. Langsung saja berangkat.', lateB: 'Kembalikan kunci ke resepsionis di SUA Coffee',
-        lateS: 'Resepsionis ada di SUA Coffee, tepat di depan penginapan.', noLateT: 'Belum bisa late check-out',
+        earlyB: 'Tinggalkan kunci di dalam kamar', earlyS: 'Tidak perlu ke resepsionis. Langsung saja berangkat.', lateB: 'Kembalikan kunci ke resepsionis di SUA Cafe',
+        lateS: 'Resepsionis ada di SUA Cafe, tepat di depan penginapan.', noLateT: 'Belum bisa late check-out',
         noLateS: 'Kamar kami terbatas, jadi kamar perlu disiapkan untuk tamu berikutnya. Mohon check-out paling lambat 12:00, ya.',
-        luggT: 'Masih mau jalan-jalan?', luggS: 'Setelah check-out, barang bawaan Anda bisa dititipkan di resepsionis SUA Coffee.',
+        luggT: 'Masih mau jalan-jalan?', luggS: 'Setelah check-out, barang bawaan Anda bisa dititipkan di resepsionis SUA Cafe.',
         plSub: 'Tempat-tempat favorit kami untuk Anda. Jarak dihitung dari penginapan.', walkF: 'Bisa jalan kaki', nPlaces: '{n} tempat', nWalk: ' bisa jalan kaki',
         emptyWalk: 'Di kategori ini belum ada yang dekat untuk jalan kaki. Matikan filternya untuk lihat semua.', hoursNote: 'Jam buka bisa berubah saat libur. Cek dulu di Google Maps sebelum berangkat, ya.',
         dist: 'Jarak', open: 'Jam buka', best: 'Waktu terbaik', maps: 'Buka di Google Maps', walkTag: 'Jalan kaki · ', rideTag: 'Ojek · ',
@@ -285,21 +293,25 @@ const T = {
         sendHint: 'Ketuk untuk memberi tahu kami lewat WhatsApp.', send: 'Kirim Pesan ke Ndalem Kemetiran', homeB: 'Kembali ke Beranda',
         msgBf: 'Hi Ndalem Kemetiran, saya {g} sudah {v} menu sarapan untuk {d} jam {t}.', msgDin: 'Hi Ndalem Kemetiran, saya {g} sudah memilih menu makan malam untuk {d} jam {t}.',
         chose: 'memilih', changed: 'mengubah', guest: 'Tamu',
+        seeMenu: 'Lihat Menu Sarapan', mnT: 'Menu Sarapan', mnP: 'Ini pilihan sarapan kami. Mau tambah? Chat resepsionis, ya.', addBtn: 'Tambah Sarapan via WhatsApp', mnHrs: 'Jam sarapan', mnServe: 'Disajikan', mnServeV: 'Diantar ke kamar atau makan di bawah', mnBy: 'Pesan', mnByV: 'Paling lambat 20:30 malam sebelumnya',
+        byeEy: 'Matur nuwun', byeT: 'Terima kasih sudah menginap di Ndalem Kemetiran Malioboro', byeP: 'Semoga perjalanan Anda menyenangkan. Kami tunggu kedatangan Anda berikutnya.',
+        byeBookP: 'Mau menginap lagi? Reservasi langsung lewat WhatsApp kami.', byeBook: 'Reservasi via WhatsApp', byeBookMsg: 'Halo Ndalem Kemetiran Malioboro, saya mau reservasi kamar.',
+        byeRevP: 'Suka menginap di sini? Bantu kami dengan ulasan bintang 5 di Google Maps.', byeRev: 'Beri Ulasan di Google Maps',
         invalid: 'Link ini tidak berlaku. Silakan hubungi resepsionis.', expired: 'Link ini sudah tidak berlaku. Terima kasih sudah menginap bersama kami.',
         error: 'Tidak bisa memuat. Periksa internet, lalu coba lagi.', busy: 'Sedang sibuk, coba lagi sebentar.', closedNow: 'Waktu memilih sudah lewat. Silakan hubungi resepsionis.', retry: 'Coba Lagi'
     },
     en: {
         sugeng: 'Sugeng rawuh', hi: 'Welcome', heroSub: 'Everything for your stay, all in one place.', nights: 'nights', bfPill: 'Breakfast for {n}', roomOnly: 'Room only',
-        ctaBf: 'Choose Breakfast', howLink: 'How to order · by 20:30', ctaCafe: 'Hungry? Order at SUA Coffee', addLink: 'Add breakfast?',
+        ctaBf: 'Choose Breakfast', howLink: 'How to order · by 20:30', ctaCafe: 'Hungry? Order at SUA Cafe', addLink: 'Add breakfast?',
         explore: 'Explore', exploreSub: 'Find what you need', tHouse: 'Housekeeping & Check-out', tHouseS: 'Room cleaning & key return', tWifi: 'Wi-Fi', tWifiS: 'Network & password',
         tPlaces: 'Our Picks', tPlacesS: '{n} of our favourite places', tMeal: 'Breakfast & Dinner', tMealS: 'How to order', tAdd: 'Add Breakfast', tAddS: '{p} / person',
-        tCafe: 'Room Service · SUA Coffee', tCafeS: 'Food & drinks to your room', tContact: 'Contact Us', tContactS: 'Chat with reception on WhatsApp', foot: 'Matur nuwun, thank you for staying with us',
+        tCafe: 'Room Service · SUA Cafe', tCafeS: '10% off for guests · to your room', discT: '10% off for our guests', discS: 'On the whole SUA Cafe regular menu during your stay.', tContact: 'Contact Us', tContactS: 'Chat with reception on WhatsApp', foot: 'Matur nuwun, thank you for staying with us',
         close: 'Close', back: 'Back', home: 'Home', wifiName: 'Network', password: 'Password', copy: 'Copy Password', copied: 'Password Copied ✓',
         contactP: 'Need anything? Just chat with the Ndalem Kemetiran reception.',
-        rs: 'Room Service', cafeP: 'Hungry or thirsty? Order straight from SUA Coffee on WhatsApp and we’ll bring it to your room.', hours: 'Opening hours', cafeBtn: 'WhatsApp SUA Coffee',
-        cafeName: 'Please mention your name when you order.', cafeMsg: 'Hi SUA Coffee, this is {g} from room {r}. I would like to order!',
+        rs: 'Room Service', cafeP: 'Hungry or thirsty? Order straight from SUA Cafe on WhatsApp and we’ll bring it to your room.', hours: 'Opening hours', cafeBtn: 'WhatsApp SUA Cafe',
+        cafeName: 'Mention your name and room number when you order to get 10% off.', cafeMsg: 'Hi SUA Cafe, this is {g} from room {r}. I would like to order!',
         addT: 'Add Breakfast', addP: 'Your booking doesn’t include breakfast, but you can add it.', price: 'Price', perPax: '{p} / person', incl: 'Includes', inclV: '1 food + 1 drink',
-        chatRec: 'Chat Reception', orCafe: 'Or order from SUA Coffee', addMsg: 'Hi, this is {g} from room {r}. I would like to add breakfast for tomorrow morning.',
+        chatRec: 'Chat Reception', orCafe: 'Or order from SUA Cafe', addMsg: 'Hi, this is {g} from room {r}. I would like to add breakfast for tomorrow morning.',
         howT: 'How to Order', how1: 'Choose a breakfast for each guest by 20:30 the evening before.', how2: 'Pick a time and place: brought to your room, or eaten downstairs.',
         how3: 'Prefer dinner? Any breakfast can be swapped for dinner, on the evening before or the evening of that day. Order at least 30 minutes ahead.',
         houseEy: 'During your stay', houseT: 'Room & Check-out', hk: 'Housekeeping', co: 'Check-out',
@@ -310,10 +322,10 @@ const T = {
         water: 'We still refill your <b>mineral water</b> and leave it <b>outside your door</b>.',
         hkTip: 'Tap a sign above to see the difference. Want your room cleaned? Hang <b>Please Make Up Room</b> before you go out.',
         coLatest: 'Check-out by', noon: 'Midday', coLead: 'How to return your key depends on when you check out:', early: 'Before 08:00',
-        earlyB: 'Leave the key in your room', earlyS: 'No need to stop at reception. Just head off.', lateB: 'Return the key to reception at SUA Coffee',
-        lateS: 'Reception is at SUA Coffee, right in front of the guesthouse.', noLateT: 'No late check-out for now',
+        earlyB: 'Leave the key in your room', earlyS: 'No need to stop at reception. Just head off.', lateB: 'Return the key to reception at SUA Cafe',
+        lateS: 'Reception is at SUA Cafe, right in front of the guesthouse.', noLateT: 'No late check-out for now',
         noLateS: 'We have only a few rooms, so each one has to be ready for the next guest. Please check out by 12:00.',
-        luggT: 'Still exploring?', luggS: 'After check-out, you are welcome to leave your luggage at the SUA Coffee reception.',
+        luggT: 'Still exploring?', luggS: 'After check-out, you are welcome to leave your luggage at the SUA Cafe reception.',
         plSub: 'Our favourite places for you. Distances are from the guesthouse.', walkF: 'Walkable', nPlaces: '{n} places', nWalk: ' within walking distance',
         emptyWalk: 'Nothing in this category is close enough to walk. Turn the filter off to see all.', hoursNote: 'Opening hours can change on holidays. Check Google Maps before you go.',
         dist: 'Distance', open: 'Opening hours', best: 'Best time', maps: 'Open in Google Maps', walkTag: 'Walk · ', rideTag: 'Ojek · ',
@@ -332,6 +344,10 @@ const T = {
         sendHint: 'Tap to let us know on WhatsApp.', send: 'Message Ndalem Kemetiran', homeB: 'Back to Home',
         msgBf: 'Hi Ndalem Kemetiran, I am {g} and I have {v} my breakfast for {d} at {t}.', msgDin: 'Hi Ndalem Kemetiran, I am {g} and I have chosen my dinner for {d} at {t}.',
         chose: 'chosen', changed: 'changed', guest: 'Guest',
+        seeMenu: 'See Breakfast Menu', mnT: 'Breakfast Menu', mnP: 'Here is what we serve for breakfast. To add it, just chat with reception.', addBtn: 'Add Breakfast on WhatsApp', mnHrs: 'Breakfast hours', mnServe: 'Served', mnServeV: 'Brought to your room or eaten downstairs', mnBy: 'Order', mnByV: 'By 20:30 the evening before',
+        byeEy: 'Matur nuwun', byeT: 'Thank you for staying at Ndalem Kemetiran Malioboro', byeP: 'We hope you had a lovely trip and look forward to welcoming you again.',
+        byeBookP: 'Coming back? Book your next stay directly with us on WhatsApp.', byeBook: 'Book on WhatsApp', byeBookMsg: 'Hi Ndalem Kemetiran Malioboro, I would like to book a room.',
+        byeRevP: 'Enjoyed your stay? A 5-star review on Google Maps helps us a lot.', byeRev: 'Review Us on Google Maps',
         invalid: 'This link is not valid. Please contact reception.', expired: 'This link has ended. Thank you for staying with us.',
         error: 'Could not load. Check your internet, then try again.', busy: 'Busy, please try again in a moment.', closedNow: 'The time to choose has passed. Please contact reception.', retry: 'Try Again'
     }
@@ -390,7 +406,7 @@ const IC = {
 };
 const KAWUNG = '<svg class="kw" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 360 300"><defs><pattern id="kwl" width="44" height="44" patternUnits="userSpaceOnUse"><g fill="none" stroke="#8E3358" stroke-width="1.4"><ellipse cx="11" cy="11" rx="12" ry="6" transform="rotate(45 11 11)"></ellipse><ellipse cx="33" cy="33" rx="12" ry="6" transform="rotate(45 33 33)"></ellipse><ellipse cx="33" cy="11" rx="12" ry="6" transform="rotate(-45 33 11)"></ellipse><ellipse cx="11" cy="33" rx="12" ry="6" transform="rotate(-45 11 33)"></ellipse></g><circle cx="22" cy="22" r="2.2" fill="#8E3358"></circle></pattern></defs><rect width="360" height="300" fill="url(#kwl)"></rect></svg>';
 const PL = [
-    ['near', 'SUA Coffee Malioboro', 'Kafe milik kami, persis di depan penginapan', 'Our own café, right in front of the guesthouse', 'Check-in juga di sini. Cobain mushroom toast, matcha, atau kopinya sebelum jalan-jalan. Tempat duduknya outdoor, Wi-Fi gratis, dan self-service.', 'Check-in happens here too. Try the mushroom toast, matcha or coffee before you head out. Outdoor seating, free Wi-Fi and self-service.', 'walk', 'Di depan penginapan', 'In front of the guesthouse', '08:00–13:00 & 16:00–23:30', '08:00–13:00 & 16:00–23:30', 'Sarapan sebelum jalan atau ngopi malam', 'Breakfast before you go out, or coffee at night', 'SUA+Coffee+Malioboro&query_place_id=ChIJK1uGg8ZZei4R0LzWvScl4Ag'],
+    ['near', 'SUA Cafe Malioboro', 'Kafe milik kami, persis di depan penginapan', 'Our own café, right in front of the guesthouse', 'Check-in juga di sini. Cobain mushroom toast, matcha, atau kopinya sebelum jalan-jalan. Tempat duduknya outdoor, Wi-Fi gratis, dan self-service.', 'Check-in happens here too. Try the mushroom toast, matcha or coffee before you head out. Outdoor seating, free Wi-Fi and self-service.', 'walk', 'Di depan penginapan', 'In front of the guesthouse', '08:00–13:00 & 16:00–23:30', '08:00–13:00 & 16:00–23:30', 'Sarapan sebelum jalan atau ngopi malam', 'Breakfast before you go out, or coffee at night', 'SUA+Coffee+Malioboro&query_place_id=ChIJK1uGg8ZZei4R0LzWvScl4Ag'],
     ['near', 'Jogja Sky Lounge', 'Rooftop tertinggi di sekitar sini, bisa lihat kota & Merapi', 'The highest rooftop around, with views of the city and Merapi', 'Paling enak datang buat lihat sunset dan pemandangannya. Hampir tiap malam ada DJ.', 'Best for the sunset and the view. A DJ plays most nights.', 'walk', '200 m · 2 menit', '200 m · 2 min', '07:00–24:00', '07:00–24:00', '17:00–18:30, saat sunset', '17:00–18:30, at sunset', 'Jogja+Sky+Lounge&query_place_id=ChIJD0ZnNgBZei4RWi0H33bW5dw'],
     ['near', 'Sate Klathak Pak Zoehad', 'Sate kambing tusuk jeruji, bumbunya cuma garam', 'Goat satay on iron skewers, seasoned only with salt', 'Warung pinggir jalan yang ramah. Pas buat yang baru pertama coba jajanan jalanan Jogja.', 'A friendly roadside stall, ideal for your first taste of Jogja street food.', 'walk', '600 m · 8 menit', '600 m · 8 min', '11:00–23:00', '11:00–23:00', 'Makan malam', 'Dinner', 'Sate+Klathak+Pak+Zoehad&query_place_id=ChIJx3UO0_tZei4RloK3UlLfw7E'],
     ['near', 'Bakpia 672 Matur Nuwun', 'Bakpia rumahan, masih satu jalan dengan kami', 'Homemade bakpia, on our very street', 'Dipanggang sedikit-sedikit tanpa pengawet. Cobain bakpia basahnya: original, kumbu hitam, pandan, atau durian. Sebaiknya habis dalam beberapa hari.', 'Baked in small batches without preservatives. Try the soft ones: original, black bean, pandan or durian. Best eaten within a few days.', 'walk', 'Beberapa langkah saja', 'Just a few steps', '09:00–21:00', '09:00–21:00', 'Siang, saat bakpia baru matang', 'Midday, fresh from the oven', 'Bakpia+672+Matur+Nuwun&query_place_id=ChIJfRDEY2pZei4R1KseBtIk6ek'],
@@ -433,7 +449,7 @@ const ROUTES = [
     { t: ['Hari 1 · Jejak Keraton', 'Day 1 · The Palace Trail'], s: ['Selasa–Minggu', 'Tuesday–Sunday'], stops: [['07:30', 'Sarapan di Pasar Ngasem', 'Breakfast at Pasar Ngasem'], ['09:00', 'Taman Sari, Pulo Kenanga & lorong', 'Taman Sari, Pulo Kenanga & the passages'], ['11:00', 'Keraton', 'Keraton'], ['13:00', 'Gudeg Yu Djum Wijilan', 'Gudeg Yu Djum Wijilan'], ['18:00', 'Museum Sonobudoyo', 'Museum Sonobudoyo'], ['20:00', 'Jalan santai di Kauman, tutup dengan ronde Mbah Payem', 'A stroll in Kauman, ending with Mbah Payem’s ronde']] },
     { t: ['Hari 2 · Sisi Utara & Seni', 'Day 2 · The North & Art'], s: ['Berangkat pagi-pagi', 'Start early'], stops: [['06:00', 'Foto di Tugu saat matahari terbit', 'Tugu at sunrise'], [['Pagi', 'Morning'], 'Sarapan di Pasar Kranggan, lalu Elder On The Table', 'Breakfast at Pasar Kranggan, then Elder On The Table'], [['Siang', 'Midday'], 'Jogja National Museum', 'Jogja National Museum'], [['Sore', 'Afternoon'], 'Ikut kelas batik Lukman atau makan di Kalluna', 'A batik class at Lukman, or a meal at Kalluna'], ['18:00', 'Bakmi Mbah Hadi', 'Bakmi Mbah Hadi'], [['Malam', 'Night'], 'Kopi joss di Lik Man', 'Kopi joss at Lik Man']] },
     { t: ['Malam di Malioboro', 'An Evening on Malioboro'], s: ['Susuri dari ujung ke ujung', 'From one end to the other'], stops: [['Sunset', 'Lihat sunset di Jogja Sky Lounge', 'Sunset at Jogja Sky Lounge'], [['Malam', 'Night'], 'Slasar Malioboro', 'Slasar Malioboro'], ['', 'Jalan menyusuri Malioboro', 'Walk along Malioboro'], ['', 'Teras Malioboro & Hamzah Batik', 'Teras Malioboro & Hamzah Batik'], ['', 'Vredeburg & Titik Nol', 'Vredeburg & Titik Nol'], [['Penutup', 'Finale'], 'Coba masangin di Alun-Alun Kidul: jalan dengan mata tertutup melewati dua beringin', 'Try masangin at Alun-Alun Kidul: walk blindfolded between the two banyan trees']] },
-    { t: ['Kalau Sore Hujan', 'If It Rains in the Afternoon'], s: ['Tetap seru tanpa kehujanan', 'Still fun, staying dry'], stops: [['', 'Museum Sonobudoyo', 'Museum Sonobudoyo'], ['', 'Hamzah Batik', 'Hamzah Batik'], ['', 'Pasar Beringharjo', 'Pasar Beringharjo'], ['', 'Ngopi di Azen atau santai di SUA Coffee', 'Coffee at Azen, or relax at SUA Coffee']] }
+    { t: ['Kalau Sore Hujan', 'If It Rains in the Afternoon'], s: ['Tetap seru tanpa kehujanan', 'Still fun, staying dry'], stops: [['', 'Museum Sonobudoyo', 'Museum Sonobudoyo'], ['', 'Hamzah Batik', 'Hamzah Batik'], ['', 'Pasar Beringharjo', 'Pasar Beringharjo'], ['', 'Ngopi di Azen atau santai di SUA Cafe', 'Coffee at Azen, or relax at SUA Cafe']] }
 ];
 const L = o => o[lang] || o.id;
 const LI = a => (lang === 'en' ? a[1] : a[0]);
@@ -452,14 +468,15 @@ async function load(keepView) {
     O = null;
     draw();
     if (G.ok && !Object.keys(PH).length)
-        run('getPhotos', TOKEN).then(p => { PH = p || {}; if (V.view === 'order')
+        run('getPhotos', TOKEN).then(p => { PH = p || {}; if (V.view === 'order' || V.view === 'menu')
             draw(); }).catch(() => { });
 }
 const langSwitch = () => ("<div class=\"lang gl\" role=\"group\" aria-label=\"" + (lang === 'id' ? 'Bahasa' : 'Language') + "\"><button data-a=\"lang\" data-v=\"id\" class=\"" + (lang === 'id' ? 'on' : '') + "\" aria-pressed=\"" + (lang === 'id') + "\">ID</button><button data-a=\"lang\" data-v=\"en\" class=\"" + (lang === 'en' ? 'on' : '') + "\" aria-pressed=\"" + (lang === 'en') + "\">EN</button></div>");
 const logo = () => ("<div class=\"logo\" role=\"img\" aria-label=\"Ndalem Kemetiran Malioboro\">" + (IMG ? ("<img class=\"m\" src=\"" + (IMG) + "nk-mark-ink.png\" alt=\"\"><img class=\"w\" src=\"" + (IMG) + "nk-wordmark-ink.png\" alt=\"\">") : '<span class="tx">Ndalem Kemetiran<br>Malioboro</span>') + "</div>");
 const backBtn = (to, label) => ("<button class=\"back\" data-a=\"go\" data-v=\"" + (to) + "\"><span aria-hidden=\"true\">\u2039</span> " + (esc(label || t('back'))) + "</button>");
 const nightsOf = () => { const s = G.stay || {}; return s.ci && s.co ? Math.round((Date.parse(s.co) - Date.parse(s.ci)) / 86400000) : 0; };
-const hasBf = () => !!(G.stay && G.stay.bf);
+const bfPax = () => (G.stay && G.stay.bf) || ((G.days || []).find(d => d.pax) || {}).pax || 0;
+const hasBf = () => bfPax() > 0;
 const firstName = () => G.guest || '';
 function draw() {
     const app = document.getElementById('app');
@@ -468,17 +485,29 @@ function draw() {
         return;
     if (!G.ok) {
         const m = G.message === 'expired' ? 'expired' : G.message === 'invalid' ? 'invalid' : 'error';
+        if (m === 'expired') {
+            app.innerHTML = byeView();
+            return drawSheet();
+        }
         app.innerHTML = ("<div class=\"top\">" + (logo()) + (langSwitch()) + "</div><div class=\"msg gl\">" + (esc(t(m))) + "</div>" + (m === 'error' ? ("<button class=\"btn2 main\" data-a=\"retry\">" + (t('retry')) + "</button>") : ''));
         return drawSheet();
     }
-    const views = { home: homeView, house: houseView, places: placesView, order: orderView };
+    const views = { home: homeView, house: houseView, places: placesView, order: orderView, menu: menuView };
     app.innerHTML = (views[V.view] || homeView)();
     drawSheet();
+}
+const HOTEL_WA = '6282241938880', REVIEW_URL = 'https://maps.app.goo.gl/ixX9PyV6bQE9zxvV6';
+function byeView() {
+    return ("<div class=\"top\">" + (logo()) + (langSwitch()) + "</div>\n    <section class=\"hero bye\">" + (KAWUNG) + "<div class=\"glow\" aria-hidden=\"true\"></div>\n      <span class=\"eyebrow\" style=\"color:#F3CFDA\">" + (t('byeEy')) + "</span><h1>" + (t('byeT')) + "</h1><p>" + (t('byeP')) + "</p></section>\n    <div class=\"bye-c gl\"><p>" + (t('byeBookP')) + "</p><a class=\"btn2 wa\" href=\"" + (esc(wa(HOTEL_WA, t('byeBookMsg')))) + "\" target=\"_blank\" rel=\"noopener\">" + (IC.wa) + " " + (t('byeBook')) + "</a>\n      <a class=\"sua-num\" style=\"text-align:center;color:var(--muted)\" href=\"https://wa.me/" + (HOTEL_WA) + "\" target=\"_blank\" rel=\"noopener\">WhatsApp <b>+62 822-4193-8880</b></a></div>\n    <div class=\"bye-c gl\"><span class=\"stars\" aria-hidden=\"true\">\u2605\u2605\u2605\u2605\u2605</span><p>" + (t('byeRevP')) + "</p><a class=\"btn2 main\" href=\"" + (REVIEW_URL) + "\" target=\"_blank\" rel=\"noopener\">" + (t('byeRev')) + " <span aria-hidden=\"true\">\u2197</span></a></div>\n    <p class=\"foot\">" + (t('foot')) + "</p>");
+}
+function menuView() {
+    const all = G.menu.items || [], card = it => ("<div class=\"it gl ro\"><div class=\"ph\">" + (PH[it.code] ? ("<img src=\"" + (esc(PH[it.code])) + "\" alt=\"\" loading=\"lazy\">") : esc(it.code)) + "</div><span class=\"nm\">" + (esc(it.code)) + ". " + (esc(it.name)) + "</span>" + (it.variants.length ? ("<small class=\"hint\">" + (esc(it.variants.join(' / '))) + "</small>") : '') + "</div>");
+    return ("<div class=\"top\">" + (backBtn('home', t('home'))) + (langSwitch()) + "</div>\n    <div><span class=\"eyebrow\">" + (esc(fill(t('perPax'), { p: rupiah(G.menu.addonPrice) }))) + " \u00B7 " + (t('inclV')) + "</span><h1 class=\"pt\">" + (t('mnT')) + "</h1><p class=\"sub\">" + (t('mnP')) + "</p></div>\n    <div class=\"kv gl\">" + (G.menu.from && G.menu.until ? ("<span>" + (t('mnHrs')) + "</span><b>" + (esc(G.menu.from)) + " \u2013 " + (esc(G.menu.until)) + "</b>") : '') + "<span>" + (t('mnServe')) + "</span><b>" + (t('mnServeV')) + "</b><span>" + (t('mnBy')) + "</span><b>" + (t('mnByV')) + "</b></div>\n    <p class=\"cat\">" + (t('food')) + "</p><div class=\"g\">" + (all.filter(i => !DRINK.test(i.cat)).map(card).join('')) + "</div>\n    <p class=\"cat\">" + (t('drink')) + "</p><div class=\"g\">" + (all.filter(i => DRINK.test(i.cat)).map(card).join('')) + "</div>\n    <a class=\"btn2 wa\" href=\"" + (esc(wa(G.hotelWa, fill(t('addMsg'), { g: firstName() || (lang === 'id' ? 'tamu' : 'a guest'), r: G.room || '' })))) + "\" target=\"_blank\" rel=\"noopener\">" + (IC.wa) + " " + (t('addBtn')) + "</a>");
 }
 function homeView() {
     const s = G.stay || {}, n = nightsOf(), bf = hasBf(), canOrder = bf && (G.days || []).length > 0;
     const tile = (a, v, bub, ic, title, sub, wide) => ("<button class=\"tile gl" + (wide ? ' wide' : '') + "\" data-a=\"" + (a) + "\" data-v=\"" + (v) + "\"><span class=\"bub " + (bub) + "\">" + (ic) + "</span><span><b>" + (esc(title)) + "</b><small>" + (esc(sub)) + "</small></span>" + (wide ? '<span class="go" aria-hidden="true">›</span>' : '') + "</button>");
-    return ("<div class=\"top\">" + (logo()) + (langSwitch()) + "</div>\n    <section class=\"hero\" aria-label=\"" + (esc(t('hi'))) + "\">" + (KAWUNG) + "<div class=\"glow\" aria-hidden=\"true\"></div>\n      " + (n ? ("<div class=\"stamp\" aria-hidden=\"true\"><div><b>" + (n) + "</b><span>" + (t('nights')) + "</span></div></div>") : '') + "\n      <span class=\"eyebrow\" style=\"color:#F3CFDA\">" + (t('sugeng')) + "</span>\n      <h1>" + (esc(t('hi'))) + (firstName() ? (", <em class=\"" + (firstName().length > 14 ? 'nm-xl' : firstName().length > 10 ? 'nm-l' : '') + "\">" + (esc(firstName())) + "</em>") : '') + "</h1>\n      <p>" + (t('heroSub')) + "</p>\n      <div class=\"pills\">" + (s.ci && s.co ? ("<span class=\"pill\">" + (esc(dayShort(s.ci))) + " \u2192 " + (esc(dayShort(s.co))) + "</span>") : '') + (bf ? ("<span class=\"pill bf\">" + (esc(fill(t('bfPill'), { n: s.bf }))) + "</span>") : ("<span class=\"pill\">" + (t('roomOnly')) + "</span>")) + "</div>\n      " + (canOrder ? ("<button class=\"cta\" data-a=\"go\" data-v=\"order\">" + (t('ctaBf')) + " <i aria-hidden=\"true\">\u2192</i></button><button class=\"hlink\" data-a=\"sheet\" data-v=\"meal\">" + (t('howLink')) + "</button>") : ("<button class=\"cta\" data-a=\"sheet\" data-v=\"cafe\">" + (t('ctaCafe')) + " <i aria-hidden=\"true\">\u2192</i></button>" + (bf ? '' : ("<button class=\"hlink\" data-a=\"sheet\" data-v=\"addbf\">" + (t('addLink')) + "</button>")))) + "\n    </section>\n    <div class=\"row2\"><h2>" + (t('explore')) + "</h2><span class=\"small\">" + (t('exploreSub')) + "</span></div>\n    <div class=\"bento\">\n      " + (tile('go', 'house', 'b5', IC.hanger, t('tHouse'), t('tHouseS'))) + "\n      " + (tile('sheet', 'wifi', 'b2', IC.wifi, t('tWifi'), t('tWifiS'))) + "\n      " + (tile('go', 'places', 'b3', IC.map, t('tPlaces'), fill(t('tPlacesS'), { n: PL.length }))) + "\n      " + (bf ? tile('sheet', 'meal', 'b4', IC.cup, t('tMeal'), t('tMealS')) : tile('sheet', 'addbf', 'b4', IC.cup, t('tAdd'), fill(t('tAddS'), { p: rupiah(G.menu.addonPrice) }))) + "\n      " + (tile('sheet', 'cafe', 'b6', IC.coffee, t('tCafe'), t('tCafeS'), true)) + "\n      " + (tile('sheet', 'contact', 'b7', IC.chat, t('tContact'), t('tContactS'), true)) + "\n    </div>\n    <p class=\"foot\">" + (t('foot')) + "</p>");
+    return ("<div class=\"top\">" + (logo()) + (langSwitch()) + "</div>\n    <section class=\"hero\" aria-label=\"" + (esc(t('hi'))) + "\">" + (KAWUNG) + "<div class=\"glow\" aria-hidden=\"true\"></div>\n      " + (n ? ("<div class=\"stamp\" aria-hidden=\"true\"><div><b>" + (n) + "</b><span>" + (t('nights')) + "</span></div></div>") : '') + "\n      <span class=\"eyebrow\" style=\"color:#F3CFDA\">" + (t('sugeng')) + "</span>\n      <h1>" + (esc(t('hi'))) + (firstName() ? (", <em class=\"" + (firstName().length > 14 ? 'nm-xl' : firstName().length > 10 ? 'nm-l' : '') + "\">" + (esc(firstName())) + "</em>") : '') + "</h1>\n      <p>" + (t('heroSub')) + "</p>\n      <div class=\"pills\">" + (s.ci && s.co ? ("<span class=\"pill\">" + (esc(dayShort(s.ci))) + " \u2192 " + (esc(dayShort(s.co))) + "</span>") : '') + (bf ? ("<span class=\"pill bf\">" + (esc(fill(t('bfPill'), { n: bfPax() }))) + "</span>") : ("<span class=\"pill\">" + (t('roomOnly')) + "</span>")) + "</div>\n      " + (canOrder ? ("<button class=\"cta\" data-a=\"go\" data-v=\"order\">" + (t('ctaBf')) + " <i aria-hidden=\"true\">\u2192</i></button><button class=\"hlink\" data-a=\"sheet\" data-v=\"meal\">" + (t('howLink')) + "</button>") : ("<button class=\"cta\" data-a=\"sheet\" data-v=\"cafe\">" + (t('ctaCafe')) + " <i aria-hidden=\"true\">\u2192</i></button>" + (bf ? '' : ("<button class=\"hlink\" data-a=\"sheet\" data-v=\"addbf\">" + (t('addLink')) + "</button>")))) + "\n    </section>\n    <div class=\"row2\"><h2>" + (t('explore')) + "</h2><span class=\"small\">" + (t('exploreSub')) + "</span></div>\n    <div class=\"bento\">\n      " + (tile('go', 'house', 'b5', IC.hanger, t('tHouse'), t('tHouseS'))) + "\n      " + (tile('sheet', 'wifi', 'b2', IC.wifi, t('tWifi'), t('tWifiS'))) + "\n      " + (tile('go', 'places', 'b3', IC.map, t('tPlaces'), fill(t('tPlacesS'), { n: PL.length }))) + "\n      " + (bf ? tile('sheet', 'meal', 'b4', IC.cup, t('tMeal'), t('tMealS')) : tile('sheet', 'addbf', 'b4', IC.cup, t('tAdd'), fill(t('tAddS'), { p: rupiah(G.menu.addonPrice) }))) + "\n      " + (tile('sheet', 'cafe', 'b6', IC.coffee, t('tCafe'), t('tCafeS'), true)) + "\n      " + (tile('sheet', 'contact', 'b7', IC.chat, t('tContact'), t('tContactS'), true)) + "\n    </div>\n    <p class=\"foot\">" + (t('foot')) + "</p>");
 }
 function drawSheet() {
     const L2 = document.getElementById('layer');
@@ -495,10 +524,10 @@ function drawSheet() {
         h = ("<span class=\"bub b7\">" + (IC.chat) + "</span><h2>" + (t('tContact')) + "</h2><p class=\"p\">" + (t('contactP')) + "</p>\n      <a class=\"btn2 wa\" href=\"https://wa.me/" + (esc(G.hotelWa)) + "\" target=\"_blank\" rel=\"noopener\">" + (IC.wa) + " WhatsApp +62 822-4193-8880</a>");
     else if (V.sheet === 'cafe') {
         const link = wa(G.cafeWa, fill(t('cafeMsg'), { g: name1, r: room }));
-        h = ("<h2>" + (t('rs')) + "</h2><p class=\"p\">" + (t('cafeP')) + "</p>\n      <div class=\"sua\">" + (IMG ? ("<img class=\"sua-logo\" src=\"" + (IMG) + "sua-logo.png\" alt=\"SUA Coffee\">") : '<span class="sua-word">SUA</span>') + "\n        <div class=\"sua-t\"><small>WhatsApp</small><em>Order</em></div><div class=\"sua-rule\">Order made easy</div>\n        " + (IMG ? ("<a class=\"sua-frame\" href=\"" + (esc(link)) + "\" target=\"_blank\" rel=\"noopener\" aria-label=\"QR WhatsApp SUA Coffee\"><img src=\"" + (IMG) + "sua-qr.png\" alt=\"QR code WhatsApp SUA Coffee\" width=\"120\" height=\"120\"></a>") : '') + "\n        <a class=\"btn2 wa\" href=\"" + (esc(link)) + "\" target=\"_blank\" rel=\"noopener\">" + (IC.wa) + " " + (t('cafeBtn')) + "</a>\n        <a class=\"sua-num\" href=\"" + (esc(link)) + "\" target=\"_blank\" rel=\"noopener\">WhatsApp <b>+62 812-9090-2648</b></a>\n        <div class=\"sua-rule\">" + (t('hours')) + "</div>\n        <div class=\"sua-hrs\"><div><span>Shift 1</span><b>08:00 \u2013 13:00</b></div><div><span>Shift 2</span><b>16:00 \u2013 23:30</b></div></div>\n        <p class=\"sua-end\">Thank you &amp; enjoy!</p></div>\n      <p class=\"small\">" + (t('cafeName')) + "</p>");
+        h = ("<h2>" + (t('rs')) + "</h2><p class=\"p\">" + (t('cafeP')) + "</p>\n      <div class=\"sua\">" + (IMG ? ("<img class=\"sua-logo\" src=\"" + (IMG) + "sua-cafe-logo.png\" alt=\"SUA Cafe\" width=\"92\" height=\"49\">") : '<span class="sua-word">SUA</span>') + "\n        <div class=\"sua-t\"><small>WhatsApp</small><em>Order</em></div>\n        <div class=\"sua-disc\"><b>10%</b><div><span>" + (t('discT')) + "</span><small>" + (t('discS')) + "</small></div></div><div class=\"sua-rule\">Order made easy</div>\n        " + (IMG ? ("<a class=\"sua-frame\" href=\"" + (esc(link)) + "\" target=\"_blank\" rel=\"noopener\" aria-label=\"QR WhatsApp SUA Cafe\"><img src=\"" + (IMG) + "sua-qr.png\" alt=\"QR code WhatsApp SUA Cafe\" width=\"120\" height=\"120\"></a>") : '') + "\n        <a class=\"btn2 wa\" href=\"" + (esc(link)) + "\" target=\"_blank\" rel=\"noopener\">" + (IC.wa) + " " + (t('cafeBtn')) + "</a>\n        <a class=\"sua-num\" href=\"" + (esc(link)) + "\" target=\"_blank\" rel=\"noopener\">WhatsApp <b>+62 812-9090-2648</b></a>\n        <div class=\"sua-rule\">" + (t('hours')) + "</div>\n        <div class=\"sua-hrs\"><div><span>Shift 1</span><b>08:00 \u2013 13:00</b></div><div><span>Shift 2</span><b>16:00 \u2013 23:30</b></div></div>\n        <p class=\"sua-end\">Thank you &amp; enjoy!</p></div>\n      <p class=\"small\">" + (t('cafeName')) + "</p>");
     }
     else if (V.sheet === 'addbf')
-        h = ("<span class=\"bub b4\">" + (IC.cup) + "</span><h2>" + (t('addT')) + "</h2><p class=\"p\">" + (t('addP')) + "</p>\n      <div class=\"kv gl\"><span>" + (t('price')) + "</span><b>" + (esc(fill(t('perPax'), { p: rupiah(G.menu.addonPrice) }))) + "</b><span>" + (t('incl')) + "</span><b>" + (t('inclV')) + "</b></div>\n      <a class=\"btn2 wa\" href=\"" + (esc(wa(G.hotelWa, fill(t('addMsg'), { g: name1, r: room })))) + "\" target=\"_blank\" rel=\"noopener\">" + (IC.wa) + " " + (t('chatRec')) + "</a>\n      <button class=\"btn2 line\" data-a=\"sheet\" data-v=\"cafe\">" + (t('orCafe')) + "</button>");
+        h = ("<span class=\"bub b4\">" + (IC.cup) + "</span><h2>" + (t('addT')) + "</h2><p class=\"p\">" + (t('addP')) + "</p>\n      <div class=\"kv gl\"><span>" + (t('price')) + "</span><b>" + (esc(fill(t('perPax'), { p: rupiah(G.menu.addonPrice) }))) + "</b><span>" + (t('incl')) + "</span><b>" + (t('inclV')) + "</b></div>\n      <button class=\"btn2 main\" data-a=\"go\" data-v=\"menu\">" + (t('seeMenu')) + " \u2192</button>\n      <a class=\"btn2 wa\" href=\"" + (esc(wa(G.hotelWa, fill(t('addMsg'), { g: name1, r: room })))) + "\" target=\"_blank\" rel=\"noopener\">" + (IC.wa) + " " + (t('chatRec')) + "</a>\n      <button class=\"btn2 line\" data-a=\"sheet\" data-v=\"cafe\">" + (t('orCafe')) + "</button>");
     else if (V.sheet === 'meal')
         h = ("<span class=\"bub b4\">" + (IC.cup) + "</span><h2>" + (t('howT')) + "</h2>\n      <div style=\"display:flex;flex-direction:column;gap:12px\"><div class=\"li\"><i>1</i><span>" + (t('how1')) + "</span></div><div class=\"li\"><i>2</i><span>" + (t('how2')) + "</span></div><div class=\"li\"><i>3</i><span>" + (t('how3')) + "</span></div></div>\n      " + ((G.days || []).length ? ("<button class=\"btn2 main\" data-a=\"go\" data-v=\"order\">" + (t('ctaBf')) + " \u2192</button>") : ''));
     else if (V.sheet === 'place') {
