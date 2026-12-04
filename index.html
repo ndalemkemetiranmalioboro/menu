@@ -1,101 +1,371 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Menu · Ndalem Kemetiran Malioboro</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex"><title>Ndalem Kemetiran Malioboro</title>
 <meta charset="utf-8">
 <meta name="theme-color" content="#6E1D3D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>
-  * { box-sizing: border-box; margin: 0; }
-  body { background: #EDE7DF; color: #2B1B1F; font: 15px -apple-system, Segoe UI, Roboto, sans-serif; padding: 12px 16px 28px; }
-  #app { max-width: 460px; margin: 0 auto; background: #FBF7F2; border-radius: 22px; padding: 18px 14px; display: grid; gap: 11px; }
-  .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-  .t { font: 400 23px Georgia, serif; } .s { color: #7A6A62; font-size: 13.5px; }
-  .lang { display: flex; border: 1.5px solid #E4D9CC; border-radius: 9px; overflow: hidden; flex: 0 0 auto; }
-  .lang button { border: 0; background: #fff; padding: 6px 10px; font-weight: 800; font-size: 12px; color: #7A6A62; }
-  .lang button.on { background: #6E1D3D; color: #fff; }
-  .cat { font-size: 11px; font-weight: 800; letter-spacing: 1.5px; color: #7A6A62; margin-top: 4px; }
-  button, a.btn { font: inherit; cursor: pointer; color: inherit; }
-  .g { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: start; }
-  .it { background: #fff; border: 2px solid transparent; border-radius: 12px; overflow: hidden; text-align: left; font-weight: 700; cursor: pointer; }
-  .it.on { border-color: #6E1D3D; } .it img, .it .no { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: grid; place-items: center; background: #EFE7DC; color: #C9B8A6; font: 700 30px Georgia, serif; }
-  .it span { display: block; padding: 6px 8px 8px; font-size: 13.5px; }
-  .vs { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 6px 8px; } .vs b { flex: 1; text-align: center; border: 1.5px solid #E4D9CC; border-radius: 8px; padding: 7px 4px; font-size: 12.5px; }
-  .vs b.on, .chip.on, .sl button.on { background: #6E1D3D; color: #fff; border-color: #6E1D3D; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .chip { background: #fff; border: 1.5px solid #E4D9CC; border-radius: 10px; padding: 9px 12px; font-weight: 700; }
-  .btn { display: block; width: 100%; background: #6E1D3D; color: #fff; border: 0; border-radius: 13px; padding: 15px; text-align: center; font-weight: 800; text-decoration: none; }
-  .btn.ghost { background: #fff; color: #6E1D3D; border: 1.5px solid #6E1D3D; } .btn.wa { background: #1FA855; }
-  .btn:disabled { opacity: .35; cursor: default; }
-  .big { width: 100%; background: #fff; border: 1.5px solid #E4D9CC; border-radius: 15px; padding: 18px; font-weight: 800; font-size: 18px; text-align: left; }
-  .big small { display: block; font-weight: 500; font-size: 13px; color: #7A6A62; margin-top: 4px; }
-  .big.done { background: #F2EEF8; border-color: #D9CFEA; cursor: default; }
-  .sl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-  .sl button { background: #fff; border: 1.5px solid #E4D9CC; border-radius: 10px; padding: 11px 0; font-weight: 700; }
-  .sl button:disabled { color: #C9B8A6; cursor: default; }
-  .box { background: #fff; border-radius: 14px; padding: 13px; line-height: 1.7; }
-  .warn { background: #FFF1D6; color: #5C3D00; border-radius: 12px; padding: 12px 13px; font-weight: 700; }
-  .skip { background: none; border: 0; color: #7A6A62; text-decoration: underline; padding: 4px; }
-  input.free { width: 100%; font: inherit; padding: 11px 12px; border-radius: 10px; border: 1.5px solid #E4D9CC; }
-  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #2B1B1F; color: #fff; padding: 12px 18px; border-radius: 12px; font-weight: 600; max-width: 90vw; }
-  .ok { font-size: 46px; color: #1FA855; text-align: center; }
-  .load { text-align: center; color: #7A6A62; padding: 40px 0; }
-  .stay { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; line-height: 1.5; }
-  .stay span { color: #7A6A62; } .stay b { text-align: right; }
-  .saving { text-align: center; padding: 60px 10px; display: grid; gap: 14px; justify-items: center; }
-  .spin { width: 48px; height: 48px; border: 5px solid #E4D9CC; border-top-color: #6E1D3D; border-radius: 50%; animation: spin .9s linear infinite; }
+  
+  :root { --ink: #2A1A20; --muted: #6E5E63; --wine: #6E1D3D; --deep: #4A1028; --sans: 'Plus Jakarta Sans', -apple-system, 'Segoe UI', Roboto, sans-serif; --serif: 'Cormorant Garamond', Georgia, serif; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; min-height: 100vh; font: 15px/1.45 var(--sans); color: var(--ink); background-color: #FAF6F5;
+    background-image: radial-gradient(60% 26% at 100% 0%, #F3CFDA 0, rgba(243,207,218,0) 100%), radial-gradient(60% 26% at 0% 55%, #F7EEDC 0, rgba(247,238,220,0) 100%),
+      radial-gradient(70% 28% at 100% 100%, #E7ECF5 0, rgba(231,236,245,0) 100%), linear-gradient(175deg, #FDFAF9 0%, #FAF6F5 60%, #F7E6EC 100%); background-attachment: fixed; }
+  body.lock { overflow: hidden; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  a { color: var(--wine); }
+  b { font-weight: 700; }
+  #app { max-width: 440px; margin: 0 auto; padding: 16px 18px 40px; display: flex; flex-direction: column; gap: 16px; }
+  #app > * { flex-shrink: 0; }
+  .gl { position: relative; background: linear-gradient(118deg, rgba(255,255,255,.7) 0%, rgba(255,255,255,0) 44%), rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.85);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 1px 2px rgba(74,16,40,.05), 0 18px 36px -22px rgba(74,16,40,.38); -webkit-backdrop-filter: blur(18px) saturate(170%); backdrop-filter: blur(18px) saturate(170%); }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .logo { display: flex; align-items: flex-end; min-height: 32px; }
+  .logo .m { height: 28px; width: auto; display: block; } .logo .w { width: 130px; height: auto; display: block; margin: 0 0 1px -5px; }
+  .logo .tx { font: 600 19px/1.1 var(--serif); color: var(--deep); }
+  .lang { display: flex; padding: 3px; gap: 3px; border-radius: 12px; flex: 0 0 auto; }
+  .lang button { min-width: 44px; height: 36px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font: 800 12px/1 var(--sans); }
+  .lang button.on { background: var(--wine); color: #fff; }
+  .back { display: inline-flex; align-items: center; gap: 4px; align-self: flex-start; min-height: 44px; margin: -6px 0; border: 0; background: none; padding: 0; font: 600 15px/1 var(--sans); color: var(--wine); text-decoration: none; }
+  .back span { font-size: 20px; }
+  .eyebrow { display: block; font: 700 11px/14px var(--sans); letter-spacing: 1.4px; text-transform: uppercase; color: var(--wine); }
+  h1.pt { margin: 4px 0 0; font: 600 34px/38px var(--serif); overflow-wrap: anywhere; }
+  .sub { margin: 2px 0 0; font-size: 13.5px; line-height: 19px; color: var(--muted); }
+  .muted { color: var(--muted); }
+  .load { text-align: center; color: var(--muted); padding: 80px 0; }
+  .msg { padding: 18px; border-radius: 20px; font-size: 15px; line-height: 22px; }
+  
+  .hero { position: relative; overflow: hidden; border-radius: 28px; padding: 22px 20px 20px; color: #FFFDF9; background: linear-gradient(150deg, #86304F 0%, #6E1D3D 48%, #4A1028 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 26px 44px -22px rgba(74,16,40,.7); }
+  .hero .kw { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .55; }
+  .hero .glow { position: absolute; right: -60px; top: -70px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(243,207,218,.45), rgba(243,207,218,0) 70%); }
+  .hero > *:not(svg):not(.glow):not(.stamp) { position: relative; }
+  .stamp { position: absolute; z-index: 2; right: 16px; top: 16px; width: 74px; height: 74px; border-radius: 50%; display: grid; place-items: center; text-align: center;
+    background: #F3CFDA; color: #4A1028; transform: rotate(10deg); box-shadow: 0 10px 18px -10px rgba(0,0,0,.5); border: 2px dashed rgba(74,16,40,.35); }
+  .stamp b { display: block; font: 700 26px/1 var(--serif); }
+  .stamp span { display: block; font: 800 9px/1.2 var(--sans); letter-spacing: 1px; text-transform: uppercase; }
+  .hero h1 { margin: 8px 0 0; font: 600 38px/40px var(--serif); max-width: 230px; }
+  .hero h1 { overflow-wrap: anywhere; }
+  .hero h1 em { font-style: italic; color: #F3CFDA; }
+  .hero h1 em.nm-l { font-size: 30px; } .hero h1 em.nm-xl { font-size: 25px; }
+  .hero p { margin: 8px 0 0; font-size: 13.5px; line-height: 19px; color: #E5CFD7; max-width: 240px; text-wrap: balance; }
+  .pills { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 16px; }
+  .pill { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 999px; font: 700 12.5px/1 var(--sans); background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.25); }
+  .pill.bf { background: #FCE3C8; color: #9A5A12; border: 0; }
+  .cta { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 60px; padding: 0 10px 0 20px; border: 0; border-radius: 18px; text-align: left;
+    background: #FFFDF9; color: #4A1028; font: 800 16px/1.2 var(--sans); box-shadow: 0 14px 24px -14px rgba(0,0,0,.55); }
+  .cta i { flex: 0 0 auto; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 14px; background: var(--wine); color: #fff; font-style: normal; font-size: 20px; }
+  .hlink { display: block; margin: 10px auto 0; border: 0; background: none; min-height: 40px; padding: 0 8px; font: 600 13.5px/1 var(--sans); color: #F3CFDA; text-decoration: underline; text-underline-offset: 3px; }
+  
+  .row2 { display: flex; align-items: baseline; justify-content: space-between; margin-top: 2px; }
+  .row2 h2 { margin: 0; font: 600 26px/30px var(--serif); }
+  .bento { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .tile { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 12px; min-height: 132px; padding: 16px; border-radius: 22px; text-align: left; color: var(--ink); text-decoration: none;
+    transition: transform .2s cubic-bezier(.2,.8,.25,1); }
+  .tile:active { transform: scale(.97); }
+  .bub { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 16px; flex: 0 0 auto; }
+  .bub svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .tile b { display: block; font: 700 16px/20px var(--sans); } .tile small { display: block; margin-top: 2px; font-size: 13px; line-height: 17px; color: var(--muted); }
+  .tile.wide { grid-column: 1 / -1; flex-direction: row; align-items: center; min-height: 84px; }
+  .tile .go { margin-left: auto; font-size: 22px; color: var(--wine); }
+  .b1 { background: #F7E6EC; color: #6E1D3D; } .b2 { background: #CFE2F3; color: #1C2E5C; } .b3 { background: #D9EAD3; color: #1E5A28; } .b4 { background: #FCE3C8; color: #9A5A12; }
+  .b5 { background: #E0C394; color: #4A2E1E; } .b6 { background: #3E2A22; color: #FCE3C8; } .b7 { background: #6E1D3D; color: #fff; }
+  .foot { margin: 4px 0 0; text-align: center; font: italic 600 18px/24px var(--serif); color: var(--wine); }
+  
+  .dim { position: fixed; inset: 0; z-index: 5; background: rgba(42,26,32,.34); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); animation: fade .22s ease-out both; }
+  .sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; margin: 0 auto; max-width: 440px; max-height: 88vh; overflow-y: auto; padding: 12px 20px 26px; background: #FFFDFD; border-radius: 30px 30px 0 0;
+    box-shadow: 0 -20px 44px -16px rgba(74,16,40,.45); animation: up .34s cubic-bezier(.2,.8,.25,1) both; display: flex; flex-direction: column; gap: 14px; }
+  .sheet > * { flex-shrink: 0; }
+  .grab { width: 44px; height: 5px; border-radius: 4px; background: #E5CFD7; margin: 0 auto 4px; }
+  .x { position: absolute; top: 12px; right: 14px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #F7E6EC; color: var(--wine); font: 700 16px/1 var(--sans); }
+  .sheet h2 { margin: 0; font: 600 32px/36px var(--serif); padding-right: 48px; }
+  .sheet .bub { width: 52px; height: 52px; border-radius: 18px; } .sheet .bub svg { width: 26px; height: 26px; }
+  .kv { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; padding: 14px 16px; border-radius: 18px; align-items: baseline; }
+  .kv span { font: 700 11px/16px var(--sans); letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+  .kv b { font: 600 15px/20px var(--sans); text-align: right; overflow-wrap: anywhere; }
+  .li { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 21px; }
+  .li i { flex: 0 0 auto; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 10px; background: var(--wine); color: #fff; font: 700 15px/1 var(--serif); font-style: normal; }
+  .btn2 { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 52px; padding: 0 16px; border-radius: 16px; font: 700 15.5px/1.2 var(--sans); text-decoration: none; text-align: center; }
+  .btn2.wa { background: linear-gradient(180deg, #22B45C, #1A9A4E); color: #fff; border: 0; }
+  .btn2.line { background: #fff; color: var(--wine); border: 1.5px solid rgba(110,29,61,.4); }
+  .btn2.main { background: linear-gradient(180deg, #7E2447, #6E1D3D); color: #fff; border: 0; box-shadow: 0 12px 22px -14px rgba(74,16,40,.7); }
+  .btn2:disabled { opacity: .4; cursor: default; }
+  .p { margin: 0; font-size: 15px; line-height: 22px; color: var(--muted); }
+  .small { margin: 0; font-size: 13px; line-height: 18px; color: var(--muted); }
+  
+  .sua { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 22px 18px 18px; border-radius: 24px; background: linear-gradient(180deg, #F7F1EB, #EFE6DD); border: 1.5px solid #1F4A38;
+    box-shadow: inset 0 0 0 4px #F7F1EB, inset 0 0 0 5px rgba(31,74,56,.3), 0 18px 30px -22px rgba(31,74,56,.7); color: #1F4A38; text-align: center; }
+  .sua-logo { width: 92px; height: auto; } .sua-word { font: 700 30px/1 var(--sans); letter-spacing: 4px; }
+  .sua-t { display: flex; flex-direction: column; align-items: center; line-height: 1; }
+  .sua-t small { font: 700 15px/1 var(--sans); letter-spacing: 5px; text-transform: uppercase; padding-left: 5px; }
+  .sua-t em { font: italic 600 46px/1 var(--serif); margin-top: -2px; }
+  .sua-rule { display: flex; align-items: center; gap: 10px; align-self: stretch; margin-top: 6px; font: 700 11px/1 var(--sans); letter-spacing: 3px; text-transform: uppercase; }
+  .sua-rule:before, .sua-rule:after { content: ''; flex: 1; height: 1px; background: rgba(31,74,56,.4); }
+  .sua-frame { display: block; padding: 8px; background: #fff; border-radius: 14px; border: 1px solid rgba(31,74,56,.18); }
+  .sua-frame img { display: block; width: 120px; height: 120px; }
+  .sua .btn2.wa { align-self: stretch; }
+  .sua-num { margin: -2px 0 0; font: 600 14px/20px var(--sans); color: #1F4A38; text-decoration: none; } .sua-num b { white-space: nowrap; }
+  .sua-hrs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-self: stretch; }
+  .sua-hrs div { padding: 10px 8px; border-radius: 14px; background: rgba(255,255,255,.72); border: 1px solid rgba(31,74,56,.18); }
+  .sua-hrs span { display: block; font: 700 11px/14px var(--sans); letter-spacing: 1.5px; text-transform: uppercase; opacity: .75; }
+  .sua-hrs b { display: block; margin-top: 3px; font: 700 16px/20px var(--sans); font-variant-numeric: tabular-nums; }
+  .sua-end { margin: 2px 0 0; font: 700 11px/1 var(--sans); letter-spacing: 3px; text-transform: uppercase; opacity: .7; }
+  
+  .seg { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; gap: 4px; border-radius: 14px; }
+  .seg button { min-height: 44px; border: 0; border-radius: 11px; background: transparent; font: 700 14.5px/1 var(--sans); color: var(--muted); transition: background .2s ease-out, color .2s ease-out; }
+  .seg button.on { background: var(--wine); color: #fff; box-shadow: 0 8px 16px -10px rgba(74,16,40,.7); }
+  .panel { display: flex; flex-direction: column; gap: 14px; animation: rise .32s cubic-bezier(.2,.8,.25,1) both; }
+  .lead { margin: 0; font-size: 15px; line-height: 22px; }
+  .info { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border-radius: 16px; }
+  .info > i { flex: 0 0 auto; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; font-style: normal; }
+  .info b.t { display: block; font: 700 15px/20px var(--sans); } .info span.s { display: block; margin-top: 2px; font-size: 14px; line-height: 20px; color: var(--muted); }
+  .info .k { display: block; font: 700 11px/14px var(--sans); letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); }
+  .info .big { display: block; font: 600 22px/26px var(--serif); }
+  .stage { position: relative; height: 250px; border-radius: 24px; overflow: hidden; background: linear-gradient(90deg, #5A3A28 0%, #6B4630 30%, #5E3D2A 55%, #6F4932 80%, #5A3A28 100%); }
+  .stage .grain { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .35; }
+  .hang { position: absolute; left: 50%; top: 22px; margin-left: -58px; width: 116px; transform-origin: 58px 46px; animation: swing 1.1s cubic-bezier(.3,1.4,.5,1) both; }
+  .empty { position: absolute; left: 50%; top: 96px; transform: translateX(-50%); padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,.14); border: 1px dashed rgba(255,255,255,.5); color: #F7EEDC; font: 700 13px/1 var(--sans); white-space: nowrap; }
+  .lever { position: absolute; z-index: 3; left: 50%; top: 57px; margin-left: -92px; width: 110px; height: 22px; border-radius: 12px; background: linear-gradient(180deg, #D8D4CF, #9A958F); box-shadow: 0 6px 10px -4px rgba(0,0,0,.6); }
+  .lever:after { content: ''; position: absolute; right: 6px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle, #2A2A2A 35%, #BDB8B2 40%); }
+  .plate { position: absolute; left: 50%; top: -30px; margin-left: 12px; width: 52px; height: 170px; border-radius: 12px; background: linear-gradient(180deg, #1E1E1E, #0F0F0F); box-shadow: inset 0 0 0 3px #8F8A84; }
+  .signs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .sign { display: flex; flex-direction: column; align-items: center; gap: 6px; min-height: 84px; padding: 10px 6px; border-radius: 16px; text-align: center; font: 700 12px/15px var(--sans); color: var(--ink); }
+  .sign.on { box-shadow: 0 0 0 2.5px var(--wine), 0 14px 26px -16px rgba(74,16,40,.55); }
+  .sign .mini { width: 26px; height: 36px; border-radius: 13px 13px 4px 4px; background: #D9B98C; position: relative; box-shadow: inset 0 0 0 1px rgba(90,58,40,.35); }
+  .sign .mini:before { content: ''; position: absolute; left: 50%; top: 5px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #FAF6F5; box-shadow: inset 0 0 0 1px rgba(90,58,40,.35); }
+  .sign .none { width: 26px; height: 36px; border-radius: 13px 13px 4px 4px; border: 2px dashed #B9A6AC; }
+  .res { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 18px; animation: rise .3s ease-out both; }
+  .res > i { flex: 0 0 auto; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; font: 800 17px/1 var(--sans); font-style: normal; color: #fff; }
+  .res.yes { background: #E3F1E4; border: 1px solid #BFE0C3; } .res.yes > i { background: #256B29; }
+  .res.no { background: #FBEAE8; border: 1px solid #F2C9C4; } .res.no > i { background: #B3261E; }
+  .res b { display: block; font: 700 16px/21px var(--sans); } .res span { display: block; margin-top: 3px; font-size: 14px; line-height: 20px; }
+  .co { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px; border-radius: 22px; color: #FFFDF9; background: linear-gradient(150deg, #86304F 0%, #6E1D3D 50%, #4A1028 100%); box-shadow: 0 22px 40px -22px rgba(74,16,40,.7); }
+  .co b { font: 600 48px/1 var(--serif); } .co span { font: 700 11px/14px var(--sans); letter-spacing: 1.2px; text-transform: uppercase; color: #F3CFDA; }
+  .ways { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .way { display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 20px; text-align: left; color: var(--ink); transition: opacity .2s ease-out, box-shadow .2s ease-out; }
+  .way.off { opacity: .55; } .way.on.early { box-shadow: 0 0 0 2.5px #2E7D32, 0 16px 30px -18px rgba(30,90,40,.5); } .way.on.late { box-shadow: 0 0 0 2.5px var(--wine), 0 16px 30px -18px rgba(74,16,40,.55); }
+  .way .tm { display: inline-flex; align-self: flex-start; height: 26px; align-items: center; padding: 0 10px; border-radius: 999px; font: 800 12.5px/1 var(--sans); }
+  .way.early .tm { background: #E3F1E4; color: #256B29; } .way.late .tm { background: #F7E6EC; color: var(--wine); }
+  .way b { font: 700 15.5px/20px var(--sans); } .way small { font-size: 13px; line-height: 18px; color: var(--muted); }
+  .ill { width: 100%; height: 70px; border-radius: 14px; display: grid; place-items: center; }
+  .way.early .ill { background: #EEF6EF; } .way.late .ill { background: #F7E6EC; }
+  
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding: 8px 18px 6px; margin: 0 -18px; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; font: 700 13.5px/1 var(--sans); color: var(--ink); white-space: nowrap; }
+  .chip i { font-style: normal; display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: rgba(110,29,61,.08); font: 700 11px/1 var(--sans); }
+  .chip.on { background: var(--wine); color: #fff; box-shadow: 0 10px 18px -12px rgba(74,16,40,.7); } .chip.on i { background: rgba(255,255,255,.2); }
+  .walk { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1.5px solid rgba(110,29,61,.25); background: rgba(255,255,255,.6); font: 700 12.5px/1 var(--sans); color: var(--wine); }
+  .walk.on { background: #E3F1E4; border-color: #7FB487; color: #1E5A28; }
+  .list { display: flex; flex-direction: column; gap: 10px; }
+  .card { display: flex; gap: 14px; align-items: flex-start; width: 100%; padding: 12px; border-radius: 20px; text-align: left; color: var(--ink); }
+  .card b { display: block; font: 700 15.5px/20px var(--sans); } .card .hl { display: block; margin-top: 2px; font-size: 13.5px; line-height: 18px; color: var(--muted); }
+  .th { flex: 0 0 auto; width: 60px; height: 60px; border-radius: 16px; position: relative; overflow: hidden; }
+  .th:after { content: ''; position: absolute; inset: 14px; background: currentColor; -webkit-mask: var(--ic) center/contain no-repeat; mask: var(--ic) center/contain no-repeat; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .tg { display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 7px; font: 700 11.5px/1 var(--sans); white-space: nowrap; }
+  .tg.walk-t { background: #E3F1E4; color: #256B29; } .tg.ride-t { background: #E7ECF5; color: #3F5B8C; } .tg.shut { background: #FBEAE8; color: #B3261E; }
+  .c-near { background: #F7E6EC; color: #6E1D3D; --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'/%3E%3C/svg%3E"); }
+  .c-icons { background: #6E1D3D; color: #F3CFDA; --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 21h18M5 21V10M19 21V10M9 21v-7M15 21v-7M2 10l10-6 10 6z'/%3E%3C/svg%3E"); }
+  .c-gems { background: #D9EAD3; color: #1E5A28; --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h12l4 6-10 12L2 9z'/%3E%3Cpath d='M2 9h20M12 21L8 9l4-6 4 6z'/%3E%3C/svg%3E"); }
+  .c-art { background: #CFE2F3; color: #1C2E5C; --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3a9 9 0 1 0 0 18c1 0 1.5-.8 1.5-1.6 0-1.2-1-1.5-1-2.4 0-.8.7-1.5 1.6-1.5H16a5 5 0 0 0 5-5c0-4.1-4-7.5-9-7.5z'/%3E%3Ccircle cx='7.5' cy='11' r='1'/%3E%3Ccircle cx='10' cy='7' r='1'/%3E%3Ccircle cx='15' cy='7.5' r='1'/%3E%3C/svg%3E"); }
+  .c-food { background: #FCE3C8; color: #9A5A12; --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12h18a9 9 0 0 1-18 0zM7 8c0-2 2-2 2-4M12 8c0-2 2-2 2-4M17 8c0-2 2-2 2-4'/%3E%3C/svg%3E"); }
+  .c-coffee { background: #EADBD0; color: #5A3A2A; --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z'/%3E%3Cpath d='M17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3'/%3E%3C/svg%3E"); }
+  .c-shop { background: #F3CFDA; color: #6E1D3D; --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8h14l-1 13H6z'/%3E%3Cpath d='M9 8V6a3 3 0 0 1 6 0v2'/%3E%3C/svg%3E"); }
+  .c-night { background: #1C2E5C; color: #F3CFDA; --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z'/%3E%3C/svg%3E"); }
+  .route { padding: 16px; border-radius: 20px; display: flex; flex-direction: column; gap: 10px; }
+  .route h3 { margin: 0; font: 600 22px/26px var(--serif); } .route small { font-size: 12.5px; color: var(--muted); }
+  .stop { display: flex; gap: 10px; align-items: baseline; font-size: 14px; line-height: 19px; }
+  .stop i { flex: 0 0 auto; min-width: 54px; font: 700 12px/1 var(--sans); font-style: normal; color: var(--wine); }
+  
+  .day { display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 20px; }
+  .day h3 { margin: 0; font: 700 16px/21px var(--sans); } .day .dsub { margin: -6px 0 2px; font-size: 13px; line-height: 18px; color: var(--muted); }
+  .opt { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 62px; padding: 10px 12px; border-radius: 14px; border: 1.5px solid rgba(110,29,61,.16); background: rgba(255,255,255,.7); text-align: left; color: var(--ink); }
+  .opt .oi { flex: 0 0 auto; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: #F4E7EB; color: var(--wine); }
+  .opt .oi.night { background: #2E2A4A; color: #F7EEDC; }
+  .opt .oi svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .opt b { display: block; font: 700 15px/20px var(--sans); } .opt small { display: block; margin-top: 1px; font-size: 12.5px; line-height: 17px; color: var(--muted); }
+  .opt .go { margin-left: auto; flex: 0 0 auto; font-size: 22px; color: var(--wine); }
+  .opt.done { cursor: default; border-color: rgba(30,90,40,.3); background: #EEF6EF; }
+  .opt .tick { margin-left: auto; flex: 0 0 auto; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #1E5A28; color: #fff; font: 800 12px/1 var(--sans); }
+  .steps { display: flex; gap: 6px; } .steps i { flex: 1; height: 4px; border-radius: 4px; background: rgba(110,29,61,.15); } .steps i.on { background: var(--wine); }
+  .cat { margin: 6px 2px 0; font: 700 11px/14px var(--sans); letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); }
+  .g { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: start; }
+  .it { border-radius: 16px; overflow: hidden; text-align: left; color: var(--ink); padding: 0; border: 0; }
+  .it .ph { aspect-ratio: 4/3; display: grid; place-items: center; font: 700 28px/1 var(--serif); color: #B9A6AC; background: linear-gradient(150deg, #F1E6E9, #EFE5DA); }
+  .it .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .it .nm { display: block; padding: 8px 10px 4px; font: 700 14px/18px var(--sans); }
+  .it .hint { display: block; padding: 0 10px 10px; font-size: 11.5px; line-height: 15px; color: var(--muted); }
+  .it.on { box-shadow: 0 0 0 2.5px var(--wine), 0 18px 36px -20px rgba(74,16,40,.45); }
+  .it .ck { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border-radius: 50%; background: var(--wine); color: #fff; display: grid; place-items: center; font: 800 14px/1 var(--sans); }
+  .vs { display: flex; gap: 6px; padding: 0 8px 10px; }
+  .vs span { flex: 1; text-align: center; border-radius: 9px; padding: 8px 4px; font: 700 12.5px/1.2 var(--sans); background: rgba(255,255,255,.85); box-shadow: inset 0 0 0 1.5px rgba(110,29,61,.2); }
+  .vs span.on { background: var(--wine); color: #fff; box-shadow: none; }
+  .pan { align-self: stretch; position: relative; display: flex; flex-direction: column; gap: 12px; padding: 12px; border-radius: 16px; animation: open .22s ease-out both; }
+  .pan:before { content: ''; position: absolute; top: 44px; width: 14px; height: 14px; background: #fff; transform: rotate(45deg); }
+  .pan.l:before { left: -7px; } .pan.r:before { right: -7px; }
+  .og > span { display: block; margin-bottom: 6px; font: 700 11px/14px var(--sans); letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+  .og > span i { font-style: normal; font-weight: 600; letter-spacing: 0; text-transform: none; opacity: .8; }
+  .chs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chs button { min-height: 38px; padding: 0 11px; border-radius: 10px; border: 0; background: rgba(255,255,255,.85); box-shadow: inset 0 0 0 1.5px rgba(110,29,61,.2); font: 700 13px/1.2 var(--sans); color: var(--ink); }
+  .chs button.on { background: var(--wine); color: #fff; box-shadow: none; }
+  .free { width: 100%; height: 48px; padding: 0 14px; border-radius: 12px; font: 500 15px/1 var(--sans); color: var(--ink); }
+  .skipg { align-self: center; border: 0; background: none; color: var(--muted); text-decoration: underline; min-height: 40px; }
+  .warn { padding: 12px 14px; border-radius: 14px; background: #FCE3C8; color: #7A4510; font-weight: 700; font-size: 14px; }
+  .slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .slots button { min-height: 44px; border-radius: 12px; border: 0; font: 700 14px/1 var(--sans); }
+  .slots button.on, .place button.on { background: var(--wine); color: #fff; box-shadow: none; }
+  .place { display: grid; gap: 8px; }
+  .place button { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 16px; border-radius: 14px; border: 0; text-align: left; font: 700 15px/1.2 var(--sans); }
+  .box { padding: 14px 16px; border-radius: 18px; font-size: 14.5px; line-height: 22px; }
+  .ok { display: grid; place-items: center; width: 64px; height: 64px; margin: 10px auto 0; border-radius: 50%; background: #256B29; color: #fff; font: 800 30px/1 var(--sans); }
+  .center { text-align: center; }
+  .spin { width: 48px; height: 48px; margin: 40px auto 0; border: 5px solid #E5CFD7; border-top-color: var(--wine); border-radius: 50%; animation: spin .9s linear infinite; }
+  .toast { position: fixed; left: 50%; bottom: 24px; z-index: 9; transform: translateX(-50%); background: #2A1A20; color: #fff; padding: 12px 18px; border-radius: 12px; font-weight: 600; max-width: 90vw; }
+  @keyframes up { from { transform: translateY(100%); } to { transform: translateY(0); } }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes open { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+  @keyframes swing { 0% { transform: rotate(-16deg); } 45% { transform: rotate(9deg); } 70% { transform: rotate(-4deg); } 100% { transform: rotate(0); } }
   @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .sheet, .dim, .hang, .panel, .res, .pan { animation: none; } .tile, .way, .seg button { transition: none; } }
 </style>
 </head>
 <body>
-<script>window.NK_API = "https://script.google.com/macros/s/AKfycbwftq95sx4bmxs6dLOnjjWl-tirJxVnSoFfSzcF3IaT1kKYIfdMRm9wpcMrCDRk093C/exec"; window.NK_PHOTOS = {"1":"photos/1.jpg","2":"photos/2.jpg","3":"photos/3.jpg","4":"photos/4.jpg","5":"photos/5.jpg","6":"photos/6.jpg","7":"photos/7.jpg","8":"photos/8.jpg","A":"photos/A.jpg","B":"photos/B.jpg"};</script>
-<div id="app"><div class="load">Memuat menu…</div></div>
+<script>window.NK_API = "https://script.google.com/macros/s/AKfycbwftq95sx4bmxs6dLOnjjWl-tirJxVnSoFfSzcF3IaT1kKYIfdMRm9wpcMrCDRk093C/exec"; window.NK_PHOTOS = {"1":"photos/1.jpg","2":"photos/2.jpg","3":"photos/3.jpg","4":"photos/4.jpg","5":"photos/5.jpg","6":"photos/6.jpg","7":"photos/7.jpg","8":"photos/8.jpg","A":"photos/A.jpg","B":"photos/B.jpg"}; window.NK_IMG = "img/";</script>
+<div id="app"><div class="load">Ndalem Kemetiran…</div></div>
+<div id="layer"></div>
 <script>
 const T = {
-    id: { hi: 'Selamat datang', pick: 'Pilih menu Anda', bf: 'Sarapan', din: 'Makan Malam', bfBefore: 'pilih sebelum', change: 'Ubah Sarapan',
-        replaces: 'Menggantikan sarapan', ordered: 'Makan malam sudah dipesan', closed: 'Pilihan menu sudah ditutup. Silakan hubungi resepsionis.',
-        guest: 'Tamu', of: 'dari', one: 'pilih 1 makanan & 1 minuman', notes: 'Catatan', own: 'Tulis sendiri…', next: 'Lanjut', back: 'Kembali',
-        skipG: 'tidak ikut', when: 'Jam berapa dan di mana?', time: 'JAM', place: 'LOKASI', room: 'Diantar ke kamar', down: 'Makan di bawah',
-        confirm: 'Konfirmasi', sure: 'Yakin pesan makan malam?', sureWarn: 'Makan malam menggantikan sarapan {d} dan tidak bisa diubah.',
-        yes: 'Ya, Pesan Makan Malam', thanks: 'Terima kasih', saved: 'Pesanan Anda sudah tersimpan.', send: 'Kirim Pesan ke Ndalem Kemetiran',
-        sendHint: 'Ketuk untuk memberi tahu kami lewat WhatsApp.', home: 'Kembali ke Menu', lead: 'Pesan minimal 30 menit sebelumnya',
-        needFood: 'Pilih 1 makanan', needDrink: 'Pilih 1 minuman', needOpt: 'Pilih {o} untuk {n}', or: ' atau ', needTime: 'Pilih jam', needPlace: 'Pilih lokasi',
-        needBoth: 'Pilih jam dan lokasi', before: 'Sebelumnya', invalid: 'Link ini tidak berlaku. Silakan hubungi resepsionis.',
-        expired: 'Link ini sudah tidak berlaku. Terima kasih sudah menginap bersama kami.', error: 'Tidak bisa memuat. Periksa internet, lalu coba lagi.',
-        busy: 'Sedang sibuk, coba lagi sebentar.', closedNow: 'Waktu memilih sudah lewat. Silakan hubungi resepsionis.', retry: 'Coba Lagi',
+    id: {
+        sugeng: 'Sugeng rawuh', hi: 'Selamat datang', heroSub: 'Semua info menginap Anda, ada di sini.', nights: 'malam', bfPill: 'Sarapan {n} orang', roomOnly: 'Tanpa sarapan',
+        ctaBf: 'Pilih Menu Sarapan', howLink: 'Cara pesan · paling lambat 20:30', ctaCafe: 'Lapar? Pesan di SUA Coffee', addLink: 'Mau tambah sarapan?',
+        explore: 'Jelajahi', exploreSub: 'Pilih yang Anda cari', tHouse: 'Housekeeping & Check-out', tHouseS: 'Kamar dibersihkan & kembalikan kunci', tWifi: 'Wi-Fi', tWifiS: 'Nama & password',
+        tPlaces: 'Rekomendasi', tPlacesS: '{n} tempat favorit kami', tMeal: 'Sarapan & Makan Malam', tMealS: 'Cara pesan', tAdd: 'Tambah Sarapan', tAddS: '{p} / orang',
+        tCafe: 'Room Service · SUA Coffee', tCafeS: 'Makan & minum, diantar ke kamar', tContact: 'Hubungi Kami', tContactS: 'Chat resepsionis via WhatsApp', foot: 'Matur nuwun sudah menginap di sini',
+        close: 'Tutup', back: 'Kembali', home: 'Beranda', wifiName: 'Nama Wi-Fi', password: 'Password', copy: 'Salin Password', copied: 'Password Disalin ✓',
+        contactP: 'Ada yang bisa kami bantu? Langsung chat resepsionis Ndalem Kemetiran saja, ya.',
+        rs: 'Room Service', cafeP: 'Lapar atau haus? Pesan langsung ke SUA Coffee lewat WhatsApp, nanti diantar ke kamar Anda.', hours: 'Jam buka', cafeBtn: 'WhatsApp SUA Coffee',
+        cafeName: 'Jangan lupa sebutkan nama Anda saat pesan, ya.', cafeMsg: 'Halo SUA Coffee, saya {g} dari kamar {r} mau order nih!',
+        addT: 'Tambah Sarapan', addP: 'Pesanan kamar Anda belum termasuk sarapan, tapi bisa ditambah, kok.', price: 'Harga', perPax: '{p} / orang', incl: 'Isi', inclV: '1 makanan + 1 minuman',
+        chatRec: 'Chat Resepsionis', orCafe: 'Atau pesan di SUA Coffee', addMsg: 'Halo, saya {g} dari kamar {r}, mau tambah sarapan untuk besok pagi.',
+        howT: 'Cara Pesan', how1: 'Pilih menu sarapan untuk tiap tamu, paling lambat jam 20:30 malam sebelumnya.', how2: 'Tentukan jam dan tempatnya: diantar ke kamar atau makan di bawah.',
+        how3: 'Lebih suka makan malam? Sarapan bisa ditukar makan malam, di malam sebelumnya atau malam harinya. Pesan minimal 30 menit sebelumnya.',
+        houseEy: 'Selama menginap', houseT: 'Kamar & Check-out', hk: 'Housekeeping', co: 'Check-out',
+        hkLead: 'Kamar dibersihkan <b>hanya kalau Anda minta</b>, caranya dengan menggantung papan kayu di gagang pintu <b>bagian luar</b>.', hkHours: 'Jam housekeeping',
+        sMake: 'Please Make Up Room', sDnd: 'Please Do Not Disturb', sNone: 'Tanpa papan', noSign: 'Tidak ada papan',
+        resMakeT: 'Kamar dibersihkan', resMakeS: 'Housekeeping masuk untuk merapikan dan membersihkan kamar Anda.', resNoT: 'Kamar tidak dibersihkan',
+        resDndS: 'Housekeeping tidak akan masuk ke kamar Anda.', resNoneS: 'Tanpa papan, kami anggap Anda tidak ingin diganggu.',
+        water: 'Tetap kami isi ulang <b>air mineral</b>, diletakkan di <b>depan pintu</b> kamar Anda.',
+        hkTip: 'Ketuk papan di atas untuk melihat bedanya. Ingin kamar dibersihkan? Gantung papan <b>Please Make Up Room</b> sebelum keluar kamar.',
+        coLatest: 'Check-out paling lambat', noon: 'Siang hari', coLead: 'Cara mengembalikan kunci tergantung jam Anda check-out:', early: 'Sebelum 08:00',
+        earlyB: 'Tinggalkan kunci di dalam kamar', earlyS: 'Tidak perlu ke resepsionis. Langsung saja berangkat.', lateB: 'Kembalikan kunci ke resepsionis di SUA Coffee',
+        lateS: 'Resepsionis ada di SUA Coffee, tepat di depan penginapan.', noLateT: 'Belum bisa late check-out',
+        noLateS: 'Kamar kami terbatas, jadi kamar perlu disiapkan untuk tamu berikutnya. Mohon check-out paling lambat 12:00, ya.',
+        luggT: 'Masih mau jalan-jalan?', luggS: 'Setelah check-out, barang bawaan Anda bisa dititipkan di resepsionis SUA Coffee.',
+        plSub: 'Tempat-tempat favorit kami untuk Anda. Jarak dihitung dari penginapan.', walkF: 'Bisa jalan kaki', nPlaces: '{n} tempat', nWalk: ' bisa jalan kaki',
+        emptyWalk: 'Di kategori ini belum ada yang dekat untuk jalan kaki. Matikan filternya untuk lihat semua.', hoursNote: 'Jam buka bisa berubah saat libur. Cek dulu di Google Maps sebelum berangkat, ya.',
+        dist: 'Jarak', open: 'Jam buka', best: 'Waktu terbaik', maps: 'Buka di Google Maps', walkTag: 'Jalan kaki · ', rideTag: 'Ojek · ',
+        orderT: 'Sarapan atau makan malam?', orderSub: 'Tiap sarapan bisa ditukar makan malam, di malam sebelumnya atau malam harinya.', bfOf: 'Sarapan {d}', pickOne: 'Pilih salah satu · {n} orang',
+        optBf: 'Sarapan {w} pagi', optBfCh: 'Ubah sarapan {w} pagi', bfBy: 'Pilih menu sebelum 20:30 {d}', tonightL: 'malam ini', optDin: 'Makan malam {d}',
+        prevS: 'Malam sebelumnya · 16:00 – 23:00', prevToday: 'Malam ini · 16:00 – 23:00', sameS: 'Malam harinya · tanpa sarapan {w}', before: 'Sebelumnya: {x}',
+        swapped: 'Sudah ditukar makan malam · {n} orang', ordered: 'Sudah dipesan', bfDone: 'Sarapan sudah dipilih', closed: 'Pilihan menu sudah ditutup. Silakan hubungi resepsionis.',
+        later: 'Boleh nanti saja, lewat link yang sama.', againT: 'Makan malam lagi?',
+        againP: 'Anda sudah pesan makan malam untuk <b>{d}</b>. Yakin mau makan malam lagi di malam yang sama? Totalnya jadi {n} porsi, dan sarapan {w} pagi tidak ada.',
+        yesAgain: 'Ya, Tambah Makan Malam', cancel: 'Batal', bf: 'Sarapan', din: 'Makan Malam', guestOf: 'Tamu {i} dari {n} · pilih 1 makanan & 1 minuman',
+        food: 'Makanan', drink: 'Minuman', optional: '· opsional', other: '✎ Catatan lain, misalnya alergi (opsional)', skipG: '✕ Tamu {i} tidak ikut', next: 'Lanjut →', backB: '← Kembali',
+        needFood: 'Pilih 1 makanan', needDrink: 'Pilih 1 minuman', needOpt: 'Pilih {o} untuk {n}', or: ' atau ', when: 'Jam berapa dan di mana?', time: 'Jam', place: 'Lokasi',
+        room: 'Diantar ke kamar', down: 'Makan di bawah', confirm: 'Konfirmasi Pesanan', lead: 'Pesan minimal 30 menit sebelumnya', needTime: 'Pilih jam', needPlace: 'Pilih lokasi', needBoth: 'Pilih jam dan lokasi',
+        sure: 'Yakin pesan makan malam?', sureWarn: 'Makan malam ini menggantikan sarapan {d} dan tidak bisa diubah lewat link.', yes: 'Ya, Pesan Makan Malam',
+        savingT: 'Menyimpan pesanan…', savingS: 'Mohon tunggu, jangan tutup halaman ini.', thanks: 'Terima kasih', saved: 'Pesanan Anda sudah tersimpan.',
+        sendHint: 'Ketuk untuk memberi tahu kami lewat WhatsApp.', send: 'Kirim Pesan ke Ndalem Kemetiran', homeB: 'Kembali ke Beranda',
         msgBf: 'Hi Ndalem Kemetiran, saya {g} sudah {v} menu sarapan untuk {d} jam {t}.', msgDin: 'Hi Ndalem Kemetiran, saya {g} sudah memilih menu makan malam untuk {d} jam {t}.',
-        chose: 'memilih', changed: 'mengubah', pax: 'orang',
-        ci: 'Check-in', co: 'Check-out', nights: 'malam', stayL: 'Menginap', bfPax: '{n} orang / pagi', roomOnly: 'Tanpa sarapan',
-        savingT: 'Menyimpan pesanan…', savingS: 'Mohon tunggu, jangan tutup halaman ini.',
-        later: 'Hari berikutnya', moreDay: 'Pilih juga untuk {d}', optional: 'Tidak wajib. Bisa dipilih nanti lewat link yang sama.' },
-    en: { hi: 'Welcome', pick: 'Choose your meal', bf: 'Breakfast', din: 'Dinner', bfBefore: 'choose before', change: 'Change Breakfast',
-        replaces: 'Replaces breakfast on', ordered: 'Dinner is ordered', closed: 'Menu choice is closed. Please contact reception.',
-        guest: 'Guest', of: 'of', one: 'choose 1 food & 1 drink', notes: 'Notes', own: 'Write your own…', next: 'Next', back: 'Back',
-        skipG: 'will not eat', when: 'What time and where?', time: 'TIME', place: 'PLACE', room: 'Delivered to your room', down: 'At the café downstairs',
-        confirm: 'Confirm', sure: 'Order this dinner?', sureWarn: 'Dinner replaces breakfast on {d} and cannot be changed.',
-        yes: 'Yes, Order Dinner', thanks: 'Thank you', saved: 'Your order is saved.', send: 'Message Ndalem Kemetiran',
-        sendHint: 'Tap to let us know on WhatsApp.', home: 'Back to Menu', lead: 'Order at least 30 minutes ahead',
-        needFood: 'Choose 1 food', needDrink: 'Choose 1 drink', needOpt: 'Choose {o} for {n}', or: ' or ', needTime: 'Choose a time', needPlace: 'Choose a place',
-        needBoth: 'Choose a time and a place', before: 'Before', invalid: 'This link is not valid. Please contact reception.',
-        expired: 'This link has ended. Thank you for staying with us.', error: 'Could not load. Check your internet, then try again.',
-        busy: 'Busy, please try again in a moment.', closedNow: 'The time to choose has passed. Please contact reception.', retry: 'Try Again',
+        chose: 'memilih', changed: 'mengubah', guest: 'Tamu',
+        invalid: 'Link ini tidak berlaku. Silakan hubungi resepsionis.', expired: 'Link ini sudah tidak berlaku. Terima kasih sudah menginap bersama kami.',
+        error: 'Tidak bisa memuat. Periksa internet, lalu coba lagi.', busy: 'Sedang sibuk, coba lagi sebentar.', closedNow: 'Waktu memilih sudah lewat. Silakan hubungi resepsionis.', retry: 'Coba Lagi'
+    },
+    en: {
+        sugeng: 'Sugeng rawuh', hi: 'Welcome', heroSub: 'Everything for your stay, all in one place.', nights: 'nights', bfPill: 'Breakfast for {n}', roomOnly: 'Room only',
+        ctaBf: 'Choose Breakfast', howLink: 'How to order · by 20:30', ctaCafe: 'Hungry? Order at SUA Coffee', addLink: 'Add breakfast?',
+        explore: 'Explore', exploreSub: 'Find what you need', tHouse: 'Housekeeping & Check-out', tHouseS: 'Room cleaning & key return', tWifi: 'Wi-Fi', tWifiS: 'Network & password',
+        tPlaces: 'Our Picks', tPlacesS: '{n} of our favourite places', tMeal: 'Breakfast & Dinner', tMealS: 'How to order', tAdd: 'Add Breakfast', tAddS: '{p} / person',
+        tCafe: 'Room Service · SUA Coffee', tCafeS: 'Food & drinks to your room', tContact: 'Contact Us', tContactS: 'Chat with reception on WhatsApp', foot: 'Matur nuwun, thank you for staying with us',
+        close: 'Close', back: 'Back', home: 'Home', wifiName: 'Network', password: 'Password', copy: 'Copy Password', copied: 'Password Copied ✓',
+        contactP: 'Need anything? Just chat with the Ndalem Kemetiran reception.',
+        rs: 'Room Service', cafeP: 'Hungry or thirsty? Order straight from SUA Coffee on WhatsApp and we’ll bring it to your room.', hours: 'Opening hours', cafeBtn: 'WhatsApp SUA Coffee',
+        cafeName: 'Please mention your name when you order.', cafeMsg: 'Hi SUA Coffee, this is {g} from room {r}. I would like to order!',
+        addT: 'Add Breakfast', addP: 'Your booking doesn’t include breakfast, but you can add it.', price: 'Price', perPax: '{p} / person', incl: 'Includes', inclV: '1 food + 1 drink',
+        chatRec: 'Chat Reception', orCafe: 'Or order from SUA Coffee', addMsg: 'Hi, this is {g} from room {r}. I would like to add breakfast for tomorrow morning.',
+        howT: 'How to Order', how1: 'Choose a breakfast for each guest by 20:30 the evening before.', how2: 'Pick a time and place: brought to your room, or eaten downstairs.',
+        how3: 'Prefer dinner? Any breakfast can be swapped for dinner, on the evening before or the evening of that day. Order at least 30 minutes ahead.',
+        houseEy: 'During your stay', houseT: 'Room & Check-out', hk: 'Housekeeping', co: 'Check-out',
+        hkLead: 'Your room is cleaned <b>only when you ask</b>: hang the wooden sign on the <b>outside</b> door handle.', hkHours: 'Housekeeping hours',
+        sMake: 'Please Make Up Room', sDnd: 'Please Do Not Disturb', sNone: 'No sign', noSign: 'No sign',
+        resMakeT: 'Room cleaned', resMakeS: 'Housekeeping comes in to tidy and clean your room.', resNoT: 'Room not cleaned',
+        resDndS: 'Housekeeping will not enter your room.', resNoneS: 'With no sign, we take it that you prefer not to be disturbed.',
+        water: 'We still refill your <b>mineral water</b> and leave it <b>outside your door</b>.',
+        hkTip: 'Tap a sign above to see the difference. Want your room cleaned? Hang <b>Please Make Up Room</b> before you go out.',
+        coLatest: 'Check-out by', noon: 'Midday', coLead: 'How to return your key depends on when you check out:', early: 'Before 08:00',
+        earlyB: 'Leave the key in your room', earlyS: 'No need to stop at reception. Just head off.', lateB: 'Return the key to reception at SUA Coffee',
+        lateS: 'Reception is at SUA Coffee, right in front of the guesthouse.', noLateT: 'No late check-out for now',
+        noLateS: 'We have only a few rooms, so each one has to be ready for the next guest. Please check out by 12:00.',
+        luggT: 'Still exploring?', luggS: 'After check-out, you are welcome to leave your luggage at the SUA Coffee reception.',
+        plSub: 'Our favourite places for you. Distances are from the guesthouse.', walkF: 'Walkable', nPlaces: '{n} places', nWalk: ' within walking distance',
+        emptyWalk: 'Nothing in this category is close enough to walk. Turn the filter off to see all.', hoursNote: 'Opening hours can change on holidays. Check Google Maps before you go.',
+        dist: 'Distance', open: 'Opening hours', best: 'Best time', maps: 'Open in Google Maps', walkTag: 'Walk · ', rideTag: 'Ojek · ',
+        orderT: 'Breakfast or dinner?', orderSub: 'Any breakfast can be swapped for dinner, on the evening before or the evening of that day.', bfOf: 'Breakfast {d}', pickOne: 'Choose one · {n} people',
+        optBf: '{w} breakfast', optBfCh: 'Change {w} breakfast', bfBy: 'Choose before 20:30 {d}', tonightL: 'tonight', optDin: 'Dinner {d}',
+        prevS: 'The evening before · 16:00 – 23:00', prevToday: 'Tonight · 16:00 – 23:00', sameS: 'That evening · no breakfast on {w}', before: 'Before: {x}',
+        swapped: 'Swapped for dinner · {n} people', ordered: 'Ordered', bfDone: 'Breakfast chosen', closed: 'Menu choice is closed. Please contact reception.',
+        later: 'You can also choose later with the same link.', againT: 'Dinner again?',
+        againP: 'You have already ordered dinner for <b>{d}</b>. Have dinner again on the same evening? That makes {n} portions, and no breakfast on {w} morning.',
+        yesAgain: 'Yes, Add Dinner', cancel: 'Cancel', bf: 'Breakfast', din: 'Dinner', guestOf: 'Guest {i} of {n} · choose 1 food & 1 drink',
+        food: 'Food', drink: 'Drinks', optional: '· optional', other: '✎ Other note, e.g. allergies (optional)', skipG: '✕ Guest {i} will not eat', next: 'Next →', backB: '← Back',
+        needFood: 'Choose 1 food', needDrink: 'Choose 1 drink', needOpt: 'Choose {o} for {n}', or: ' or ', when: 'What time and where?', time: 'Time', place: 'Place',
+        room: 'Brought to your room', down: 'At the café downstairs', confirm: 'Confirm Order', lead: 'Order at least 30 minutes ahead', needTime: 'Choose a time', needPlace: 'Choose a place', needBoth: 'Choose a time and a place',
+        sure: 'Order this dinner?', sureWarn: 'This dinner replaces breakfast on {d} and cannot be changed with the link.', yes: 'Yes, Order Dinner',
+        savingT: 'Saving your order…', savingS: 'Please wait, do not close this page.', thanks: 'Thank you', saved: 'Your order is saved.',
+        sendHint: 'Tap to let us know on WhatsApp.', send: 'Message Ndalem Kemetiran', homeB: 'Back to Home',
         msgBf: 'Hi Ndalem Kemetiran, I am {g} and I have {v} my breakfast for {d} at {t}.', msgDin: 'Hi Ndalem Kemetiran, I am {g} and I have chosen my dinner for {d} at {t}.',
-        chose: 'chosen', changed: 'changed', pax: 'people',
-        ci: 'Check-in', co: 'Check-out', nights: 'nights', stayL: 'Stay', bfPax: '{n} people per morning', roomOnly: 'Room only',
-        savingT: 'Saving your order…', savingS: 'Please wait, do not close this page.',
-        later: 'Next day', moreDay: 'Also choose for {d}', optional: 'Optional. You can choose later with the same link.' }
+        chose: 'chosen', changed: 'changed', guest: 'Guest',
+        invalid: 'This link is not valid. Please contact reception.', expired: 'This link has ended. Thank you for staying with us.',
+        error: 'Could not load. Check your internet, then try again.', busy: 'Busy, please try again in a moment.', closedNow: 'The time to choose has passed. Please contact reception.', retry: 'Try Again'
+    }
 };
+const CH_EN = { 'Rasa': 'Taste', 'Telur': 'Egg', 'Gula': 'Sugar', 'Pedas': 'Spicy', 'Tidak pedas': 'Not spicy', 'Telur matang': 'Well done', 'Telur setengah matang': 'Soft (half-cooked)',
+    'Manis': 'Sweet', 'Gula sedikit': 'Less sugar', 'Tawar': 'No sugar' };
+const HINT = { 'Rasa': { id: 'pedas / tidak', en: 'spicy or not' }, 'Telur': { id: 'ada telur', en: 'with egg' } };
 const DAYS = { id: ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'], en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] };
+const DSH = { id: ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'], en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] };
 const MON = { id: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'], en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] };
-const DRINK = /bever|drink|minum/i;
-let TOKEN = '', G = null, P = {}, lang = 'id', loadedAt = 0, S = null;
-const t = k => T[lang][k];
-const fill = (s, o) => s.replace(/\{(\w)\}/g, (_, k) => o[k]);
+const DRINK = /bever|drink|minum/i, NOT_DINNER = /nasi\s*goreng/i;
+const IMG = window.NK_IMG || '';
+let lang = 'id';
+try {
+    lang = localStorage.getItem('nkLang') || ((navigator.language || 'id').toLowerCase().startsWith('id') ? 'id' : 'en');
+}
+catch (e) { }
+let TOKEN = '', G = null, PH = {}, loadedAt = 0;
+let V = { view: 'home', sheet: '', cat: 'near', walk: false, place: -1, tab: 'hk', sign: 'make', way: 'late', copied: false };
+let O = null;
+const t = k => (T[lang][k] !== undefined ? T[lang][k] : T.id[k]);
+const fill = (s, o) => s.replace(/\{(\w)\}/g, (_, k) => (o[k] === undefined ? '' : o[k]));
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const day = iso => { const [y, m, d] = iso.split('-').map(Number), w = new Date(Date.UTC(y, m - 1, d)).getUTCDay(); return DAYS[lang][w] + ', ' + d + ' ' + MON[lang][m - 1]; };
+const parts = iso => iso.split('-').map(Number);
+const wd = iso => { const [y, m, d] = parts(iso); return new Date(Date.UTC(y, m - 1, d)).getUTCDay(); };
+const day = iso => { const [, m, d] = parts(iso); return DAYS[lang][wd(iso)] + ', ' + d + ' ' + MON[lang][m - 1]; };
+const dayShort = iso => { const [, m, d] = parts(iso); return DSH[lang][wd(iso)] + ' ' + d + ' ' + MON[lang][m - 1]; };
+const wname = iso => DAYS[lang][wd(iso)];
 const mins = x => Number(x.slice(0, 2)) * 60 + Number(x.slice(3, 5));
 const nowMin = () => G.nowMin + Math.floor((Date.now() - loadedAt) / 60000);
-const item = c => G.menu.items.find(i => i.code === c) || { code: c, name: c, cat: '', variants: [] };
+const item = c => (G.menu.items || []).find(i => i.code === c) || { code: c, name: c, cat: '', variants: [], choices: [] };
 const name = (c, v) => item(c).name + (v ? ' ' + v : '');
+const rupiah = n => 'Rp' + Number(n || 0).toLocaleString(lang === 'id' ? 'id-ID' : 'en-US');
+const wa = (num, text) => 'https://wa.me/' + num + '?text=' + encodeURIComponent(text);
 const API = window.NK_API || '';
 const run = (fn, ...a) => {
     if (!API)
@@ -107,9 +377,69 @@ const run = (fn, ...a) => {
     return req.then(r => { if (!r.ok)
         throw new Error('http ' + r.status); return r.json(); });
 };
-function toast(m) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = m; document.body.appendChild(d); setTimeout(() => d.remove(), 3500); }
-async function load() {
-    document.getElementById('app').innerHTML = '<div class="load">…</div>';
+function toast(m) { const d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); d.textContent = m; document.body.appendChild(d); setTimeout(() => d.remove(), 3500); }
+const IC = {
+    hanger: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9a5 5 0 0 1 10 0v12H7z"></path><circle cx="12" cy="8" r="2"></circle><path d="M9.5 14h5M9.5 17h5"></path></svg>',
+    wifi: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5c5-4.5 13-4.5 18 0M6 13c3.4-3 8.6-3 12 0M9 16.5c1.8-1.5 4.2-1.5 6 0"></path><circle cx="12" cy="19.5" r="1" fill="currentColor"></circle></svg>',
+    map: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l5.5-2 7 2L21 4v14l-5.5 2-7-2L3 20z"></path><path d="M8.5 4v14M15.5 6v14"></path></svg>',
+    cup: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"></path><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"></path></svg>',
+    coffee: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"></path><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16M3 21h16"></path></svg>',
+    chat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-9l-5 4v-4H4z"></path></svg>',
+    moon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg>',
+    wa: '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.5A8.4 8.4 0 1 1 21 11.5z"></path></svg>'
+};
+const KAWUNG = '<svg class="kw" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 360 300"><defs><pattern id="kwl" width="44" height="44" patternUnits="userSpaceOnUse"><g fill="none" stroke="#8E3358" stroke-width="1.4"><ellipse cx="11" cy="11" rx="12" ry="6" transform="rotate(45 11 11)"></ellipse><ellipse cx="33" cy="33" rx="12" ry="6" transform="rotate(45 33 33)"></ellipse><ellipse cx="33" cy="11" rx="12" ry="6" transform="rotate(-45 33 11)"></ellipse><ellipse cx="11" cy="33" rx="12" ry="6" transform="rotate(-45 11 33)"></ellipse></g><circle cx="22" cy="22" r="2.2" fill="#8E3358"></circle></pattern></defs><rect width="360" height="300" fill="url(#kwl)"></rect></svg>';
+const PL = [
+    ['near', 'SUA Coffee Malioboro', 'Kafe milik kami, persis di depan penginapan', 'Our own café, right in front of the guesthouse', 'Check-in juga di sini. Cobain mushroom toast, matcha, atau kopinya sebelum jalan-jalan. Tempat duduknya outdoor, Wi-Fi gratis, dan self-service.', 'Check-in happens here too. Try the mushroom toast, matcha or coffee before you head out. Outdoor seating, free Wi-Fi and self-service.', 'walk', 'Di depan penginapan', 'In front of the guesthouse', '08:00–13:00 & 16:00–23:30', '08:00–13:00 & 16:00–23:30', 'Sarapan sebelum jalan atau ngopi malam', 'Breakfast before you go out, or coffee at night', 'SUA+Coffee+Malioboro&query_place_id=ChIJK1uGg8ZZei4R0LzWvScl4Ag'],
+    ['near', 'Jogja Sky Lounge', 'Rooftop tertinggi di sekitar sini, bisa lihat kota & Merapi', 'The highest rooftop around, with views of the city and Merapi', 'Paling enak datang buat lihat sunset dan pemandangannya. Hampir tiap malam ada DJ.', 'Best for the sunset and the view. A DJ plays most nights.', 'walk', '200 m · 2 menit', '200 m · 2 min', '07:00–24:00', '07:00–24:00', '17:00–18:30, saat sunset', '17:00–18:30, at sunset', 'Jogja+Sky+Lounge&query_place_id=ChIJD0ZnNgBZei4RWi0H33bW5dw'],
+    ['near', 'Sate Klathak Pak Zoehad', 'Sate kambing tusuk jeruji, bumbunya cuma garam', 'Goat satay on iron skewers, seasoned only with salt', 'Warung pinggir jalan yang ramah. Pas buat yang baru pertama coba jajanan jalanan Jogja.', 'A friendly roadside stall, ideal for your first taste of Jogja street food.', 'walk', '600 m · 8 menit', '600 m · 8 min', '11:00–23:00', '11:00–23:00', 'Makan malam', 'Dinner', 'Sate+Klathak+Pak+Zoehad&query_place_id=ChIJx3UO0_tZei4RloK3UlLfw7E'],
+    ['near', 'Bakpia 672 Matur Nuwun', 'Bakpia rumahan, masih satu jalan dengan kami', 'Homemade bakpia, on our very street', 'Dipanggang sedikit-sedikit tanpa pengawet. Cobain bakpia basahnya: original, kumbu hitam, pandan, atau durian. Sebaiknya habis dalam beberapa hari.', 'Baked in small batches without preservatives. Try the soft ones: original, black bean, pandan or durian. Best eaten within a few days.', 'walk', 'Beberapa langkah saja', 'Just a few steps', '09:00–21:00', '09:00–21:00', 'Siang, saat bakpia baru matang', 'Midday, fresh from the oven', 'Bakpia+672+Matur+Nuwun&query_place_id=ChIJfRDEY2pZei4R1KseBtIk6ek'],
+    ['icons', 'Tugu Yogyakarta', 'Monumen putih ikon Jogja di Sumbu Filosofi', 'The white monument on Jogja’s Philosophical Axis', 'Bagian dari Sumbu Filosofi yang diakui UNESCO sejak 2023. Letaknya di tengah perempatan ramai, jadi pilih waktu foto yang pas.', 'Part of the Philosophical Axis, a UNESCO World Heritage site since 2023. It stands in a busy crossroads, so pick your photo time well.', 'walk', '1,7 km · 22 menit', '1.7 km · 22 min', 'Buka 24 jam', 'Open 24 hours', 'Sebelum 06:30 atau setelah 21:00', 'Before 06:30 or after 21:00', 'Tugu+Yogyakarta&query_place_id=ChIJ1TtVTRpZei4Ri1bdOgBk-cA'],
+    ['icons', 'Keraton Yogyakarta', 'Istana Sultan yang masih ditinggali', 'The Sultan’s palace, still lived in', 'Abdi dalem berbusana adat masih bertugas di sini. Pagi hari sering ada gamelan atau tarian, tanyakan jadwalnya di loket.', 'Palace retainers in traditional dress still serve here. Mornings often have gamelan or dance; ask for the schedule at the ticket desk.', 'ride', '2,0 km · 8 menit naik ojek', '2.0 km · 8 min by ojek', 'Sel–Min 08:30–14:30', 'Tue–Sun 08:30–14:30', 'Datang pas baru buka', 'Right at opening time', 'Keraton+Ngayogyakarta+Hadiningrat&query_place_id=ChIJ78cG25ZXei4RbCcrBc9xUjk', 'Tutup Senin', 'Closed Monday'],
+    ['icons', 'Taman Sari', 'Taman air Keraton dengan lorong bawah tanah', 'The palace water garden with underground passages', 'Pakai pemandu lokal di gerbang. Ceritanya bikin seru dan mereka hafal spot foto terbaik.', 'Hire a local guide at the gate: their stories make it fun and they know the best photo spots.', 'ride', '2,7 km · 10 menit naik ojek', '2.7 km · 10 min by ojek', '09:00–15:00', '09:00–15:00', 'Jam 09:00 di hari kerja', '09:00 on a weekday', 'Taman+Sari+Yogyakarta&query_place_id=ChIJK8_C0JNXei4RE74coPghaic'],
+    ['icons', 'Vredeburg & Titik Nol', 'Benteng Belanda yang jadi museum, lanjut ke Titik Nol', 'A Dutch fort turned museum, then on to Titik Nol', 'Museum diorama perjuangan kemerdekaan, buka sampai malam. Habis itu, nikmati senja di Titik Nol yang ramai pengamen.', 'A diorama museum of the independence struggle, open into the evening. Afterwards, enjoy dusk at lively Titik Nol with its street musicians.', 'walk', '1,4 km · 20 menit', '1.4 km · 20 min', 'Sel–Min 08:00–19:30 (Jum–Min s.d. 20:30)', 'Tue–Sun 08:00–19:30 (Fri–Sun until 20:30)', 'Sore di museum, senja di Titik Nol', 'Museum in the afternoon, Titik Nol at dusk', 'Vredeburg+Fort+Museum&query_place_id=ChIJz-6zwIhXei4R-J8qI-AcYbk', 'Museum tutup Senin', 'Museum closed Monday'],
+    ['icons', 'Alun-Alun Kidul', 'Tempat nongkrong malam favorit warga Jogja', 'Where Jogja locals hang out at night', 'Ada mobil kayuh penuh lampu, wedang sambil lesehan, dan masangin: jalan dengan mata tertutup melewati celah dua pohon beringin. Konon, kalau berhasil, keinginan Anda terkabul.', 'Light-covered pedal cars, warm drinks on floor mats, and masangin: walking blindfolded between two banyan trees. Legend says your wish comes true if you make it.', 'ride', '3,0 km · 10 menit naik ojek', '3.0 km · 10 min by ojek', 'Buka 24 jam', 'Open 24 hours', '19:00–22:00', '19:00–22:00', 'Alun-Alun+Kidul+Yogyakarta&query_place_id=ChIJTd5eUjlXei4RNUEwaj9xWRc'],
+    ['gems', 'Pulo Kenanga & lorong Taman Sari', 'Sudut Taman Sari yang sering terlewat', 'A corner of Taman Sari many visitors miss', 'Ada reruntuhan Pulo Kenanga, lorong bawah tanah, dan Sumur Gumuling, masjid kuno berbentuk lingkaran. Masuknya pakai tiket Taman Sari.', 'The ruins of Pulo Kenanga, underground passages and Sumur Gumuling, an old circular mosque. Entry is with the Taman Sari ticket.', 'ride', '2,5 km · 10 menit naik ojek', '2.5 km · 10 min by ojek', 'Sekitar 09:00–15:00', 'About 09:00–15:00', 'Langsung setelah lihat kolam', 'Right after the pools', 'Pulo+Kenanga+Taman+Sari&query_place_id=ChIJVVVV5ZNXei4R5vkLXrUDHWc'],
+    ['gems', 'Pasar Ngasem', 'Surganya jajanan pasar di sebelah Taman Sari', 'A heaven of market snacks next to Taman Sari', 'Sate koyor, cenil, klepon, sampai es krim jamu, harganya cuma beberapa ribu. Cocok buat sarapan sebelum Taman Sari buka.', 'Sate koyor, cenil, klepon, even jamu ice cream, for just a few thousand rupiah. Great for breakfast before Taman Sari opens.', 'ride', '2,4 km · 10 menit naik ojek', '2.4 km · 10 min by ojek', '05:00–16:00', '05:00–16:00', '07:00–09:00, sebelum kehabisan', '07:00–09:00, before things sell out', 'Pasar+Ngasem+Yogyakarta&query_place_id=ChIJP04vJZJXei4Rpx18oJbS-zY'],
+    ['gems', 'Kauman & Wedang Ronde Mbah Payem', 'Gang kampung yang tenang, lanjut minum ronde', 'Quiet village lanes, then a warm bowl of ronde', 'Jalan santai lewat Masjid Gedhe (pakai baju sopan, datang di luar waktu salat), lalu tutup malam dengan wedang ronde Mbah Payem yang mangkal di situ sejak 1960-an.', 'Stroll past the Great Mosque (dress modestly and avoid prayer times), then end the night with Mbah Payem’s wedang ronde, served here since the 1960s.', 'walk', '1,8 km · 24 menit', '1.8 km · 24 min', 'Masjid 11:00–21:00 · ronde dari 19:00', 'Mosque 11:00–21:00 · ronde from 19:00', 'Jalan malam, ditutup ronde hangat', 'An evening walk, ending with warm ronde', 'Ronde+Kauman+Mbah+Payem&query_place_id=ChIJW-ZUeI5Xei4RyFOSEiH6ReY'],
+    ['gems', 'Kampung Ketandan', 'Pecinan mungil berhias lampion merah', 'A small Chinatown hung with red lanterns', 'Deretan ruko tua dan toko emas dekat Beringharjo. Paling meriah pas Imlek.', 'Rows of old shophouses and gold shops near Beringharjo. Liveliest at Chinese New Year.', 'walk', '1,1 km · 14 menit', '1.1 km · 14 min', 'Bebas, sepanjang hari', 'Open all day', 'Sore, sekalian mampir Beringharjo', 'Late afternoon, together with Beringharjo', 'Kampung+Ketandan+Yogyakarta&query_place_id=ChIJ_crfaohXei4Rwk5q41EQmXs'],
+    ['gems', 'Pasar Kranggan', 'Pasar warga dekat Tugu', 'A local market near Tugu', 'Bubur, lopis, gudeg, dan jajan pasar di pintu selatan. Food court-nya ada di lantai atas.', 'Porridge, lopis, gudeg and market snacks at the south gate. The food court is upstairs.', 'walk', '1,6 km · 22 menit', '1.6 km · 22 min', '05:00–16:00', '05:00–16:00', '06:00–08:00, lalu jalan ke Tugu', '06:00–08:00, then walk to Tugu', 'Pasar+Kranggan+Yogyakarta&query_place_id=ChIJxXEcbzpYei4RtyInA_dCPDQ'],
+    ['art', 'Museum Sonobudoyo', 'Kenalan dengan budaya Jawa dalam dua jam', 'Javanese culture in two hours', 'Ada wayang, topeng, keris, dan batik, plus gedung baru yang interaktif. Buka sampai 21:00, pas kalau malamnya hujan.', 'Wayang puppets, masks, kris and batik, plus a new interactive building. Open until 21:00, perfect for a rainy evening.', 'walk', '1,6 km · 21 menit', '1.6 km · 21 min', 'Sel–Min 08:00–21:00', 'Tue–Sun 08:00–21:00', '18:00–20:00, sejuk dan sepi', '18:00–20:00, cool and quiet', 'Museum+Sonobudoyo+Unit+I&query_place_id=ChIJTwoHg49Xei4R7sU-xBpDEJ0', 'Tutup Senin', 'Closed Monday'],
+    ['art', 'Jogja National Museum', 'Pusat seni kontemporer, tuan rumah ARTJOG', 'Contemporary art centre and home of ARTJOG', 'Bekas kampus seni dengan patung di halaman dan pameran yang berganti-ganti. Cek jadwal dulu, kadang ada ruang yang tutup.', 'A former art campus with sculptures in the yard and changing exhibitions. Check the schedule first; some rooms are sometimes closed.', 'walk', '1,6 km · 22 menit', '1.6 km · 22 min', '09:00–21:00', '09:00–21:00', 'Sore hari', 'Afternoon', 'Jogja+National+Museum&query_place_id=ChIJBYEh3vRXei4RYgxFX8gtvoc'],
+    ['art', 'Jalur seni Mantrijeron', 'Cemeti, Kedai Kebun Forum & Ruang MES 56', 'Cemeti, Kedai Kebun Forum & Ruang MES 56', 'Tiga ruang seni yang saling berdekatan, cukup satu sore. Di Kedai Kebun, cobain sate tempenya.', 'Three art spaces close together, easy in one afternoon. At Kedai Kebun, try the tempe satay.', 'ride', '3,8–4,5 km · 12–15 menit naik ojek', '3.8–4.5 km · 12–15 min by ojek', 'Cemeti Sel–Sab 10:00–17:00 · lainnya Sen–Sab 13:00–21:00', 'Cemeti Tue–Sat 10:00–17:00 · others Mon–Sat 13:00–21:00', 'Sore di hari kerja', 'A weekday afternoon', 'Kedai+Kebun+Forum&query_place_id=ChIJU7uBvL1Xei4RaOLE0ZV4Mx4', 'Tutup Minggu', 'Closed Sunday', 'Mantrijeron art trail'],
+    ['art', 'Belajar membatik', 'Bikin batik sendiri, oleh-oleh paling berkesan', 'Make your own batik, the most memorable souvenir', 'Lukman Batik: studio keluarga di gang Kauman, bisa jalan kaki. Batik Seno: kelas dari 1,5 jam sampai seharian.', 'Lukman Batik: a family studio in a Kauman lane, within walking distance. Batik Seno: classes from 1.5 hours to a full day.', 'walk', '1,7 km (Lukman) · 4,1 km (Seno)', '1.7 km (Lukman) · 4.1 km (Seno)', 'Lukman 09:00–15:00 · Seno 08:00–17:00', 'Lukman 09:00–15:00 · Seno 08:00–17:00', 'Booking sesi pagi via WhatsApp sehari sebelumnya', 'Book a morning session on WhatsApp a day ahead', 'Lukman+Batik+Workshop&query_place_id=ChIJoenkiY5Xei4RjTTC04lZkdg', '', '', 'Batik class'],
+    ['food', 'Gudeg & Pecel Ibu Lely', 'Cara paling gampang kenalan dengan gudeg', 'The easiest way to meet gudeg', 'Gudeg nangka muda yang dimasak dengan santan dan gula jawa, lengkap dengan krecek, telur, dan ayam. Bu Lely ramah dan senang menjelaskan menunya.', 'Young jackfruit slow-cooked in coconut milk and palm sugar, with krecek, egg and chicken. Bu Lely is friendly and happy to explain the menu.', 'walk', '1,1 km · 15 menit', '1.1 km · 15 min', '08:00–22:30', '08:00–22:30', 'Sarapan atau makan siang', 'Breakfast or lunch', 'Gudeg+Ibu+Lely+Beringharjo&query_place_id=ChIJpfnV7dpXei4RVg6Kp5qZGaQ'],
+    ['food', 'Gudeg Yu Djum Wijilan 31', 'Gudeg kering khas Jogja, makan lesehan', 'Jogja-style dry gudeg, eaten on floor mats', 'Ada di Wijilan, sentra gudeg di timur Keraton. Pas buat makan siang sepulang dari Keraton.', 'In Wijilan, the gudeg street east of the palace. Good for lunch after the Keraton.', 'walk', '2,1 km · 28 menit', '2.1 km · 28 min', '07:00–24:00', '07:00–24:00', 'Makan siang habis dari Keraton', 'Lunch after the Keraton', 'Gudeg+Yu+Djum+Wijilan+31&query_place_id=ChIJndo-YIVXei4RcN7W71RF8BY'],
+    ['food', 'Sate Klathak Mbah Sukarjo', 'Sate klathak untuk pencinta kambing sejati', 'Sate klathak for true goat lovers', 'Potongan kambingnya besar, empuk, dan wangi asap, ditemani kuah kaldu bening. Ada juga gulai dan tengkleng.', 'Big, tender, smoky pieces of goat with a clear broth. Gulai and tengkleng too.', 'walk', '2,0 km · 26 menit', '2.0 km · 26 min', '10:00–22:00', '10:00–22:00', 'Makan malam awal, sekitar 17:00', 'An early dinner, around 17:00', 'Sate+Klathak+Mbah+Sukarjo&query_place_id=ChIJcVKO-qJXei4RzRonde2vWHk'],
+    ['food', 'Bakmi Mbah Hadi', 'Bakmi Jawa legendaris di area pom bensin', 'Legendary Javanese noodles at a petrol station', 'Dimasak satu per satu di atas arang pakai telur bebek. Kalau lagi ramai, antrenya bisa 1–2 jam.', 'Cooked one by one over charcoal with duck egg. When it is busy, the wait can be 1–2 hours.', 'ride', '2,3 km · 8 menit naik ojek', '2.3 km · 8 min by ojek', '18:00–23:00 (tutup lebih awal jika habis)', '18:00–23:00 (closes earlier when sold out)', 'Tepat jam 18:00 atau di atas 21:00', 'Right at 18:00 or after 21:00', 'Mbah+Hadi+Javanese+Noodle&query_place_id=ChIJi3EJKzRYei4R1dFHDL_Acuo'],
+    ['food', 'Bakmi Jawa Plengkung Gading', 'Bakmi arang dekat Alun-Alun Kidul, ada rooftop', 'Charcoal noodles near Alun-Alun Kidul, with a rooftop', 'Lebih tenang daripada warung di alun-alun dan jadi favorit warga lokal.', 'Calmer than the stalls on the square, and a local favourite.', 'ride', '3,0 km · 10 menit naik ojek', '3.0 km · 10 min by ojek', '16:00–23:00', '16:00–23:00', 'Makan malam sebelum ke Alun-Alun Kidul', 'Dinner before Alun-Alun Kidul', 'Bakmi+Jawa+Plengkung+Gading&query_place_id=ChIJr-nsxLRXei4RRsZFe_Kz3wk'],
+    ['food', 'Angkringan Kopi Joss Lik Man', 'Pelopor kopi joss, kopi dicemplung arang membara', 'Home of kopi joss: coffee with a glowing charcoal', 'Santap nasi kucing dan sate usus sambil lesehan. Bilang "kurang manis" kalau tidak suka terlalu manis.', 'Have nasi kucing and satay on floor mats. Say "kurang manis" if you prefer it less sweet.', 'walk', '1,6 km · 22 menit', '1.6 km · 22 min', '16:00–01:00', '16:00–01:00', 'Setelah 20:00', 'After 20:00', 'Angkringan+Kopi+Jos+Lik+Man&query_place_id=ChIJ2a1FhSVYei4R-Z5DQt4fzpI'],
+    ['coffee', 'Nyore Coffee & Space', 'Luas dan santai, enak buat kerja', 'Big and relaxed, good for working', 'Andalannya es kopi beraroma nangka. Kalau akhir pekan buka sampai larut.', 'Known for its iced coffee with a jackfruit aroma. Open late on weekends.', 'walk', '1,4 km · 18 menit', '1.4 km · 18 min', '08:00–24:00 (Jum–Min s.d. 02:00)', '08:00–24:00 (Fri–Sun until 02:00)', 'Sore hari, pas buat "nyore"', 'Late afternoon', 'Nyore+Coffee+and+Space&query_place_id=ChIJycBiwr5Zei4Rhd7p2_cW6Zw'],
+    ['coffee', 'LOKIO Coffee & Eatery', 'Kafe mungil dengan rooftop gratis', 'A small café with a free rooftop', 'Salted caramel coffee-nya enak, rooftop-nya adem sambil lihat jalan Tugu–Malioboro.', 'Great salted caramel coffee, and a breezy rooftop over the Tugu–Malioboro road.', 'walk', '1,1 km · 14 menit', '1.1 km · 14 min', '09:00–22:00 (Jum–Min dari 07:00)', '09:00–22:00 (Fri–Sun from 07:00)', 'Golden hour di rooftop', 'Golden hour on the rooftop', 'LOKIO+Coffee+Mangkubumi&query_place_id=ChIJM0dnc_pZei4RAO3_aK7O8BA'],
+    ['coffee', 'Elder On The Table', 'Bakery & kafe dengan salt bread andalan', 'Bakery & café famous for its salt bread', 'Cobain yang rasa ube. Tempatnya kecil dan sering penuh, datang pagi biar dapat roti hangat.', 'Try the ube one. It is small and often full; come early for warm bread.', 'walk', '1,6 km · 22 menit', '1.6 km · 22 min', '07:00–22:00 (Jum–Min s.d. 24:00)', '07:00–22:00 (Fri–Sun until 24:00)', '07:00–09:00', '07:00–09:00', 'Elder+On+The+Table&query_place_id=ChIJ4fjBNgBZei4Rpva7JDlN0eA'],
+    ['coffee', 'Azen Coffee Malioboro', 'Rumah lawas bergaya modern dekat Malioboro', 'An old house in modern style near Malioboro', 'Pagi ada pastry buttery, sorenya mocktail cantik.', 'Buttery pastries in the morning, pretty mocktails in the afternoon.', 'walk', '1,2 km · 16 menit', '1.2 km · 16 min', '08:00–24:00 (Sab–Min dari 07:00)', '08:00–24:00 (Sat–Sun from 07:00)', 'Sarapan dengan croissant', 'Breakfast with a croissant', 'Azen+Coffee+Malioboro&query_place_id=ChIJ93GfAgZXei4RTg7oKuQv0hk'],
+    ['coffee', 'Kalluna Café', 'Rumah heritage penuh tanaman di Kotabaru', 'A heritage house full of plants in Kotabaru', 'Menunya banyak, cocok buat makan ramai-ramai. Sekalian jalan santai di Kotabaru yang rindang.', 'A long menu, good for groups. Take a stroll through leafy Kotabaru too.', 'ride', '2,2 km · 8 menit naik ojek', '2.2 km · 8 min by ojek', '10:00–22:30 (Jum–Sab s.d. 23:00)', '10:00–22:30 (Fri–Sat until 23:00)', 'Makan siang agak sore, saat cahayanya cantik', 'A late lunch, when the light is lovely', 'Kalluna+Cafe+Kotabaru&query_place_id=ChIJI_Wmq3FZei4R7SYDsvUHPAM'],
+    ['shop', 'Pasar Beringharjo', 'Pasar besar yang sudah ada sejak zaman Kesultanan', 'The great market, here since the days of the Sultanate', 'Lantai bawah buat batik dan jajanan (coba cari jenang), lantai atas baju dan kain yang lebih murah. Tawar dengan ramah, ya.', 'Downstairs for batik and snacks (look for jenang), upstairs for cheaper clothes and fabric. Bargain kindly.', 'walk', '1,2 km · 16 menit', '1.2 km · 16 min', '08:30–21:00', '08:30–21:00', '09:00–11:00, sebelum ramai', '09:00–11:00, before the crowds', 'Pasar+Beringharjo&query_place_id=ChIJYTfKAv73ei4RDEEL-U286zk'],
+    ['shop', 'Hamzah Batik Malioboro', 'Harga pas, oleh-oleh lengkap di satu tempat', 'Fixed prices, every souvenir in one place', 'Batik, wayang, topeng, kerajinan, sampai camilan. Ada gamelan live di pintu masuk.', 'Batik, wayang, masks, crafts and snacks. Live gamelan at the entrance.', 'walk', '1,2 km · 16 menit', '1.2 km · 16 min', '24 jam (menurut Maps)', '24 hours (per Google Maps)', 'Malam, setelah Beringharjo tutup', 'Evening, after Beringharjo closes', 'Hamzah+Batik+Malioboro&query_place_id=ChIJIdJh94hXei4RmNFytJr0Vm4'],
+    ['shop', 'Teras Malioboro 1', 'Rumah baru pedagang kaki lima Malioboro', 'The new home of Malioboro’s street vendors', 'Suvenir, tas, dan sandal yang bisa ditawar, plus food court bersih dan panggung terbuka kecil.', 'Souvenirs, bags and sandals you can bargain for, plus a clean food court and a small open stage.', 'walk', '1,1 km · 15 menit', '1.1 km · 15 min', '06:00–23:00', '06:00–23:00', 'Malam Minggu, paling ramai', 'Saturday night, the busiest', 'Teras+Malioboro+1&query_place_id=ChIJa467OjBXei4R971abE3-XTs'],
+    ['night', 'Slasar Malioboro', 'Angkringan kekinian dekat Stasiun Tugu', 'A modern angkringan near Tugu Station', 'Kopi joss, sate kere, dan wedang ronde ada di satu tempat. Pas untuk malam pertama di Jogja.', 'Kopi joss, sate kere and wedang ronde in one place. Perfect for your first night in Jogja.', 'walk', '700 m · 9 menit', '700 m · 9 min', '06:00–01:00', '06:00–01:00', 'Mulai 20:00, lalu jalan ke Malioboro', 'From 20:00, then walk to Malioboro', 'Slasar+Malioboro&query_place_id=ChIJY_k3ZA9Zei4R7I5PFGcQI3I'],
+    ['night', '10/10 Pool Bar Rooftop', 'Rooftop bar santai di lantai 10', 'A relaxed rooftop bar on the 10th floor', 'Ada di Novotel Suites Malioboro: koktail, pemandangan lampu kota, dan live music yang kalem. Cocok buat bersantai, bukan pesta.', 'At Novotel Suites Malioboro: cocktails, city lights and calm live music. For unwinding, not partying.', 'walk', '900 m · 12 menit', '900 m · 12 min', '06:00–02:00', '06:00–02:00', '20:00–23:00', '20:00–23:00', '1010+Pool+Bar+Rooftop+Novotel+Suites+Malioboro&query_place_id=ChIJ-ZPPKFFZei4R3V64iwAX_SA'],
+    ['night', 'Prawirotaman', 'Kawasan nongkrong malam favorit turis', 'The favourite night-out area for travellers', 'Tilldrop punya live music tiap malam dan burger enak. Easy Groovy ada live band setelah jam 20:00. Makin ramai di atas jam 22:00.', 'Tilldrop has live music every night and good burgers. Easy Groovy has a live band after 20:00. Busier after 22:00.', 'ride', '4,2 km · 15 menit naik ojek', '4.2 km · 15 min by ojek', 'Tilldrop 09:00–01:00 · Easy Groovy 11:00–24:00', 'Tilldrop 09:00–01:00 · Easy Groovy 11:00–24:00', 'Jumat atau Sabtu setelah 21:00', 'Friday or Saturday after 21:00', 'Tilldrop+Bar+Prawirotaman&query_place_id=ChIJJzLIrJFXei4RfkRLbiooGNc']
+].map(a => ({ cat: a[0], n: { id: a[1], en: a[16] || a[1] }, h: { id: a[2], en: a[3] }, d: { id: a[4], en: a[5] }, w: a[6], dist: { id: a[7], en: a[8] },
+    hrs: { id: a[9], en: a[10] }, best: { id: a[11], en: a[12] }, map: 'https://www.google.com/maps/search/?api=1&query=' + a[13], closed: { id: a[14] || '', en: a[15] || '' } }));
+const CATS = [['near', 'Terdekat', 'Nearby'], ['icons', 'Ikon Jogja', 'Jogja Icons'], ['food', 'Kuliner', 'Food'], ['coffee', 'Kopi', 'Coffee'], ['gems', 'Hidden Gem', 'Hidden Gems'],
+    ['art', 'Seni', 'Art'], ['shop', 'Belanja', 'Shopping'], ['night', 'Nongkrong Malam', 'Night Out'], ['routes', 'Rute Jalan-Jalan', 'Walking Routes']];
+const ROUTES = [
+    { t: ['Hari 1 · Jejak Keraton', 'Day 1 · The Palace Trail'], s: ['Selasa–Minggu', 'Tuesday–Sunday'], stops: [['07:30', 'Sarapan di Pasar Ngasem', 'Breakfast at Pasar Ngasem'], ['09:00', 'Taman Sari, Pulo Kenanga & lorong', 'Taman Sari, Pulo Kenanga & the passages'], ['11:00', 'Keraton', 'Keraton'], ['13:00', 'Gudeg Yu Djum Wijilan', 'Gudeg Yu Djum Wijilan'], ['18:00', 'Museum Sonobudoyo', 'Museum Sonobudoyo'], ['20:00', 'Jalan santai di Kauman, tutup dengan ronde Mbah Payem', 'A stroll in Kauman, ending with Mbah Payem’s ronde']] },
+    { t: ['Hari 2 · Sisi Utara & Seni', 'Day 2 · The North & Art'], s: ['Berangkat pagi-pagi', 'Start early'], stops: [['06:00', 'Foto di Tugu saat matahari terbit', 'Tugu at sunrise'], [['Pagi', 'Morning'], 'Sarapan di Pasar Kranggan, lalu Elder On The Table', 'Breakfast at Pasar Kranggan, then Elder On The Table'], [['Siang', 'Midday'], 'Jogja National Museum', 'Jogja National Museum'], [['Sore', 'Afternoon'], 'Ikut kelas batik Lukman atau makan di Kalluna', 'A batik class at Lukman, or a meal at Kalluna'], ['18:00', 'Bakmi Mbah Hadi', 'Bakmi Mbah Hadi'], [['Malam', 'Night'], 'Kopi joss di Lik Man', 'Kopi joss at Lik Man']] },
+    { t: ['Malam di Malioboro', 'An Evening on Malioboro'], s: ['Susuri dari ujung ke ujung', 'From one end to the other'], stops: [['Sunset', 'Lihat sunset di Jogja Sky Lounge', 'Sunset at Jogja Sky Lounge'], [['Malam', 'Night'], 'Slasar Malioboro', 'Slasar Malioboro'], ['', 'Jalan menyusuri Malioboro', 'Walk along Malioboro'], ['', 'Teras Malioboro & Hamzah Batik', 'Teras Malioboro & Hamzah Batik'], ['', 'Vredeburg & Titik Nol', 'Vredeburg & Titik Nol'], [['Penutup', 'Finale'], 'Coba masangin di Alun-Alun Kidul: jalan dengan mata tertutup melewati dua beringin', 'Try masangin at Alun-Alun Kidul: walk blindfolded between the two banyan trees']] },
+    { t: ['Kalau Sore Hujan', 'If It Rains in the Afternoon'], s: ['Tetap seru tanpa kehujanan', 'Still fun, staying dry'], stops: [['', 'Museum Sonobudoyo', 'Museum Sonobudoyo'], ['', 'Hamzah Batik', 'Hamzah Batik'], ['', 'Pasar Beringharjo', 'Pasar Beringharjo'], ['', 'Ngopi di Azen atau santai di SUA Coffee', 'Coffee at Azen, or relax at SUA Coffee']] }
+];
+const L = o => o[lang] || o.id;
+const LI = a => (lang === 'en' ? a[1] : a[0]);
+async function load(keepView) {
+    if (!keepView)
+        document.getElementById('app').innerHTML = '<div class="load">…</div>';
     try {
         G = await run('getGuest', TOKEN);
         loadedAt = Date.now();
@@ -117,88 +447,192 @@ async function load() {
     catch (e) {
         G = { ok: false, message: 'error' };
     }
-    S = { step: 'start' };
+    if (!keepView)
+        V.view = 'home';
+    O = null;
     draw();
-    if (G.ok && !Object.keys(P).length)
-        run('getPhotos', TOKEN).then(p => { P = p || {}; draw(); }).catch(() => { });
+    if (G.ok && !Object.keys(PH).length)
+        run('getPhotos', TOKEN).then(p => { PH = p || {}; if (V.view === 'order')
+            draw(); }).catch(() => { });
 }
-function begin(morning, meal) {
-    const d = G.days.find(x => x.morning === morning);
-    S = { step: 'menu', d, meal, g: 0, time: '', loc: '', picks: Array.from({ length: d.pax }, () => ({ food: '', fv: '', drink: '', dv: '', notes: [], free: '' })) };
+const langSwitch = () => ("<div class=\"lang gl\" role=\"group\" aria-label=\"" + (lang === 'id' ? 'Bahasa' : 'Language') + "\"><button data-a=\"lang\" data-v=\"id\" class=\"" + (lang === 'id' ? 'on' : '') + "\" aria-pressed=\"" + (lang === 'id') + "\">ID</button><button data-a=\"lang\" data-v=\"en\" class=\"" + (lang === 'en' ? 'on' : '') + "\" aria-pressed=\"" + (lang === 'en') + "\">EN</button></div>");
+const logo = () => ("<div class=\"logo\" role=\"img\" aria-label=\"Ndalem Kemetiran Malioboro\">" + (IMG ? ("<img class=\"m\" src=\"" + (IMG) + "nk-mark-ink.png\" alt=\"\"><img class=\"w\" src=\"" + (IMG) + "nk-wordmark-ink.png\" alt=\"\">") : '<span class="tx">Ndalem Kemetiran<br>Malioboro</span>') + "</div>");
+const backBtn = (to, label) => ("<button class=\"back\" data-a=\"go\" data-v=\"" + (to) + "\"><span aria-hidden=\"true\">\u2039</span> " + (esc(label || t('back'))) + "</button>");
+const nightsOf = () => { const s = G.stay || {}; return s.ci && s.co ? Math.round((Date.parse(s.co) - Date.parse(s.ci)) / 86400000) : 0; };
+const hasBf = () => !!(G.stay && G.stay.bf);
+const firstName = () => G.guest || '';
+function draw() {
+    const app = document.getElementById('app');
+    document.documentElement.lang = lang;
+    if (!G)
+        return;
+    if (!G.ok) {
+        const m = G.message === 'expired' ? 'expired' : G.message === 'invalid' ? 'invalid' : 'error';
+        app.innerHTML = ("<div class=\"top\">" + (logo()) + (langSwitch()) + "</div><div class=\"msg gl\">" + (esc(t(m))) + "</div>" + (m === 'error' ? ("<button class=\"btn2 main\" data-a=\"retry\">" + (t('retry')) + "</button>") : ''));
+        return drawSheet();
+    }
+    const views = { home: homeView, house: houseView, places: placesView, order: orderView };
+    app.innerHTML = (views[V.view] || homeView)();
+    drawSheet();
 }
-const dinner = () => S.meal === 'Dinner';
-const foods = () => G.menu.items.filter(i => !DRINK.test(i.cat) && !(dinner() && /nasi\s*goreng/i.test(i.name)));
-const drinks = () => G.menu.items.filter(i => DRINK.test(i.cat));
-const slots = () => dinner() ? S.d.dinnerSlots.filter(x => S.d.dinnerDate > G.today || mins(x) - nowMin() >= 30) : G.menu.slots;
-const mealDay = () => dinner() ? S.d.dinnerDate : S.d.morning;
+function homeView() {
+    const s = G.stay || {}, n = nightsOf(), bf = hasBf(), canOrder = bf && (G.days || []).length > 0;
+    const tile = (a, v, bub, ic, title, sub, wide) => ("<button class=\"tile gl" + (wide ? ' wide' : '') + "\" data-a=\"" + (a) + "\" data-v=\"" + (v) + "\"><span class=\"bub " + (bub) + "\">" + (ic) + "</span><span><b>" + (esc(title)) + "</b><small>" + (esc(sub)) + "</small></span>" + (wide ? '<span class="go" aria-hidden="true">›</span>' : '') + "</button>");
+    return ("<div class=\"top\">" + (logo()) + (langSwitch()) + "</div>\n    <section class=\"hero\" aria-label=\"" + (esc(t('hi'))) + "\">" + (KAWUNG) + "<div class=\"glow\" aria-hidden=\"true\"></div>\n      " + (n ? ("<div class=\"stamp\" aria-hidden=\"true\"><div><b>" + (n) + "</b><span>" + (t('nights')) + "</span></div></div>") : '') + "\n      <span class=\"eyebrow\" style=\"color:#F3CFDA\">" + (t('sugeng')) + "</span>\n      <h1>" + (esc(t('hi'))) + (firstName() ? (", <em class=\"" + (firstName().length > 14 ? 'nm-xl' : firstName().length > 10 ? 'nm-l' : '') + "\">" + (esc(firstName())) + "</em>") : '') + "</h1>\n      <p>" + (t('heroSub')) + "</p>\n      <div class=\"pills\">" + (s.ci && s.co ? ("<span class=\"pill\">" + (esc(dayShort(s.ci))) + " \u2192 " + (esc(dayShort(s.co))) + "</span>") : '') + (bf ? ("<span class=\"pill bf\">" + (esc(fill(t('bfPill'), { n: s.bf }))) + "</span>") : ("<span class=\"pill\">" + (t('roomOnly')) + "</span>")) + "</div>\n      " + (canOrder ? ("<button class=\"cta\" data-a=\"go\" data-v=\"order\">" + (t('ctaBf')) + " <i aria-hidden=\"true\">\u2192</i></button><button class=\"hlink\" data-a=\"sheet\" data-v=\"meal\">" + (t('howLink')) + "</button>") : ("<button class=\"cta\" data-a=\"sheet\" data-v=\"cafe\">" + (t('ctaCafe')) + " <i aria-hidden=\"true\">\u2192</i></button>" + (bf ? '' : ("<button class=\"hlink\" data-a=\"sheet\" data-v=\"addbf\">" + (t('addLink')) + "</button>")))) + "\n    </section>\n    <div class=\"row2\"><h2>" + (t('explore')) + "</h2><span class=\"small\">" + (t('exploreSub')) + "</span></div>\n    <div class=\"bento\">\n      " + (tile('go', 'house', 'b5', IC.hanger, t('tHouse'), t('tHouseS'))) + "\n      " + (tile('sheet', 'wifi', 'b2', IC.wifi, t('tWifi'), t('tWifiS'))) + "\n      " + (tile('go', 'places', 'b3', IC.map, t('tPlaces'), fill(t('tPlacesS'), { n: PL.length }))) + "\n      " + (bf ? tile('sheet', 'meal', 'b4', IC.cup, t('tMeal'), t('tMealS')) : tile('sheet', 'addbf', 'b4', IC.cup, t('tAdd'), fill(t('tAddS'), { p: rupiah(G.menu.addonPrice) }))) + "\n      " + (tile('sheet', 'cafe', 'b6', IC.coffee, t('tCafe'), t('tCafeS'), true)) + "\n      " + (tile('sheet', 'contact', 'b7', IC.chat, t('tContact'), t('tContactS'), true)) + "\n    </div>\n    <p class=\"foot\">" + (t('foot')) + "</p>");
+}
+function drawSheet() {
+    const L2 = document.getElementById('layer');
+    document.body.classList.toggle('lock', !!V.sheet);
+    if (!V.sheet || !G || !G.ok) {
+        L2.innerHTML = '';
+        return;
+    }
+    const name1 = firstName() || (lang === 'id' ? 'tamu' : 'a guest'), room = G.room || '';
+    let h = '';
+    if (V.sheet === 'wifi')
+        h = ("<span class=\"bub b2\">" + (IC.wifi) + "</span><h2>Wi-Fi</h2>\n      <div class=\"kv gl\"><span>" + (t('wifiName')) + "</span><b>" + (esc(G.wifi.name)) + "</b><span>" + (t('password')) + "</span><b>" + (esc(G.wifi.pass)) + "</b></div>\n      <button class=\"btn2 main\" data-a=\"copy\">" + (V.copied ? t('copied') : t('copy')) + "</button>");
+    else if (V.sheet === 'contact')
+        h = ("<span class=\"bub b7\">" + (IC.chat) + "</span><h2>" + (t('tContact')) + "</h2><p class=\"p\">" + (t('contactP')) + "</p>\n      <a class=\"btn2 wa\" href=\"https://wa.me/" + (esc(G.hotelWa)) + "\" target=\"_blank\" rel=\"noopener\">" + (IC.wa) + " WhatsApp +62 822-4193-8880</a>");
+    else if (V.sheet === 'cafe') {
+        const link = wa(G.cafeWa, fill(t('cafeMsg'), { g: name1, r: room }));
+        h = ("<h2>" + (t('rs')) + "</h2><p class=\"p\">" + (t('cafeP')) + "</p>\n      <div class=\"sua\">" + (IMG ? ("<img class=\"sua-logo\" src=\"" + (IMG) + "sua-logo.png\" alt=\"SUA Coffee\">") : '<span class="sua-word">SUA</span>') + "\n        <div class=\"sua-t\"><small>WhatsApp</small><em>Order</em></div><div class=\"sua-rule\">Order made easy</div>\n        " + (IMG ? ("<a class=\"sua-frame\" href=\"" + (esc(link)) + "\" target=\"_blank\" rel=\"noopener\" aria-label=\"QR WhatsApp SUA Coffee\"><img src=\"" + (IMG) + "sua-qr.png\" alt=\"QR code WhatsApp SUA Coffee\" width=\"120\" height=\"120\"></a>") : '') + "\n        <a class=\"btn2 wa\" href=\"" + (esc(link)) + "\" target=\"_blank\" rel=\"noopener\">" + (IC.wa) + " " + (t('cafeBtn')) + "</a>\n        <a class=\"sua-num\" href=\"" + (esc(link)) + "\" target=\"_blank\" rel=\"noopener\">WhatsApp <b>+62 812-9090-2648</b></a>\n        <div class=\"sua-rule\">" + (t('hours')) + "</div>\n        <div class=\"sua-hrs\"><div><span>Shift 1</span><b>08:00 \u2013 13:00</b></div><div><span>Shift 2</span><b>16:00 \u2013 23:30</b></div></div>\n        <p class=\"sua-end\">Thank you &amp; enjoy!</p></div>\n      <p class=\"small\">" + (t('cafeName')) + "</p>");
+    }
+    else if (V.sheet === 'addbf')
+        h = ("<span class=\"bub b4\">" + (IC.cup) + "</span><h2>" + (t('addT')) + "</h2><p class=\"p\">" + (t('addP')) + "</p>\n      <div class=\"kv gl\"><span>" + (t('price')) + "</span><b>" + (esc(fill(t('perPax'), { p: rupiah(G.menu.addonPrice) }))) + "</b><span>" + (t('incl')) + "</span><b>" + (t('inclV')) + "</b></div>\n      <a class=\"btn2 wa\" href=\"" + (esc(wa(G.hotelWa, fill(t('addMsg'), { g: name1, r: room })))) + "\" target=\"_blank\" rel=\"noopener\">" + (IC.wa) + " " + (t('chatRec')) + "</a>\n      <button class=\"btn2 line\" data-a=\"sheet\" data-v=\"cafe\">" + (t('orCafe')) + "</button>");
+    else if (V.sheet === 'meal')
+        h = ("<span class=\"bub b4\">" + (IC.cup) + "</span><h2>" + (t('howT')) + "</h2>\n      <div style=\"display:flex;flex-direction:column;gap:12px\"><div class=\"li\"><i>1</i><span>" + (t('how1')) + "</span></div><div class=\"li\"><i>2</i><span>" + (t('how2')) + "</span></div><div class=\"li\"><i>3</i><span>" + (t('how3')) + "</span></div></div>\n      " + ((G.days || []).length ? ("<button class=\"btn2 main\" data-a=\"go\" data-v=\"order\">" + (t('ctaBf')) + " \u2192</button>") : ''));
+    else if (V.sheet === 'place') {
+        const p = PL[V.place];
+        h = ("<span class=\"th c-" + (p.cat) + "\" aria-hidden=\"true\" style=\"width:52px;height:52px\"></span>\n      <div><span class=\"eyebrow\">" + (esc(LI(CATS.find(c => c[0] === p.cat).slice(1)))) + "</span><h2>" + (esc(L(p.n))) + "</h2></div>\n      <p class=\"lead\">" + (esc(L(p.d))) + "</p>\n      <div class=\"kv gl\"><span>" + (t('dist')) + "</span><b>" + (esc((p.w === 'walk' ? t('walkTag') : '') + L(p.dist))) + "</b><span>" + (t('open')) + "</span><b>" + (esc(L(p.hrs))) + "</b><span>" + (t('best')) + "</span><b>" + (esc(L(p.best))) + "</b></div>\n      " + (L(p.closed) ? ("<span class=\"tg shut\" style=\"align-self:flex-start;height:28px;font-size:12.5px\">" + (esc(L(p.closed))) + "</span>") : '') + "\n      <a class=\"btn2 main\" href=\"" + (esc(p.map)) + "\" target=\"_blank\" rel=\"noopener\">" + (t('maps')) + " <span aria-hidden=\"true\">\u2197</span></a>");
+    }
+    else if (V.sheet === 'again') {
+        const a = V.again;
+        h = ("<h2>" + (t('againT')) + "</h2><p class=\"p\">" + (fill(t('againP'), { d: esc(day(a.date)), n: a.total, w: esc(wname(a.morning)) })) + "</p>\n      <button class=\"btn2 main\" data-a=\"againYes\">" + (t('yesAgain')) + "</button><button class=\"btn2 line\" data-a=\"close\">" + (t('cancel')) + "</button>");
+    }
+    L2.innerHTML = ("<div class=\"dim\" data-a=\"close\"></div><div class=\"sheet\" role=\"dialog\" aria-modal=\"true\"><div class=\"grab\" aria-hidden=\"true\"></div><button class=\"x\" data-a=\"close\" aria-label=\"" + (t('close')) + "\">\u2715</button>" + (h) + "</div>");
+}
+function hangerSvg(lines) {
+    return ("<svg class=\"hang\" viewBox=\"0 0 116 190\" aria-hidden=\"true\"><defs><linearGradient id=\"oak\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#D2AF7D\"></stop><stop offset=\".5\" stop-color=\"#E0C394\"></stop><stop offset=\"1\" stop-color=\"#CCA672\"></stop></linearGradient></defs>\n    <path d=\"M4 58a54 54 0 0 1 108 0v124a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z\" fill=\"url(#oak)\" stroke=\"#A9834F\" stroke-width=\"1.2\"></path>\n    <g stroke=\"#B89262\" stroke-width=\".7\" fill=\"none\" opacity=\".55\"><path d=\"M20 70c4 30-2 70 2 110M44 64c-3 40 4 80 0 120M76 66c4 36-3 74 1 116M98 74c-2 34 3 70 0 106\"></path></g>\n    <circle cx=\"58\" cy=\"46\" r=\"24\" fill=\"#5E3D2A\"></circle>\n    <g font-family=\"Plus Jakarta Sans, sans-serif\" font-size=\"10.5\" font-weight=\"600\" fill=\"#2A1A20\" text-anchor=\"middle\" letter-spacing=\"2\">" + (lines.map((l, i) => ("<text x=\"58\" y=\"" + (100 + i * 16) + "\">" + (l) + "</text>")).join('')) + "</g>\n    <path d=\"M22 142h72\" stroke=\"#2A1A20\" stroke-width=\"1\"></path>" + (IMG ? ("<image href=\"" + (IMG) + "nk-logo-ink.png\" x=\"26\" y=\"150\" width=\"64\" height=\"28\" preserveAspectRatio=\"xMidYMid meet\" opacity=\".9\"></image>") : '') + "</svg>");
+}
+function houseView() {
+    const hk = V.tab === 'hk', sg = V.sign, w = V.way;
+    const sign = (k, cls, label) => ("<button class=\"sign gl" + (sg === k ? ' on' : '') + "\" role=\"radio\" aria-checked=\"" + (sg === k) + "\" data-a=\"sign\" data-v=\"" + (k) + "\"><span class=\"" + (cls) + "\" aria-hidden=\"true\"></span>" + (esc(label)) + "</button>");
+    const body = hk ? ("<div class=\"panel\">\n      <p class=\"lead\">" + (t('hkLead')) + "</p>\n      <div class=\"info gl\"><i style=\"background:#F7E6EC;color:#6E1D3D\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M12 7v5l3 2\"></path></svg></i><span><span class=\"k\">" + (t('hkHours')) + "</span><span class=\"big\">10:00 \u2013 14:00 WIB</span></span></div>\n      <div class=\"stage\" role=\"img\" aria-label=\"" + (esc(sg === 'make' ? t('sMake') : sg === 'dnd' ? t('sDnd') : t('noSign'))) + "\">\n        <svg class=\"grain\" viewBox=\"0 0 354 250\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"#3E2618\" stroke-width=\"1.2\" opacity=\".55\"><path d=\"M40 0c-6 60 8 120 0 250M78 0c8 70-6 150 4 250M150 0c-8 80 6 160-2 250M230 0c6 60-8 130 2 250M300 0c-6 90 8 160 0 250M330 0c4 70-4 140 2 250\"></path></g></svg>\n        <div class=\"plate\" aria-hidden=\"true\"></div>\n        " + (sg === 'make' ? hangerSvg(['PLEASE', 'MAKE UP', 'ROOM']) : sg === 'dnd' ? hangerSvg(['PLEASE', 'DO NOT', 'DISTURB']) : ("<span class=\"empty\">" + (t('noSign')) + "</span>")) + "\n        <div class=\"lever\" aria-hidden=\"true\"></div></div>\n      <div class=\"signs\" role=\"radiogroup\" aria-label=\"" + (esc(t('hk'))) + "\">" + (sign('make', 'mini', t('sMake'))) + (sign('dnd', 'mini', t('sDnd'))) + (sign('none', 'none', t('sNone'))) + "</div>\n      " + (sg === 'make' ? ("<div class=\"res yes\"><i aria-hidden=\"true\">\u2713</i><div><b>" + (t('resMakeT')) + "</b><span>" + (t('resMakeS')) + "</span></div></div>") : ("<div class=\"res no\"><i aria-hidden=\"true\">\u2715</i><div><b>" + (t('resNoT')) + "</b><span>" + (sg === 'dnd' ? t('resDndS') : t('resNoneS')) + "</span></div></div>\n           <div class=\"info gl\" style=\"align-items:center\"><svg width=\"30\" height=\"30\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#3F5B8C\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 2h6M10 2v3l-2 3v12a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V8l-2-3V2\"></path><path d=\"M8 12h8\"></path></svg><span>" + (t('water')) + "</span></div>")) + "\n      <p class=\"small\">" + (t('hkTip')) + "</p></div>") : ("<div class=\"panel\">\n      <div class=\"co\"><div><span>" + (t('coLatest')) + "</span><div style=\"margin-top:4px;font-size:14px;color:#E5CFD7\">" + (t('noon')) + "</div></div><b>12:00</b></div>\n      <p class=\"lead\">" + (t('coLead')) + "</p>\n      <div class=\"ways\">\n        <button class=\"way gl early " + (w === 'early' ? 'on' : 'off') + "\" aria-pressed=\"" + (w === 'early') + "\" data-a=\"way\" data-v=\"early\"><span class=\"ill\"><svg width=\"58\" height=\"48\" viewBox=\"0 0 58 48\" fill=\"none\" stroke=\"#256B29\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 44V14l18-10 18 10v30z\"></path><path d=\"M18 44V28h12v16\"></path><circle cx=\"44\" cy=\"30\" r=\"6\" fill=\"#E3F1E4\"></circle><path d=\"M44 36v8M44 40h4\"></path></svg></span><span class=\"tm\">" + (t('early')) + "</span><b>" + (t('earlyB')) + "</b><small>" + (t('earlyS')) + "</small></button>\n        <button class=\"way gl late " + (w === 'late' ? 'on' : 'off') + "\" aria-pressed=\"" + (w === 'late') + "\" data-a=\"way\" data-v=\"late\"><span class=\"ill\"><svg width=\"58\" height=\"48\" viewBox=\"0 0 58 48\" fill=\"none\" stroke=\"#6E1D3D\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 18h30v10a10 10 0 0 1-10 10h-10A10 10 0 0 1 8 28z\" fill=\"#F7E6EC\"></path><path d=\"M38 21h3a4 4 0 0 1 0 8h-3M16 8c-1 2 1 3 0 5M24 8c-1 2 1 3 0 5\"></path><circle cx=\"48\" cy=\"12\" r=\"5\"></circle><path d=\"M48 17v8M48 21h4\"></path></svg></span><span class=\"tm\">08:00 \u2013 12:00</span><b>" + (t('lateB')) + "</b><small>" + (t('lateS')) + "</small></button>\n      </div>\n      <div class=\"info gl\"><i style=\"background:#FBEAE8;color:#B3261E\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M12 7v5l3 2M5 5l14 14\"></path></svg></i><span><b class=\"t\">" + (t('noLateT')) + "</b><span class=\"s\">" + (t('noLateS')) + "</span></span></div>\n      <div class=\"info gl\"><i style=\"background:#EADBD0;color:#5A3A2A\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"4\" y=\"7\" width=\"16\" height=\"13\" rx=\"2\"></rect><path d=\"M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M4 12h16M10 12v2h4v-2\"></path></svg></i><span><b class=\"t\">" + (t('luggT')) + "</b><span class=\"s\">" + (t('luggS')) + "</span></span></div></div>");
+    return ("<div class=\"top\">" + (backBtn('home', t('home'))) + (langSwitch()) + "</div><div><span class=\"eyebrow\">" + (t('houseEy')) + "</span><h1 class=\"pt\">" + (t('houseT')) + "</h1></div>\n    <div class=\"seg gl\" role=\"tablist\"><button role=\"tab\" class=\"" + (hk ? 'on' : '') + "\" aria-selected=\"" + (hk) + "\" data-a=\"tab\" data-v=\"hk\">" + (t('hk')) + "</button><button role=\"tab\" class=\"" + (hk ? '' : 'on') + "\" aria-selected=\"" + (!hk) + "\" data-a=\"tab\" data-v=\"co\">" + (t('co')) + "</button></div>" + (body));
+}
+function placesView() {
+    const routes = V.cat === 'routes';
+    const inCat = PL.map((p, i) => Object.assign({ i }, p)).filter(p => p.cat === V.cat), shown = inCat.filter(p => !V.walk || p.w === 'walk');
+    const chips = CATS.map(c => ("<button class=\"chip gl" + (V.cat === c[0] ? ' on' : '') + "\" role=\"tab\" aria-selected=\"" + (V.cat === c[0]) + "\" data-a=\"cat\" data-v=\"" + (c[0]) + "\">" + (esc(LI(c.slice(1)))) + " <i>" + (c[0] === 'routes' ? ROUTES.length : PL.filter(p => p.cat === c[0]).length) + "</i></button>")).join('');
+    const body = routes ? ("<div class=\"list\">" + (ROUTES.map(r => ("<div class=\"route gl\"><div><h3>" + (esc(LI(r.t))) + "</h3><small>" + (esc(LI(r.s))) + "</small></div>" + (r.stops.map(s => ("<div class=\"stop\"><i>" + (esc(Array.isArray(s[0]) ? LI(s[0]) : s[0])) + "</i><span>" + (esc(lang === 'en' ? s[2] : s[1])) + "</span></div>")).join('')) + "</div>")).join('')) + "</div>") : ("<div style=\"display:flex;align-items:center;justify-content:space-between;gap:10px\"><span class=\"small\">" + (esc(fill(t('nPlaces'), { n: shown.length }) + (V.walk ? t('nWalk') : ''))) + "</span>\n        <button class=\"walk" + (V.walk ? ' on' : '') + "\" aria-pressed=\"" + (V.walk) + "\" data-a=\"walk\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"13\" cy=\"4\" r=\"2\"></circle><path d=\"M10 21l2-6 3 3v3M8 12l3-4 3 2 3 1M11 8l-1 5\"></path></svg>" + (t('walkF')) + "</button></div>\n      <div class=\"list\">" + (shown.map(p => ("<button class=\"card gl\" data-a=\"place\" data-v=\"" + (p.i) + "\"><span class=\"th c-" + (p.cat) + "\" aria-hidden=\"true\"></span><span style=\"flex:1 1 auto;min-width:0\"><b>" + (esc(L(p.n))) + "</b><span class=\"hl\">" + (esc(L(p.h))) + "</span>\n        <span class=\"meta\"><span class=\"tg " + (p.w === 'walk' ? 'walk-t' : 'ride-t') + "\">" + (esc((p.w === 'walk' ? t('walkTag') : t('rideTag')) + L(p.dist).replace(lang === 'en' ? ' by ojek' : ' naik ojek', ''))) + "</span>" + (L(p.closed) ? ("<span class=\"tg shut\">" + (esc(L(p.closed))) + "</span>") : '') + "</span></span></button>")).join('')) + "\n        " + (shown.length ? '' : ("<p class=\"small center\">" + (t('emptyWalk')) + "</p>")) + "</div>\n      <p class=\"small center\">" + (t('hoursNote')) + "</p>");
+    return ("<div class=\"top\">" + (backBtn('home', t('home'))) + (langSwitch()) + "</div><div><h1 class=\"pt\" style=\"margin:0\">" + (t('tPlaces')) + "</h1><p class=\"sub\">" + (t('plSub')) + "</p></div>\n    <div class=\"chips\" role=\"tablist\">" + (chips) + "</div>" + (body));
+}
+const dayOf = m => (G.days || []).find(d => d.morning === m);
+const dinnerTaken = (date, exceptMorning) => (G.days || []).filter(d => d.morning !== exceptMorning && d.dinnerChosen === date);
+const openPrevSlots = d => (d.dinnerSlots || []).filter(x => d.dinnerDate > G.today || mins(x) - nowMin() >= 30);
+function orderStart() {
+    const cards = (G.days || []).map(d => {
+        const rows = [], w = wname(d.morning);
+        if (d.service === 'Skip')
+            return '';
+        if (d.dinnerChosen) {
+            const o = d.order || {};
+            rows.push(("<div class=\"opt done\"><span class=\"oi night\">" + (IC.moon) + "</span><span><b>" + (esc(fill(t('optDin'), { d: day(d.dinnerChosen) }))) + "</b><small>" + (esc([t('ordered'), o.time, o.location ? placeName(o.location) : ''].filter(Boolean).join(' · '))) + "</small></span><span class=\"tick\" aria-hidden=\"true\">\u2713</span></div>"));
+            return ("<section class=\"day gl\"><h3>" + (esc(fill(t('bfOf'), { d: day(d.morning) }))) + "</h3><p class=\"dsub\">" + (esc(fill(t('swapped'), { n: d.pax }))) + "</p>" + (rows.join('')) + "</section>");
+        }
+        const has = d.order && d.order.items && d.order.items.length && d.order.service !== 'Dinner';
+        if (d.breakfastOpen)
+            rows.push(("<button class=\"opt\" data-a=\"start\" data-v=\"" + (d.morning) + "|bf\"><span class=\"oi\">" + (IC.cup) + "</span><span><b>" + (esc(fill(t(has ? 'optBfCh' : 'optBf'), { w }))) + "</b><small>" + (esc(has ? fill(t('before'), { x: (d.order.time ? d.order.time + ' · ' : '') + orderText(d.order) }) : fill(t('bfBy'), { d: d.dinnerDate === G.today ? t('tonightL') : day(d.dinnerDate) }))) + "</small></span><span class=\"go\" aria-hidden=\"true\">\u203A</span></button>"));
+        else if (has)
+            rows.push(("<div class=\"opt done\"><span class=\"oi\">" + (IC.cup) + "</span><span><b>" + (t('bfDone')) + "</b><small>" + (esc((d.order.time ? d.order.time + ' · ' : '') + orderText(d.order))) + "</small></span><span class=\"tick\" aria-hidden=\"true\">\u2713</span></div>"));
+        if (d.dinnerOpen && openPrevSlots(d).length)
+            rows.push(("<button class=\"opt\" data-a=\"start\" data-v=\"" + (d.morning) + "|prev\"><span class=\"oi night\">" + (IC.moon) + "</span><span><b>" + (esc(fill(t('optDin'), { d: day(d.dinnerDate) }))) + "</b><small>" + (esc(d.dinnerDate === G.today ? t('prevToday') : t('prevS'))) + "</small></span><span class=\"go\" aria-hidden=\"true\">\u203A</span></button>"));
+        if (d.sameOpen)
+            rows.push(("<button class=\"opt\" data-a=\"start\" data-v=\"" + (d.morning) + "|same\"><span class=\"oi night\">" + (IC.moon) + "</span><span><b>" + (esc(fill(t('optDin'), { d: day(d.sameDate) }))) + "</b><small>" + (esc(fill(t('sameS'), { w }))) + "</small></span><span class=\"go\" aria-hidden=\"true\">\u203A</span></button>"));
+        if (!rows.length)
+            return '';
+        return ("<section class=\"day gl\"><h3>" + (esc(fill(t('bfOf'), { d: day(d.morning) }))) + "</h3><p class=\"dsub\">" + (esc(fill(t('pickOne'), { n: d.pax }))) + "</p>" + (rows.join('')) + "</section>");
+    }).filter(Boolean);
+    return ("<div class=\"top\">" + (backBtn('home', t('home'))) + (langSwitch()) + "</div><div><span class=\"eyebrow\">" + (esc(G.type || 'Ndalem Kemetiran')) + "</span><h1 class=\"pt\">" + (esc(t('hi') + (firstName() ? ', ' + firstName() : ''))) + "</h1></div>\n    <div><p class=\"cat\" style=\"margin:0\">" + (t('orderT')) + "</p><p class=\"sub\">" + (t('orderSub')) + "</p></div>\n    " + (cards.length ? cards.join('') : ("<div class=\"msg gl\">" + (t('closed')) + "</div>")) + "\n    " + (cards.length ? ("<p class=\"small center\">" + (t('later')) + "</p>") : ''));
+}
+const placeName = l => l === 'Diantar ke kamar' ? t('room') : t('down');
+const orderText = o => (o.items || []).map(x => x.qty + '× ' + name(x.code, x.variant) + (x.note ? ' (' + x.note + ')' : '')).join(', ');
+function begin(morning, kind) {
+    const d = dayOf(morning);
+    const meal = kind === 'bf' ? 'Breakfast' : 'Dinner', date = kind === 'same' ? d.sameDate : kind === 'prev' ? d.dinnerDate : '';
+    O = { d, meal, date, same: kind === 'same', step: 'menu', g: 0, time: '', loc: '', picks: Array.from({ length: d.pax }, () => ({ food: '', fv: '', drink: '', dv: '', ch: {}, free: '' })) };
+    V.view = 'order';
+}
+const isDinner = () => O && O.meal === 'Dinner';
+const foods = () => (G.menu.items || []).filter(i => !DRINK.test(i.cat) && !(isDinner() && NOT_DINNER.test(i.name)));
+const drinks = () => (G.menu.items || []).filter(i => DRINK.test(i.cat));
+const mealDay = () => isDinner() ? O.date : O.d.morning;
+const slotsNow = () => !isDinner() ? G.menu.slots : (O.same ? O.d.sameSlots : O.d.dinnerSlots).filter(x => O.date > G.today || mins(x) - nowMin() >= 30);
+const optOn = (p, kind, gi, g, o) => { const v = p.ch[kind + '|' + gi]; return v ? v === o : !!g.def && g.def === o; };
+const optLabel = (g, o) => {
+    if (lang === 'en' && CH_EN[o])
+        return CH_EN[o];
+    const pre = (g.label || '').toLowerCase() + ' ';
+    return g.label === 'Telur' && o.toLowerCase().startsWith(pre) ? o.charAt(pre.length).toUpperCase() + o.slice(pre.length + 1) : o;
+};
+const notesOf = (p, kind) => { const it = item(kind === 'food' ? p.food : p.drink); return (it.choices || []).map((g, gi) => p.ch[kind + '|' + gi]).filter((v, i) => v && v !== (it.choices[i] || {}).def); };
 function missing(p) {
     const opt = (c, v) => c && item(c).variants.length && !v ? fill(t('needOpt'), { o: item(c).variants.join(t('or')), n: item(c).name }) : '';
     return !p.food ? t('needFood') : opt(p.food, p.fv) || (!p.drink ? t('needDrink') : opt(p.drink, p.dv));
 }
-const hint = m => m ? ("<div class=\"warn\" role=\"status\">\uD83D\uDC46 " + (esc(m)) + "</div>") : '';
-const pickLine = (p, i) => ("" + (t('guest')) + " " + (i + 1) + " \u00B7 " + (esc(name(p.food, p.fv))) + " \u00B7 " + (esc(name(p.drink, p.dv))) + (p.notes.length || p.free ? ' (' + esc(p.notes.concat(p.free ? [p.free] : []).join(', ')) + ')' : ''));
-const placeName = l => l === 'Diantar ke kamar' ? t('room') : t('down');
-const summary = () => ("<div class=\"box\"><b>" + (dinner() ? t('din') : t('bf')) + " \u00B7 " + (esc(day(mealDay()))) + " \u00B7 " + (esc(S.time)) + "</b><br>" + (esc(placeName(S.loc))) + "<br>" + (S.picks.map(pickLine).join('<br>')) + "</div>");
-const orderText = o => o.items.map(x => x.qty + '× ' + name(x.code, x.variant) + (x.note ? ' (' + x.note + ')' : '')).join(', ');
-function draw() {
-    const top = ("<div class=\"top\"><div><div class=\"t\">" + (G && G.guest ? esc(t('hi') + ', ' + G.guest) : 'Ndalem Kemetiran') + "</div><div class=\"s\">Ndalem Kemetiran Malioboro</div></div>\n    <div class=\"lang\"><button data-lang=\"id\" class=\"" + (lang === 'id' ? 'on' : '') + "\">ID</button><button data-lang=\"en\" class=\"" + (lang === 'en' ? 'on' : '') + "\">EN</button></div></div>");
-    let h = '';
-    if (S && S.saving)
-        h = ("<div class=\"saving\" role=\"status\"><div class=\"spin\"></div><div class=\"t\">" + (t('savingT')) + "</div><div class=\"s\">" + (t('savingS')) + "</div></div>");
-    else if (!G.ok)
-        h = ("<div class=\"box\">" + (esc(t(G.message === 'expired' ? 'expired' : G.message === 'invalid' ? 'invalid' : 'error'))) + "</div>" + (G.message === 'error' ? ("<button class=\"btn\" data-go=\"retry\">" + (t('retry')) + "</button>") : ''));
-    else if (S.step === 'start') {
-        const groups = G.days.map(d => {
-            const cards = [];
-            if (d.service === 'Dinner' || (d.order && d.order.service === 'Dinner'))
-                cards.push(("<div class=\"big done\">\uD83C\uDF7D " + (t('ordered')) + "<small>" + (esc(day(d.dinnerDate))) + (d.order ? ' · ' + esc(d.order.time) + ' · ' + esc(placeName(d.order.location)) : '') + "</small></div>"));
-            const has = d.order && d.order.items && d.order.items.length && d.order.service !== 'Dinner';
-            if (d.breakfastOpen)
-                cards.push(("<button class=\"big\" data-start=\"" + (d.morning) + "|Breakfast\">\uD83C\uDF73 " + (has ? t('change') : t('bf')) + "<small>" + (esc(day(d.morning))) + " \u00B7 " + (t('bfBefore')) + " " + (d.cutoff) + " " + (esc(day(d.dinnerDate))) + (has ? '<br>' + t('before') + ': ' + esc(d.order.time) + ' · ' + esc(orderText(d.order)) : '') + "</small></button>"));
-            if (d.dinnerOpen && d.dinnerSlots.some(x => d.dinnerDate > G.today || mins(x) - nowMin() >= 30))
-                cards.push(("<button class=\"big\" data-start=\"" + (d.morning) + "|Dinner\">\uD83C\uDF7D " + (t('din')) + "<small>" + (esc(day(d.dinnerDate))) + " \u00B7 " + (t('replaces')) + " " + (esc(day(d.morning))) + "</small></button>"));
-            return { d, cards };
-        }).filter(x => x.cards.length);
-        const first = groups[0], rest = groups.slice(1);
-        const st = G.stay, nn = st ? Math.round((Date.parse(st.co) - Date.parse(st.ci)) / 86400000) : 0;
-        const stay = st && st.ci && st.co ? ("<div class=\"box stay\"><span>" + (t('ci')) + "</span><b>" + (esc(day(st.ci))) + "</b><span>" + (t('co')) + "</span><b>" + (esc(day(st.co))) + "</b><span>" + (t('stayL')) + "</span><b>" + (nn) + " " + (t('nights')) + "</b>\n      <span>" + (t('bf')) + "</span><b>" + (st.bf ? esc(fill(t('bfPax'), { n: st.bf })) : t('roomOnly')) + "</b></div>") : '';
-        h = ("" + (stay) + "<div class=\"s\">" + (t('pick')) + "</div>" + (first ? first.cards.join('') : ("<div class=\"box\">" + (t('closed')) + "</div>"))) +
-            (rest.length ? S.more ? ("<div class=\"cat\">" + (t('later').toUpperCase()) + "</div>") + rest.map(x => x.cards.join('')).join('')
-                : ("<button class=\"btn ghost\" data-go=\"more\">\uFF0B " + (esc(fill(t('moreDay'), { d: day(rest[0].d.morning) }))) + "</button><div class=\"s\" style=\"text-align:center\">" + (t('optional')) + "</div>") : '');
-    }
-    else if (S.step === 'menu') {
-        const p = S.picks[S.g], tile = (i, kind) => {
-            const on = p[kind] === i.code, cur = kind === 'food' ? p.fv : p.dv;
-            return ("<div class=\"it" + (on ? ' on' : '') + "\" data-pick=\"" + (kind) + "|" + (esc(i.code)) + "\">" + (P[i.code] ? ("<img src=\"" + (P[i.code]) + "\" alt=\"\">") : ("<div class=\"no\">" + (esc(i.code)) + "</div>")) + "<span>" + (esc(i.code)) + ". " + (esc(i.name)) + "</span>" + (on && i.variants.length ? ("<div class=\"vs\">" + (i.variants.map(x => ("<b data-v=\"" + (esc(x)) + "\" class=\"" + (cur === x ? 'on' : '') + "\">" + (esc(x)) + "</b>")).join('')) + "</div>") : '') + "</div>");
-        };
-        const cats = [];
-        foods().forEach(i => { if (!cats.includes(i.cat))
-            cats.push(i.cat); });
-        const m = missing(p);
-        h = ("<div class=\"t\">" + (dinner() ? t('din') : t('bf')) + "</div><div class=\"s\">" + (esc(day(mealDay()))) + " \u00B7 " + (t('guest')) + " " + (S.g + 1) + " " + (t('of')) + " " + (S.picks.length) + " \u00B7 " + (t('one')) + "</div>") +
-            cats.map(c => ("<div class=\"cat\">" + (esc(c).toUpperCase()) + "</div><div class=\"g\">" + (foods().filter(i => i.cat === c).map(i => tile(i, 'food')).join('')) + "</div>")).join('') + ("<div class=\"cat\">" + (esc(((drinks()[0] || {}).cat || 'Beverage').toUpperCase())) + "</div><div class=\"g\">" + (drinks().map(i => tile(i, 'drink')).join('')) + "</div>\n      <div class=\"cat\">" + (t('notes').toUpperCase()) + "</div><div class=\"chips\">" + ((G.menu.notes || []).map(n => ("<button class=\"chip" + (p.notes.includes(n) ? ' on' : '') + "\" data-note=\"" + (esc(n)) + "\">" + (esc(n)) + "</button>")).join('')) + "</div>\n      <input class=\"free\" id=\"free\" maxlength=\"60\" placeholder=\"\u270E " + (t('own')) + "\" value=\"" + (esc(p.free)) + "\">\n      " + (S.g ? ("<button class=\"skip\" data-go=\"skipGuest\">\u2715 " + (t('guest')) + " " + (S.g + 1) + " " + (t('skipG')) + "</button>") : '') + "\n      " + (hint(m)) + "<button class=\"btn\" data-go=\"next\" " + (m ? 'disabled' : '') + ">" + (t('next')) + " \u2192</button><button class=\"btn ghost\" data-go=\"back\">\u2190 " + (t('back')) + "</button>");
-    }
-    else if (S.step === 'time') {
-        const list = slots(), need = !S.time && !S.loc ? t('needBoth') : !S.time ? t('needTime') : !S.loc ? t('needPlace') : '';
-        h = ("<div class=\"t\">" + (t('when')) + "</div><div class=\"s\">" + (esc(day(mealDay()))) + (dinner() && S.d.dinnerDate === G.today ? ' · ' + t('lead') : '') + "</div>\n      <div class=\"cat\">" + (t('time')) + "</div><div class=\"sl\">" + (list.map(x => ("<button data-time=\"" + (x) + "\" class=\"" + (S.time === x ? 'on' : '') + "\">" + (x) + "</button>")).join('')) + "</div>\n      <div class=\"cat\">" + (t('place')) + "</div><div class=\"chips\">" + (G.menu.locations.map((l, i) => ("<button class=\"chip" + (S.loc === l ? ' on' : '') + "\" data-loc=\"" + (esc(l)) + "\">" + (i ? '☕' : '🛏') + " " + (esc(placeName(l))) + "</button>")).join('')) + "</div>\n      " + (hint(need)) + "<button class=\"btn\" data-go=\"confirm\" " + (need ? 'disabled' : '') + ">" + (t('confirm')) + "</button><button class=\"btn ghost\" data-go=\"back\">\u2190 " + (t('back')) + "</button>");
-    }
-    else if (S.step === 'sure') {
-        h = ("<div class=\"t\">" + (t('sure')) + "</div>" + (summary()) + "<div class=\"warn\">" + (esc(fill(t('sureWarn'), { d: day(S.d.morning) }))) + "</div>\n      <button class=\"btn\" data-go=\"save\" " + (S.saving ? 'disabled' : '') + ">" + (t('yes')) + "</button><button class=\"btn ghost\" data-go=\"back\">\u2190 " + (t('back')) + "</button>");
-    }
-    else if (S.step === 'done') {
-        const msg = dinner() ? fill(t('msgDin'), { g: G.guest, d: day(mealDay()), t: S.time }) : fill(t('msgBf'), { g: G.guest, v: S.changed ? t('changed') : t('chose'), d: day(mealDay()), t: S.time });
-        h = ("<div class=\"ok\">\u2713</div><div class=\"t\" style=\"text-align:center\">" + (t('thanks')) + (G.guest ? ', ' + esc(G.guest) : '') + "!</div><div class=\"s\" style=\"text-align:center\">" + (t('saved')) + "</div>" + (summary()) + "\n      <div class=\"s\">" + (t('sendHint')) + "</div><a class=\"btn wa\" target=\"_blank\" rel=\"noopener\" href=\"https://wa.me/" + (esc(G.hotelWa)) + "?text=" + (encodeURIComponent(msg)) + "\">" + (t('send')) + "</a>\n      <button class=\"btn ghost\" data-go=\"home\">" + (t('home')) + "</button>");
-    }
-    document.getElementById('app').innerHTML = top + h;
+function grid(items, p, kind) {
+    const cells = [];
+    items.forEach(it => {
+        const on = p[kind] === it.code, v = kind === 'food' ? p.fv : p.dv;
+        const hint = (it.choices || []).map(g => HINT[g.label] ? L(HINT[g.label]) : g.opts.map(o => optLabel(g, o).toLowerCase()).join(' / ')).join(' · ') || it.variants.join(' / ');
+        const card = ("<button class=\"it gl" + (on ? ' on' : '') + "\" data-a=\"pick\" data-v=\"" + (kind) + "|" + (esc(it.code)) + "\" aria-pressed=\"" + (on) + "\"><div class=\"ph\">" + (PH[it.code] ? ("<img src=\"" + (esc(PH[it.code])) + "\" alt=\"\" loading=\"lazy\">") : esc(it.code)) + "</div>" + (on ? '<span class="ck" aria-hidden="true">✓</span>' : '') + "\n      <span class=\"nm\">" + (esc(it.code)) + ". " + (esc(it.name)) + "</span><small class=\"hint\">" + (esc(hint)) + "</small>" + (on && it.variants.length ? ("<div class=\"vs\">" + (it.variants.map(x => ("<span data-a=\"variant\" data-v=\"" + (kind) + "|" + (esc(x)) + "\" class=\"" + (v === x ? 'on' : '') + "\">" + (esc(x)) + "</span>")).join('')) + "</div>") : '') + "</button>");
+        const groups = on ? (it.choices || []) : [];
+        if (!groups.length) {
+            cells.push(card);
+            return;
+        }
+        const panel = side => ("<div class=\"pan gl " + (side) + "\" role=\"group\" aria-label=\"" + (esc(it.name)) + "\">" + (groups.map((g, gi) => ("<div class=\"og\"><span>" + (esc(lang === 'en' && CH_EN[g.label] ? CH_EN[g.label] : g.label)) + " <i>" + (g.def ? '' : t('optional')) + "</i></span>\n      <div class=\"chs\">" + (g.opts.map(o => ("<button class=\"" + (optOn(p, kind, gi, g, o) ? 'on' : '') + "\" aria-pressed=\"" + (optOn(p, kind, gi, g, o)) + "\" data-a=\"choice\" data-v=\"" + (kind) + "|" + (gi) + "|" + (esc(o)) + "\">" + (esc(optLabel(g, o))) + "</button>")).join('')) + "</div></div>")).join('')) + "</div>");
+        if (cells.length % 2 === 0)
+            cells.push(card, panel('l'));
+        else {
+            const mate = cells.pop();
+            cells.push(panel('r'), card, mate);
+        }
+    });
+    return ("<div class=\"g\">" + (cells.join('')) + "</div>");
 }
+function orderView() {
+    if (!O)
+        return orderStart();
+    const top = ("<button class=\"back\" data-a=\"back\"><span aria-hidden=\"true\">\u2039</span> " + (t('back')) + "</button>");
+    if (O.saving)
+        return ("<div class=\"spin\" role=\"status\"></div><h1 class=\"pt center\">" + (t('savingT')) + "</h1><p class=\"sub center\">" + (t('savingS')) + "</p>");
+    if (O.step === 'menu') {
+        const p = O.picks[O.g], m = missing(p), n = O.picks.length;
+        return ("" + (top) + "<div><h1 class=\"pt\" style=\"margin:0\">" + (isDinner() ? t('din') : t('bf')) + "</h1><p class=\"sub\">" + (esc(day(mealDay()))) + " \u00B7 " + (esc(fill(t('guestOf'), { i: O.g + 1, n }))) + "</p></div>\n      <div class=\"steps\" aria-hidden=\"true\">" + (O.picks.map((_, i) => ("<i class=\"" + (i <= O.g ? 'on' : '') + "\"></i>")).join('')) + "<i></i></div>\n      <p class=\"cat\">" + (t('food')) + "</p>" + (grid(foods(), p, 'food')) + "\n      <p class=\"cat\">" + (t('drink')) + "</p>" + (grid(drinks(), p, 'drink')) + "\n      <input class=\"free gl\" id=\"free\" maxlength=\"60\" placeholder=\"" + (esc(t('other'))) + "\" value=\"" + (esc(p.free)) + "\" aria-label=\"" + (esc(t('other'))) + "\">\n      " + (O.g ? ("<button class=\"skipg\" data-a=\"skipGuest\">" + (esc(fill(t('skipG'), { i: O.g + 1 }))) + "</button>") : '') + "\n      " + (m ? ("<div class=\"warn\" role=\"status\">\uD83D\uDC46 " + (esc(m)) + "</div>") : '') + "\n      <button class=\"btn2 main\" data-a=\"next\" " + (m ? 'disabled' : '') + ">" + (t('next')) + "</button><button class=\"btn2 line\" data-a=\"back\">" + (t('backB')) + "</button>");
+    }
+    if (O.step === 'time') {
+        const list = slotsNow(), need = !O.time && !O.loc ? t('needBoth') : !O.time ? t('needTime') : !O.loc ? t('needPlace') : '';
+        return ("" + (top) + "<div><h1 class=\"pt\" style=\"margin:0\">" + (t('when')) + "</h1><p class=\"sub\">" + (esc(day(mealDay()))) + (isDinner() && O.date === G.today ? ' · ' + t('lead') : '') + "</p></div>\n      <p class=\"cat\">" + (t('time')) + "</p><div class=\"slots\">" + (list.map(x => ("<button class=\"gl" + (O.time === x ? ' on' : '') + "\" data-a=\"time\" data-v=\"" + (x) + "\">" + (x) + "</button>")).join('')) + "</div>\n      <p class=\"cat\">" + (t('place')) + "</p><div class=\"place\">" + (G.menu.locations.map((l, i) => ("<button class=\"gl" + (O.loc === l ? ' on' : '') + "\" data-a=\"loc\" data-v=\"" + (esc(l)) + "\">" + (i ? '☕' : '🛏') + " " + (esc(placeName(l))) + "</button>")).join('')) + "</div>\n      " + (need ? ("<div class=\"warn\" role=\"status\">\uD83D\uDC46 " + (esc(need)) + "</div>") : '') + "\n      <button class=\"btn2 main\" data-a=\"confirm\" " + (need ? 'disabled' : '') + ">" + (t('confirm')) + "</button><button class=\"btn2 line\" data-a=\"back\">" + (t('backB')) + "</button>");
+    }
+    if (O.step === 'sure')
+        return ("" + (top) + "<h1 class=\"pt\" style=\"margin:0\">" + (t('sure')) + "</h1>" + (summary()) + "<div class=\"warn\">" + (esc(fill(t('sureWarn'), { d: day(O.d.morning) }))) + "</div>\n      <button class=\"btn2 main\" data-a=\"save\">" + (t('yes')) + "</button><button class=\"btn2 line\" data-a=\"back\">" + (t('backB')) + "</button>");
+    const msg = isDinner() ? fill(t('msgDin'), { g: firstName(), d: day(mealDay()), t: O.time }) : fill(t('msgBf'), { g: firstName(), v: O.changed ? t('changed') : t('chose'), d: day(mealDay()), t: O.time });
+    return ("<div class=\"ok\" aria-hidden=\"true\">\u2713</div><h1 class=\"pt center\">" + (t('thanks')) + (firstName() ? ', ' + esc(firstName()) : '') + "!</h1><p class=\"sub center\">" + (t('saved')) + "</p>" + (summary()) + "\n    <p class=\"small\">" + (t('sendHint')) + "</p><a class=\"btn2 wa\" href=\"" + (esc(wa(G.hotelWa, msg))) + "\" target=\"_blank\" rel=\"noopener\">" + (IC.wa) + " " + (t('send')) + "</a>\n    <button class=\"btn2 line\" data-a=\"home\">" + (t('homeB')) + "</button>");
+}
+const pickLine = (p, i) => ("" + (t('guest')) + " " + (i + 1) + " \u00B7 " + (esc(name(p.food, p.fv))) + " \u00B7 " + (esc(name(p.drink, p.dv))) + (notesOf(p, 'food').concat(notesOf(p, 'drink'), p.free.trim() ? [p.free.trim()] : []).length ? ' (' + esc(notesOf(p, 'food').concat(notesOf(p, 'drink'), p.free.trim() ? [p.free.trim()] : []).join(', ')) + ')' : ''));
+const summary = () => ("<div class=\"box gl\"><b>" + (isDinner() ? t('din') : t('bf')) + " \u00B7 " + (esc(day(mealDay()))) + " \u00B7 " + (esc(O.time)) + "</b><br>" + (esc(placeName(O.loc))) + "<br>" + (O.picks.map(pickLine).join('<br>')) + "</div>");
 async function save() {
-    if (S.saving)
+    if (O.saving)
         return;
-    S.saving = true;
+    O.saving = true;
     window.scrollTo(0, 0);
     draw();
-    const input = { morning: S.d.morning, meal: S.meal, time: S.time, location: S.loc,
-        picks: S.picks.map(p => ({ food: p.food, fv: p.fv, drink: p.drink, dv: p.dv, notes: p.notes.concat(p.free.trim() ? [p.free.trim()] : []) })) };
+    const input = { morning: O.d.morning, meal: O.meal, dinnerDate: O.date, time: O.time, location: O.loc,
+        picks: O.picks.map(p => {
+            const fn = notesOf(p, 'food'), dn = notesOf(p, 'drink'), fr = p.free.trim();
+            return { food: p.food, fv: p.fv, drink: p.drink, dv: p.dv, notes: fn.concat(dn, fr ? [fr] : []), dnotes: dn };
+        }) };
     let r;
     try {
         r = await run('saveGuest', TOKEN, input);
@@ -206,106 +640,208 @@ async function save() {
     catch (e) {
         r = { ok: false, message: 'error' };
     }
-    S.saving = false;
+    O.saving = false;
     if (!r.ok) {
         toast(t(r.message === 'busy' ? 'busy' : r.message === 'error' ? 'error' : 'closedNow'));
         if (r.message !== 'busy' && r.message !== 'error')
-            return load();
+            return load(true).then(() => { V.view = 'order'; draw(); });
         return draw();
     }
-    S.changed = !!r.changed;
-    S.step = 'done';
+    O.changed = !!r.changed;
+    O.step = 'done';
     window.scrollTo(0, 0);
     draw();
 }
-document.addEventListener('input', e => { if (e.target.id === 'free')
-    S.picks[S.g].free = e.target.value.slice(0, 60); });
+document.addEventListener('input', e => { if (e.target.id === 'free' && O)
+    O.picks[O.g].free = e.target.value.slice(0, 60); });
 document.addEventListener('click', e => {
-    const el = s => e.target.closest(s);
-    if (el('[data-lang]')) {
-        lang = el('[data-lang]').dataset.lang;
-        document.documentElement.lang = lang;
+    const el = e.target.closest('[data-a]');
+    if (!el)
+        return;
+    const a = el.dataset.a, v = el.dataset.v || '', top = () => window.scrollTo(0, 0);
+    if (a === 'lang') {
+        lang = v;
+        try {
+            localStorage.setItem('nkLang', v);
+        }
+        catch (x) { }
         return draw();
     }
-    if (S && S.saving)
+    if (a === 'retry')
+        return load();
+    if (!G || !G.ok)
         return;
-    if (!G || !G.ok) {
-        if (el('[data-go="retry"]'))
-            load();
+    if (O && O.saving)
         return;
+    if (a === 'close') {
+        V.sheet = '';
+        V.copied = false;
+        V.again = null;
+        return drawSheet();
     }
-    const p = S.picks && S.picks[S.g], top = () => window.scrollTo(0, 0);
-    if (el('[data-start]')) {
-        const [m, meal] = el('[data-start]').dataset.start.split('|');
-        begin(m, meal);
+    if (a === 'sheet') {
+        V.sheet = v;
+        V.copied = false;
+        return drawSheet();
+    }
+    if (a === 'go') {
+        V.sheet = '';
+        if (v === 'order')
+            O = null;
+        V.view = v;
         top();
+        return draw();
     }
-    else if (el('[data-pick]')) {
-        const [k, c] = el('[data-pick]').dataset.pick.split('|'), v = el('[data-v]'), key = k === 'food' ? 'fv' : 'dv';
-        if (v)
-            p[key] = v.dataset.v;
-        else if (p[k] !== c) {
+    if (a === 'home') {
+        V.sheet = '';
+        return load();
+    }
+    if (a === 'copy') {
+        const done = () => { V.copied = true; drawSheet(); };
+        if (navigator.clipboard)
+            navigator.clipboard.writeText(G.wifi.pass).then(done, () => toast(G.wifi.pass));
+        else
+            toast(G.wifi.pass);
+        return;
+    }
+    if (a === 'tab') {
+        V.tab = v;
+        return draw();
+    }
+    if (a === 'sign') {
+        V.sign = v;
+        return draw();
+    }
+    if (a === 'way') {
+        V.way = v;
+        return draw();
+    }
+    if (a === 'cat') {
+        V.cat = v;
+        return draw();
+    }
+    if (a === 'walk') {
+        V.walk = !V.walk;
+        return draw();
+    }
+    if (a === 'place') {
+        V.place = Number(v);
+        V.sheet = 'place';
+        return drawSheet();
+    }
+    if (a === 'start') {
+        const [m, kind] = v.split('|'), d = dayOf(m), date = kind === 'same' ? d.sameDate : kind === 'prev' ? d.dinnerDate : '';
+        const taken = date ? dinnerTaken(date, m) : [];
+        if (taken.length) {
+            V.again = { date, morning: m, kind, total: d.pax + taken.reduce((s, x) => s + (x.pax || 0), 0) };
+            V.sheet = 'again';
+            return drawSheet();
+        }
+        begin(m, kind);
+        top();
+        return draw();
+    }
+    if (a === 'againYes') {
+        const w = V.again;
+        V.sheet = '';
+        V.again = null;
+        if (!w)
+            return drawSheet();
+        begin(w.morning, w.kind);
+        top();
+        return draw();
+    }
+    const p = O && O.picks && O.picks[O.g];
+    if (a === 'variant' && p) {
+        e.stopPropagation();
+        const [k, x] = v.split('|');
+        if (k === 'food')
+            p.fv = x;
+        else
+            p.dv = x;
+        return draw();
+    }
+    if (a === 'pick' && p) {
+        const [k, c] = v.split('|');
+        if (p[k] !== c) {
             p[k] = c;
-            p[key] = item(c).variants.length === 1 ? item(c).variants[0] : '';
+            const it = item(c), key = k === 'food' ? 'fv' : 'dv';
+            p[key] = it.variants.length === 1 ? it.variants[0] : '';
+            Object.keys(p.ch).forEach(x => { if (x.startsWith(k + '|'))
+                delete p.ch[x]; });
         }
+        return draw();
     }
-    else if (el('[data-note]')) {
-        const n = el('[data-note]').dataset.note, i = p.notes.indexOf(n);
-        if (i < 0)
-            p.notes.push(n);
-        else
-            p.notes.splice(i, 1);
+    if (a === 'choice' && p) {
+        const [k, gi, o] = v.split('|'), key = k + '|' + gi, g = item(k === 'food' ? p.food : p.drink).choices[Number(gi)];
+        if (p.ch[key] === o)
+            delete p.ch[key];
+        else if (!(!p.ch[key] && g.def === o))
+            p.ch[key] = o;
+        return draw();
     }
-    else if (el('[data-time]'))
-        S.time = el('[data-time]').dataset.time;
-    else if (el('[data-loc]'))
-        S.loc = el('[data-loc]').dataset.loc;
-    else if (el('[data-go]')) {
-        const go = el('[data-go]').dataset.go;
-        if (go === 'more')
-            S.more = true;
-        else if (go === 'next') {
-            if (S.g < S.picks.length - 1)
-                S.g++;
-            else {
-                S.step = 'time';
-                if (!slots().includes(S.time))
-                    S.time = '';
-            }
+    if (a === 'skipGuest') {
+        O.picks.splice(O.g, 1);
+        if (O.g >= O.picks.length) {
+            O.g = O.picks.length - 1;
+            O.step = 'time';
         }
-        else if (go === 'skipGuest') {
-            S.picks.splice(S.g, 1);
-            if (S.g >= S.picks.length) {
-                S.g = S.picks.length - 1;
-                S.step = 'time';
-            }
-        }
-        else if (go === 'confirm') {
-            if (dinner())
-                S.step = 'sure';
-            else
-                return save();
-        }
-        else if (go === 'save')
-            return save();
-        else if (go === 'home')
-            return load();
-        else if (S.step === 'sure')
-            S.step = 'time';
-        else if (S.step === 'time') {
-            S.step = 'menu';
-            S.g = S.picks.length - 1;
-        }
-        else if (S.g)
-            S.g--;
-        else
-            S = { step: 'start' };
         top();
+        return draw();
     }
-    else
-        return;
-    draw();
+    if (a === 'next') {
+        if (O.g < O.picks.length - 1)
+            O.g++;
+        else {
+            O.step = 'time';
+            if (!slotsNow().includes(O.time))
+                O.time = '';
+        }
+        top();
+        return draw();
+    }
+    if (a === 'time') {
+        O.time = v;
+        return draw();
+    }
+    if (a === 'loc') {
+        O.loc = v;
+        return draw();
+    }
+    if (a === 'confirm') {
+        if (isDinner()) {
+            O.step = 'sure';
+            top();
+            return draw();
+        }
+        return save();
+    }
+    if (a === 'save')
+        return save();
+    if (a === 'back') {
+        if (!O || O.step === 'done') {
+            O = null;
+            V.view = 'order';
+            return draw();
+        }
+        if (O.step === 'sure')
+            O.step = 'time';
+        else if (O.step === 'time') {
+            O.step = 'menu';
+            O.g = O.picks.length - 1;
+        }
+        else if (O.g)
+            O.g--;
+        else
+            O = null;
+        top();
+        return draw();
+    }
 });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && V.sheet) {
+    V.sheet = '';
+    drawSheet();
+} });
 if (API) {
     TOKEN = new URLSearchParams(location.search).get('t') || '';
     load();
