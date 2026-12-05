@@ -1,0 +1,938 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Menu SUA Cafe</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/c89b90154fb73a162b5ac16b19473db1.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<style>
+  html, body { height: 100%; }
+  body { margin: 0; display: flex; flex-direction: column; overflow: hidden; background: radial-gradient(120% 80% at 50% 40%, #EFE7DA, #D9CDBB); color: #1c3a26;
+         font-family: 'Plus Jakarta Sans', system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+  header { flex: none; background: rgba(241,233,220,.94); border-bottom: 1px solid rgba(28,58,38,.14); padding-top: env(safe-area-inset-top); }
+  .bar { display: flex; align-items: center; gap: 12px; max-width: 720px; margin: 0 auto; padding: 10px 16px 6px; }
+  .bar img { height: 30px; width: auto; display: block; }
+  .bar span { flex: 1; font: 700 11px/15px 'Plus Jakarta Sans', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #9a4b24; }
+  .disc { flex: none; padding: 6px 10px; border-radius: 999px; background: #1c3a26; color: #f1e9dc; font: 700 12px/1 'Plus Jakarta Sans', sans-serif; white-space: nowrap; }
+  nav { display: flex; gap: 8px; max-width: 720px; margin: 0 auto; padding: 4px 16px 10px; overflow-x: auto; scrollbar-width: none; }
+  nav::-webkit-scrollbar { display: none; }
+  nav button { flex: none; padding: 8px 12px; border-radius: 999px; border: 1px solid rgba(28,58,38,.3); color: #1c3a26; background: #fff8ee; font: 600 13px/1 'Plus Jakarta Sans', sans-serif; cursor: pointer; }
+  nav button.on { background: #1c3a26; border-color: #1c3a26; color: #f1e9dc; }
+  main { flex: 1; min-height: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 10px 8px; }
+  .stage { position: relative; perspective: 2200px; touch-action: pan-y pinch-zoom; }
+  .pg { position: absolute; inset: 0; border-radius: 4px 8px 8px 4px; overflow: hidden; background: #f1e9dc; box-shadow: 0 14px 30px -18px rgba(60,40,20,.7), 0 2px 6px -2px rgba(60,40,20,.25);
+        transform-origin: 0 50%; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .pg[hidden] { display: none; }
+  .pg:after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; background: linear-gradient(90deg, rgba(40,28,14,.35), rgba(40,28,14,0) 45%, rgba(255,255,255,.18) 80%, rgba(40,28,14,.12)); }
+  .pg.top { z-index: 2; }
+  .pg.out { animation: out .7s cubic-bezier(.45,.05,.3,1) forwards; }
+  .pg.in { animation: in .7s cubic-bezier(.45,.05,.3,1) forwards; }
+  .pg.out:after, .pg.in:after { animation: shade .7s ease forwards; }
+  .pg.in:after { animation-direction: reverse; }
+  @keyframes out { from { transform: rotateY(0); } to { transform: rotateY(-180deg); } }
+  @keyframes in { from { transform: rotateY(-180deg); } to { transform: rotateY(0); } }
+  @keyframes shade { from { opacity: 0; } 50% { opacity: 1; } to { opacity: .6; } }
+  @media (prefers-reduced-motion: reduce) { .pg.out, .pg.in, .pg.out:after, .pg.in:after { animation-duration: .01s; } }
+  footer { flex: none; display: flex; align-items: center; justify-content: center; gap: 18px; padding: 2px 16px calc(10px + env(safe-area-inset-bottom)); }
+  footer button { width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(28,58,38,.3); background: #fff8ee; color: #1c3a26; font: 600 22px/1 'Plus Jakarta Sans', sans-serif; cursor: pointer; }
+  footer button:disabled { opacity: .35; cursor: default; }
+  footer span { min-width: 64px; text-align: center; font: 700 13px/1 'Plus Jakarta Sans', sans-serif; letter-spacing: .08em; color: #5e5446; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar"><img src="img/c89b90154fb73a162b5ac16b19473db1.png" alt="SUA Cafe"><span>Menu · Room Service</span><b class="disc">Tamu NK −10%</b></div>
+  <nav aria-label="Kategori"><button data-go="0">Cover</button><button data-go="1">Room Service</button><button data-go="2">Coffee</button><button data-go="3">Non Coffee</button><button data-go="4">Mocktail</button><button data-go="5">All Day Meals</button><button data-go="6">Burger Club</button><button data-go="7">Sweet &amp; Savory</button><button data-go="8">Smoothies</button><button data-go="9">Healthy Drinks</button><button data-go="10">Healthy Bowls</button><button data-go="11">Breakfast Club</button></nav>
+</header>
+<main><div class="stage" aria-live="polite">
+<section class="pg" data-w="665" data-h="945" aria-label="Cover"><template><style>
+body{margin:0}
+.paper{background-color:#f1e9dc;background-image:radial-gradient(ellipse 80% 60% at 22% 12%,rgba(255,252,244,0.45),rgba(255,252,244,0) 70%),radial-gradient(ellipse 90% 70% at 100% 100%,rgba(120,96,64,0.1),rgba(120,96,64,0) 65%),url(img/2646f9c56ee556a9075ca2edfdc318ca.png);background-size:auto,auto,512px 512px;box-shadow:inset 0 0 0 1px rgba(120,96,64,0.08),inset -160px -160px 220px -150px rgba(120,100,70,0.3),inset 40px 40px 120px -100px rgba(255,255,255,0.6)}
+a{color:#9a4b24}a:hover{color:#1c3a26}
+.lbl{font-size:12px;line-height:16px;font-weight:700;letter-spacing:0.16em;color:#9a4b24}
+</style><div class="paper" style="position: relative; width: 665px; height: 945px; box-sizing: border-box; overflow: hidden; font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif; color: #1c3a26">
+
+  <img src="img/bf86b0d400e6276e82319e121b3210ba.webp" alt="Hand-drawn sketch of the SUA Cafe storefront in Malioboro" style="position: absolute; z-index: 0; left: -34px; top: 18px; width: 700px; height: auto; display: block">
+
+  <div style="position: absolute; z-index: 2; right: 48px; top: 48px; display: flex; flex-direction: column; align-items: flex-end; text-align: right">
+    <img src="img/c89b90154fb73a162b5ac16b19473db1.png" alt="SUA Cafe" style="height: 46px; width: auto; display: block">
+    <div class="lbl" style="margin-top: 30px">FOOD &amp; DRINKS</div>
+    <h1 style="margin: 6px -0.1em 0 0; font-family: 'Cormorant Garamond', Garamond, serif; font-weight: 600; font-size: 120px; line-height: 0.86; letter-spacing: 0.1em; color: #1c3a26; text-shadow: 0 0 6px #f1e9dc, 0 0 14px #f1e9dc, 0 0 24px #f1e9dc">MENU</h1>
+    <div style="margin-top: 8px; font-family: 'Cormorant Garamond', Garamond, serif; font-style: italic; font-weight: 500; font-size: 30px; line-height: 32px; color: #9a4b24; text-shadow: 0 0 6px #f1e9dc, 0 0 14px #f1e9dc">makanan &amp; minuman</div>
+  </div>
+
+  <div style="position: absolute; z-index: 3; left: 32px; right: 32px; bottom: 32px; display: flex; align-items: stretch; border-radius: 22px; background: rgba(251, 248, 242, 0.72); border: 1px solid rgba(255, 255, 255, 0.8); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 24px 40px -24px rgba(28, 58, 38, 0.5); -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%)">
+    <div style="flex: 1.25; padding: 16px 20px; display: flex; flex-direction: column; gap: 6px">
+      <div class="lbl">BUKA SETIAP HARI · OPEN DAILY</div>
+      <div style="display: flex; align-items: baseline; gap: 14px; font-size: 20px; line-height: 24px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap">
+        <span>08.00 – 13.00</span><span style="width: 5px; height: 5px; border-radius: 50%; background: #d9955a; align-self: center"></span><span>16.00 – 23.30</span>
+      </div>
+      <div style="font-size: 12px; line-height: 16px; font-weight: 600; color: #5e5446">Last order 23.30</div>
+    </div>
+    <div style="width: 1px; margin: 14px 0; background: rgba(28, 58, 38, 0.16)"></div>
+    <div style="flex: 1; padding: 16px 20px; display: flex; flex-direction: column; justify-content: center; gap: 4px; text-align: right">
+      <div style="font-size: 14px; line-height: 18px; font-weight: 700">@suacoffee</div>
+      <div style="font-size: 12px; line-height: 16px; font-weight: 600; color: #5e5446">Malioboro, Yogyakarta</div>
+    </div>
+  </div>
+</div></template></section>
+<section class="pg" data-w="794" data-h="1123" aria-label="Room Service" hidden><template><style>
+body{margin:0}
+a{color:#9a4b24}a:hover{color:#1c3a26}
+.cell{display:flex;gap:14px;min-height:0}
+.ph{position:relative;flex:none;width:144px;align-self:stretch;border-radius:16px;overflow:hidden;background:#e6dccb;box-shadow:0 20px 30px -20px rgba(70,50,28,0.6),0 2px 5px rgba(70,50,28,0.12)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.txt{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:6px;padding-top:0}
+.en{font-size:11px;line-height:14px;font-style:italic;color:#5e5446}
+.glass{background:rgba(251,248,242,0.72);border:1px solid rgba(28,58,38,0.12);box-shadow:inset 0 1px 0 rgba(255,255,255,0.75),0 10px 24px -16px rgba(28,58,38,0.4);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%)}
+.chip{position:absolute;left:8px;top:8px;border-radius:9px;padding:2px 8px;font-family:'Cormorant Garamond',Garamond,serif;font-weight:700;font-size:15px;line-height:20px;letter-spacing:0.04em;color:#1c3a26}
+.nm{font-family:'Cormorant Garamond',Garamond,serif;font-weight:700;font-size:22px;line-height:23px;letter-spacing:0.02em;text-transform:uppercase;color:#1c3a26}
+.sb{font-size:12px;line-height:16px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#9a4b24}
+.tag{display:flex;align-items:baseline;gap:4px;color:#1c3a26;font-size:17px;line-height:21px;font-weight:700;letter-spacing:-0.01em}
+.tag b{font-size:11px;line-height:14px;font-weight:700;color:#9a4b24;letter-spacing:0.02em}
+.tag i{font-style:normal;font-size:11px;line-height:14px;font-weight:700;letter-spacing:0.14em;color:#9a4b24;margin-left:6px}
+.lbl{font-size:12px;line-height:16px;font-weight:700;letter-spacing:0.16em;color:#9a4b24}
+</style><div style="position: relative; width: 794px; height: 1123px; box-sizing: border-box; overflow: hidden; background: #f1e9dc; box-shadow: inset -160px -160px 220px -150px rgba(120, 100, 70, 0.28); padding: 48px; display: flex; flex-direction: column; font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif; color: #1c3a26">
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; align-items: stretch">
+    <div style="display: flex; flex-direction: column; justify-content: space-between">
+      <div style="display: flex; align-items: center; gap: 16px; height: 42px">
+        <img src="img/c89b90154fb73a162b5ac16b19473db1.png" alt="SUA Cafe" style="height: 42px; width: auto; display: block">
+        <div style="width: 1px; height: 28px; background: rgba(28, 58, 38, 0.3)"></div>
+        <div class="lbl">IN-ROOM DINING</div>
+      </div>
+      <h1 style="margin: 16px 0 0; font-weight: 400; font-style: normal; width: 306px">
+        <span style="display: block; font-family: 'Cormorant Garamond', Garamond, serif; font-weight: 600; font-size: 64px; line-height: 0.95; letter-spacing: 0.12em; color: #1c3a26; margin-bottom: -6px">ROOM<br>SERVICE</span>
+      </h1>
+    </div>
+    <div style="display: flex; gap: 16px; background: #fbf8f2; border-radius: 20px; padding: 16px; box-shadow: 0 18px 36px -22px rgba(70, 50, 28, 0.4)">
+      <div style="flex: none; display: flex; flex-direction: column; align-items: center; gap: 8px">
+        <div style="box-sizing: border-box; width: 116px; height: 116px; border-radius: 12px; background: #ffffff; border: 2px solid #1c3a26; padding: 4px"><img src="img/170a72b0c33db9ec4eb7c761f00ea02a.png" alt="QR WhatsApp order" style="width: 100%; height: 100%; display: block; image-rendering: pixelated"></div>
+        <div style="font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.06em; color: #1c3a26; white-space: nowrap">SCAN TO ORDER</div>
+      </div>
+      <div style="width: 1px; background: rgba(28, 58, 38, 0.16)"></div>
+      <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 10px">
+        <div class="lbl">JAM PESAN · ORDER HOURS</div>
+        <div><div style="font-size: 12px; line-height: 16px; font-weight: 600; color: #5e5446">Shift 1</div><div style="font-size: 18px; line-height: 22px; font-weight: 700">08.00 – 13.00</div></div>
+        <div><div style="font-size: 12px; line-height: 16px; font-weight: 600; color: #5e5446">Shift 2</div><div style="font-size: 18px; line-height: 22px; font-weight: 700">16.00 – 23.00</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top: 48px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 12px; border-bottom: 1px solid #1d1c1a">
+    <div style="font-family: 'Cormorant Garamond', Garamond, serif; font-weight: 600; font-size: 26px; line-height: 30px; letter-spacing: 0.12em">PAKET MAKANAN</div>
+    <div style="display: inline-flex; align-items: center; gap: 8px; background: #1c3a26; color: #fbf8f2; border-radius: 9999px; padding: 7px 16px 7px 12px; box-shadow: 0 3px 8px rgba(28, 58, 38, 0.22); white-space: nowrap"><span style="width: 7px; height: 7px; border-radius: 50%; background: #d9955a"></span><span style="font-size: 13px; line-height: 18px; font-weight: 700; letter-spacing: 0.08em">PESAN MAKAN, GRATIS MINUM</span></div>
+  </div>
+
+  <div style="margin-top: 24px; flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); column-gap: 24px; row-gap: 24px">
+        <div class="cell">
+          <div class="ph"><img src="img/2d91c16a98c33cf2caed2163ad370834.jpg" alt="Glass Noodle Tom Yum"><span class="chip glass">01</span></div>
+          <div class="txt">
+            <div style="display: flex; flex-direction: column; gap: 4px">
+              <div class="nm">Glass Noodle Tom Yum</div>
+              
+              <div style="font-size: 12px; line-height: 16px; color: #1c3a26">Soun tom yum, udang &amp; jamur.</div>
+              <div class="en">Glass noodles in tom yum soup, shrimp &amp; mushrooms.</div>
+            </div>
+            <div style="display: flex; align-items: baseline; gap: 8px"><div class="tag"><b>Rp</b>40.000</div><div style="font-size: 11px; line-height: 14px; font-weight: 700; color: #9a4b24; white-space: nowrap">+ Nasi 5.000</div></div>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="ph"><img src="img/8d6ae267491dc1d6e9f07eba9a8e0464.jpg" alt="Chicken Schnitzel"><span class="chip glass">02</span></div>
+          <div class="txt">
+            <div style="display: flex; flex-direction: column; gap: 4px">
+              <div class="nm">Chicken Schnitzel</div>
+              <div style="font-size: 12px; line-height: 16px; color: #1c3a26">Kentang goreng, salad &amp; saus jamur.</div>
+              <div class="en">With fries, salad &amp; mushroom sauce.</div>
+            </div>
+            <div class="tag"><b>Rp</b>40.000</div>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="ph"><img src="img/ae3108745bd03a1c50f6f65fc068d879.jpg" alt="Chicken Tomato Spaghetti"><span class="chip glass">03</span></div>
+          <div class="txt">
+            <div style="display: flex; flex-direction: column; gap: 4px">
+              <div class="nm">Chicken Tomato Spaghetti</div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 4px">
+              <div class="tag"><b>Rp</b>38.000<i>CREAMY</i></div>
+              <div class="tag"><b>Rp</b>35.000<i>ORIGINAL</i></div>
+            </div>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="ph"><img src="img/7ccdd6cc403540d0492ed66459149347.jpg" alt="Classic Beef Rice"><span class="chip glass">04</span></div>
+          <div class="txt">
+            <div style="display: flex; flex-direction: column; gap: 4px">
+              <div class="nm">Classic Beef Rice</div>
+              <div style="font-size: 12px; line-height: 16px; color: #1c3a26">Tumis daging sapi, nasi &amp; telur mata sapi.</div>
+              <div class="en">Stir-fried beef, rice &amp; fried egg.</div>
+            </div>
+            <div class="tag"><b>Rp</b>36.000</div>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="ph"><img src="img/ac1f23550dfc60069c4316d2ab313e42.jpg" alt="Katsu Rice"><span class="chip glass">05</span></div>
+          <div class="txt">
+            <div style="display: flex; flex-direction: column; gap: 4px">
+              <div class="nm">Katsu Rice</div>
+              <div class="sb">Black pepper / curry</div>
+              <div style="font-size: 12px; line-height: 16px; color: #1c3a26">Katsu ayam &amp; nasi, saus lada hitam atau kari.</div>
+              <div class="en">Chicken katsu &amp; rice, black pepper or curry sauce.</div>
+            </div>
+            <div class="tag"><b>Rp</b>35.000</div>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="ph"><img src="img/f9314c2b840b1ae0b0b6b962c4da7475.jpg" alt="Mie Spesial"><span class="chip glass">06</span></div>
+          <div class="txt">
+            <div style="display: flex; flex-direction: column; gap: 4px">
+              <div class="nm">Mie Spesial</div>
+              <div class="sb">Goreng / rebus</div>
+              <div style="font-size: 12px; line-height: 16px; color: #1c3a26">Mi goreng atau rebus, telur, bakso, sosis &amp; sawi.</div>
+              <div class="en">Fried or soup noodles, egg, meatballs, sausage &amp; greens.</div>
+            </div>
+            <div class="tag"><b>Rp</b>30.000</div>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="ph"><img src="img/9b99d76eb8fdfe97e78dffffe7eb8827.jpg" alt="Ayam Bakar Spesial"><span class="chip glass">07</span></div>
+          <div class="txt">
+            <div style="display: flex; flex-direction: column; gap: 4px">
+              <div class="nm">Ayam Bakar Spesial</div>
+              <div style="font-size: 12px; line-height: 16px; color: #1c3a26">Ayam bakar, nasi, kremesan, sambal &amp; lalapan.</div>
+              <div class="en">Grilled chicken, rice, crispy crumbs, sambal &amp; fresh veg.</div>
+            </div>
+            <div class="tag"><b>Rp</b>30.000</div>
+          </div>
+        </div>
+        <div class="cell" style="box-sizing: border-box; margin: -10px; padding: 10px 14px 10px 10px; background: #fbf8f2; border-radius: 24px; box-shadow: 0 18px 36px -22px rgba(70, 50, 28, 0.45)">
+          <div class="ph"><img src="img/84b26950e0297abc3a83aa3b62402161.jpg" alt="Es teh"><span class="chip glass" style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.08em">GRATIS</span></div>
+          <div class="txt">
+            <div style="display: flex; flex-direction: column; gap: 4px">
+              <div class="nm">Free Drink</div>
+              <div class="sb">Pilih 1 teh</div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 4px">
+              <div style="font-size: 14px; line-height: 18px; font-weight: 700">Es Teh <span style="font-weight: 400; font-style: italic; color: #5e5446">iced tea</span></div>
+              <div style="font-size: 12px; line-height: 16px; color: #5e5446">atau / or</div>
+              <div style="font-size: 14px; line-height: 18px; font-weight: 700">Teh Panas <span style="font-weight: 400; font-style: italic; color: #5e5446">hot tea</span></div>
+            </div>
+          </div>
+        </div>
+  </div>
+
+  <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid #1d1c1a; display: flex; justify-content: space-between; gap: 16px">
+    <div style="font-size: 12px; line-height: 16px; color: #5e5446">Harga dalam Rupiah (IDR) · <em>Prices in Indonesian Rupiah</em></div>
+    <div style="font-size: 12px; line-height: 16px; font-weight: 600; color: #5e5446">Diantar dari SUA Coffee · Ndalem Kemetiran Malioboro</div>
+  </div>
+
+</div></template></section>
+<section class="pg" data-w="665" data-h="945" aria-label="Coffee" hidden><template><style>
+body{margin:0}
+.paper{background-color:#f1e9dc;background-image:radial-gradient(ellipse 80% 60% at 22% 12%,rgba(255,252,244,0.45),rgba(255,252,244,0) 70%),radial-gradient(ellipse 90% 70% at 100% 100%,rgba(120,96,64,0.1),rgba(120,96,64,0) 65%),url(img/2646f9c56ee556a9075ca2edfdc318ca.png);background-size:auto,auto,512px 512px;box-shadow:inset 0 0 0 1px rgba(120,96,64,0.08),inset -160px -160px 220px -150px rgba(120,100,70,0.3),inset 40px 40px 120px -100px rgba(255,255,255,0.6)}
+a{color:#9a4b24}a:hover{color:#1c3a26}
+.lbl{font-size:12px;line-height:16px;font-weight:700;letter-spacing:0.16em;color:#9a4b24}
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:8px;border-bottom:1px solid #1d1c1a}
+.sh{font-family:'Cormorant Garamond',Garamond,serif;font-weight:600;font-size:24px;line-height:28px;letter-spacing:0.12em}
+.pr{display:flex;align-items:baseline;gap:4px;font-size:19px;line-height:23px;font-weight:700}
+.sec .pr,.hp .pr{font-size:24px;line-height:28px}
+.sec .pr b,.hp .pr b{font-size:12px;line-height:15px}
+.pr b{font-size:11px;line-height:14px;font-weight:700;color:#9a4b24}
+.nm{font-family:'Cormorant Garamond',Garamond,serif;font-weight:700;font-size:32px;line-height:34px;letter-spacing:0.04em;text-transform:uppercase}
+.it{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:10px 0;border-bottom:1px dashed rgba(28,58,38,0.22);font-size:16px;line-height:21px;font-weight:600}
+.ph{filter:drop-shadow(0 14px 14px rgba(70,50,28,0.28))}
+</style><div class="paper" style="position: relative; width: 665px; height: 945px; box-sizing: border-box; overflow: hidden; padding: 48px; display: flex; flex-direction: column; font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif; color: #1c3a26">
+
+  <div style="display: flex; align-items: center; gap: 14px; height: 36px">
+    <img src="img/c89b90154fb73a162b5ac16b19473db1.png" alt="SUA Cafe" style="height: 36px; width: auto; display: block">
+    <div style="width: 1px; height: 22px; background: rgba(28, 58, 38, 0.3)"></div>
+    <div class="lbl">MINUMAN · DRINKS</div>
+  </div>
+
+  <div style="margin-top: 36px; display: flex; align-items: flex-end; gap: 18px">
+    <h1 style="margin: 0; font-family: 'Cormorant Garamond', Garamond, serif; font-weight: 600; font-size: 64px; line-height: 0.9; letter-spacing: 0.12em">COFFEE</h1>
+    <div style="font-family: 'Cormorant Garamond', Garamond, serif; font-style: italic; font-weight: 500; font-size: 32px; line-height: 32px; color: #9a4b24">Kopi</div>
+  </div>
+
+  <div style="margin-top: 36px; position: relative; z-index: 1" class="sec"><div class="sh">SIGNATURE</div><div class="pr"><b>Rp</b>27.000</div></div>
+  <div style="margin-top: 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px">
+    <div style="display: flex; gap: 18px; align-items: center">
+      <div style="position: relative; z-index: 2; flex: none; width: 120px; height: 212px; display: flex; align-items: flex-end; justify-content: center"><img class="ph" src="img/aa1e51f7aea443d54aa9ff30fb9633b5.webp" alt="Lor" style="width: 120px; height: auto; display: block"></div>
+      <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 28px">
+        <div class="nm">Lor</div>
+        <div style="font-size: 14px; line-height: 20px">Espresso, palm sugar &amp; cool cream.</div>
+        <div style="font-size: 12px; line-height: 16px; font-style: italic; color: #5e5446">Espresso, gula aren &amp; krim dingin.</div>
+      </div>
+    </div>
+    <div style="display: flex; gap: 18px; align-items: center">
+      <div style="position: relative; z-index: 2; flex: none; width: 120px; height: 212px; display: flex; align-items: flex-end; justify-content: center"><img class="ph" src="img/b7f23db744e6b594bc5b39b65b8d26e7.webp" alt="Kidul" style="width: 120px; height: auto; display: block"></div>
+      <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 28px">
+        <div class="nm">Kidul</div>
+        <div style="font-size: 14px; line-height: 20px">Espresso, palm sugar &amp; vanilla ice cream.</div>
+        <div style="font-size: 12px; line-height: 16px; font-style: italic; color: #5e5446">Espresso, gula aren &amp; es krim vanila.</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top: 44px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; align-items: start">
+    <div>
+      <div class="sec"><div class="sh">BASIC</div><div class="pr"><b>Rp</b>25.000</div></div>
+      <div class="it"><span>Cappuccino</span></div>
+      <div class="it"><span>Latte</span></div>
+      <div class="it"><span>Flat White</span></div>
+      <div class="it"><span>Affogato</span></div>
+      <div class="it"><span>Americano</span></div>
+      <div class="it" style="border-bottom: 0"><span>Magic</span><span class="pr"><b>Rp</b>27.000</span></div>
+    </div>
+    <div>
+      <div class="sec"><div class="sh">FLAVORS</div><div class="pr"><b>Rp</b>27.000</div></div>
+      <div class="it"><span>Salted Caramel</span></div>
+      <div class="it"><span>Butterscotch</span></div>
+      <div class="it"><span>Caramel Latte</span></div>
+      <div class="it"><span>Vanilla Latte</span></div>
+      <div class="it" style="border-bottom: 0"><span>Mochaccino</span></div>
+    </div>
+  </div>
+
+  <div style="margin-top: auto; padding-top: 16px; border-top: 1px solid #1d1c1a; display: flex; justify-content: space-between; gap: 16px">
+    <div style="font-size: 12px; line-height: 16px; color: #5e5446">Harga dalam Rupiah (IDR) · <em>Prices in Indonesian Rupiah</em></div>
+    <div style="font-size: 12px; line-height: 16px; font-weight: 700; color: #5e5446">02</div>
+  </div>
+
+</div></template></section>
+<section class="pg" data-w="665" data-h="945" aria-label="Non Coffee" hidden><template><style>
+body{margin:0}
+.paper{background-color:#f1e9dc;background-image:radial-gradient(ellipse 80% 60% at 22% 12%,rgba(255,252,244,0.45),rgba(255,252,244,0) 70%),radial-gradient(ellipse 90% 70% at 100% 100%,rgba(120,96,64,0.1),rgba(120,96,64,0) 65%),url(img/2646f9c56ee556a9075ca2edfdc318ca.png);background-size:auto,auto,512px 512px;box-shadow:inset 0 0 0 1px rgba(120,96,64,0.08),inset -160px -160px 220px -150px rgba(120,100,70,0.3),inset 40px 40px 120px -100px rgba(255,255,255,0.6)}
+a{color:#9a4b24}a:hover{color:#1c3a26}
+.lbl{font-size:12px;line-height:16px;font-weight:700;letter-spacing:0.16em;color:#9a4b24}
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:8px;border-bottom:1px solid #1d1c1a}
+.sh{font-family:'Cormorant Garamond',Garamond,serif;font-weight:600;font-size:24px;line-height:28px;letter-spacing:0.12em}
+.pr{display:flex;align-items:baseline;gap:4px;font-size:19px;line-height:23px;font-weight:700}
+.sec .pr,.hp .pr{font-size:24px;line-height:28px}
+.sec .pr b,.hp .pr b{font-size:12px;line-height:15px}
+.pr b{font-size:11px;line-height:14px;font-weight:700;color:#9a4b24}
+.nm{font-family:'Cormorant Garamond',Garamond,serif;font-weight:700;font-size:23px;line-height:25px;letter-spacing:0.03em;text-transform:uppercase}
+.it{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:7px 0;border-bottom:1px dashed rgba(28,58,38,0.22);font-size:15px;line-height:20px;font-weight:600}
+.pr i{font-style:normal;font-size:10px;line-height:14px;font-weight:700;letter-spacing:0.14em;color:#9a4b24;margin-left:4px}
+.no{position:absolute;left:0;top:4px;border-radius:9px;padding:2px 8px;background:rgba(251,248,242,0.8);border:1px solid rgba(28,58,38,0.12);font-family:'Cormorant Garamond',Garamond,serif;font-weight:700;font-size:15px;line-height:20px}
+.it2{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:10px 0;border-bottom:1px dashed rgba(28,58,38,0.22);font-size:16px;line-height:21px;font-weight:600}
+.ds{font-size:12px;line-height:16px}
+.ph{filter:drop-shadow(0 14px 14px rgba(70,50,28,0.28))}
+</style><div class="paper" style="position: relative; width: 665px; height: 945px; box-sizing: border-box; overflow: hidden; padding: 48px; display: flex; flex-direction: column; font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif; color: #1c3a26">
+
+  <div style="display: flex; align-items: center; gap: 14px; height: 36px">
+    <img src="img/c89b90154fb73a162b5ac16b19473db1.png" alt="SUA Cafe" style="height: 36px; width: auto; display: block">
+    <div style="width: 1px; height: 22px; background: rgba(28, 58, 38, 0.3)"></div>
+    <div class="lbl">MINUMAN · DRINKS</div>
+  </div>
+
+  <h1 style="margin: 36px 0 0; font-family: 'Cormorant Garamond', Garamond, serif; font-weight: 600; font-size: 56px; line-height: 0.9; letter-spacing: 0.1em; white-space: nowrap">NON COFFEE</h1>
+  <div style="margin-top: 10px; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid #1d1c1a" class="hp"><div style="font-family: 'Cormorant Garamond', Garamond, serif; font-style: italic; font-weight: 500; font-size: 28px; line-height: 30px; color: #9a4b24">Teh, cokelat &amp; matcha</div></div>
+
+  <div style="flex: 1; display: flex; flex-direction: column; justify-content: space-evenly">
+  <div style="display: grid; grid-template-columns: 150px minmax(0, 1fr); column-gap: 28px; align-items: center">
+    <div style="display: flex; justify-content: center; align-items: flex-end; height: 230px"><img class="ph" src="img/2a4f255e561efb7d4dcc79dbbee33ab1.webp" alt="Sour Berry Tea" style="height: 230px; width: auto; display: block"></div>
+    <div>
+      <div class="sec"><div class="sh">TEA</div><div class="pr"><b>Rp</b>23.000</div></div>
+      <div class="it2"><span>Sour Berry Tea</span></div>
+      <div class="it2"><span>Lychee Tea</span></div>
+      <div class="it2"><span>Sembrani Tea</span></div>
+      <div class="it2"><span>Earl Grey Tea</span></div>
+      <div class="it2"><span>Honey Tea</span></div>
+      <div class="it2" style="border-bottom: 0"><span>Peach Tea</span></div>
+    </div>
+  </div>
+  <div style="display: grid; grid-template-columns: 150px minmax(0, 1fr); column-gap: 28px; align-items: center">
+    <div style="display: flex; justify-content: center; align-items: flex-end; height: 230px"><img class="ph" src="img/823317241f575bf1604d9269a5f642ef.webp" alt="Matcha" style="height: 230px; width: auto; display: block"></div>
+    <div>
+      <div class="sec"><div class="sh">MILK BASED</div><div class="pr"><b>Rp</b>25.000</div></div>
+      <div class="it2"><span>Red Velvet</span></div>
+      <div class="it2"><span>Chocolate</span></div>
+      <div class="it2"><span>Thai Tea</span></div>
+      <div class="it2"><span>Matcha</span><span class="pr"><b>Rp</b>27.000</span></div>
+      <div class="it2" style="border-bottom: 0"><span>Add ice cream</span><span style="font-size: 13px; line-height: 21px; font-weight: 700; color: #9a4b24">+ Rp5.000</span></div>
+    </div>
+  </div>
+  </div>
+
+  <div style="margin-top: auto; padding-top: 16px; border-top: 1px solid #1d1c1a; display: flex; justify-content: space-between; gap: 16px">
+    <div style="font-size: 12px; line-height: 16px; color: #5e5446">Harga dalam Rupiah (IDR) · <em>Prices in Indonesian Rupiah</em></div>
+    <div style="font-size: 12px; line-height: 16px; font-weight: 700; color: #5e5446">03</div>
+  </div>
+
+</div></template></section>
+<section class="pg" data-w="665" data-h="945" aria-label="Mocktail" hidden><template><style>
+body{margin:0}
+.paper{background-color:#f1e9dc;background-image:radial-gradient(ellipse 80% 60% at 22% 12%,rgba(255,252,244,0.45),rgba(255,252,244,0) 70%),radial-gradient(ellipse 90% 70% at 100% 100%,rgba(120,96,64,0.1),rgba(120,96,64,0) 65%),url(img/2646f9c56ee556a9075ca2edfdc318ca.png);background-size:auto,auto,512px 512px;box-shadow:inset 0 0 0 1px rgba(120,96,64,0.08),inset -160px -160px 220px -150px rgba(120,100,70,0.3),inset 40px 40px 120px -100px rgba(255,255,255,0.6)}
+a{color:#9a4b24}a:hover{color:#1c3a26}
+.lbl{font-size:12px;line-height:16px;font-weight:700;letter-spacing:0.16em;color:#9a4b24}
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:8px;border-bottom:1px solid #1d1c1a}
+.sh{font-family:'Cormorant Garamond',Garamond,serif;font-weight:600;font-size:24px;line-height:28px;letter-spacing:0.12em}
+.pr{display:flex;align-items:baseline;gap:4px;font-size:19px;line-height:23px;font-weight:700}
+.sec .pr,.hp .pr{font-size:24px;line-height:28px}
+.sec .pr b,.hp .pr b{font-size:12px;line-height:15px}
+.pr b{font-size:11px;line-height:14px;font-weight:700;color:#9a4b24}
+.nm{font-family:'Cormorant Garamond',Garamond,serif;font-weight:700;font-size:23px;line-height:25px;letter-spacing:0.03em;text-transform:uppercase}
+.it{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:7px 0;border-bottom:1px dashed rgba(28,58,38,0.22);font-size:15px;line-height:20px;font-weight:600}
+.pr i{font-style:normal;font-size:10px;line-height:14px;font-weight:700;letter-spacing:0.14em;color:#9a4b24;margin-left:4px}
+.no{position:absolute;left:0;top:4px;border-radius:9px;padding:2px 8px;background:rgba(251,248,242,0.8);border:1px solid rgba(28,58,38,0.12);font-family:'Cormorant Garamond',Garamond,serif;font-weight:700;font-size:15px;line-height:20px}
+.it2{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:10px 0;border-bottom:1px dashed rgba(28,58,38,0.22);font-size:16px;line-height:21px;font-weight:600}
+.ds{font-size:12px;line-height:16px}
+.ph{filter:drop-shadow(0 14px 14px rgba(70,50,28,0.28))}
+</style><div class="paper" style="position: relative; width: 665px; height: 945px; box-sizing: border-box; overflow: hidden; padding: 48px; display: flex; flex-direction: column; font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif; color: #1c3a26">
+
+  <div style="display: flex; align-items: center; gap: 14px; height: 36px">
+    <img src="img/c89b90154fb73a162b5ac16b19473db1.png" alt="SUA Cafe" style="height: 36px; width: auto; display: block">
+    <div style="width: 1px; height: 22px; background: rgba(28, 58, 38, 0.3)"></div>
+    <div class="lbl">MINUMAN · DRINKS</div>
+  </div>
+
+  <h1 style="margin: 36px 0 0; font-family: 'Cormorant Garamond', Garamond, serif; font-weight: 600; font-size: 56px; line-height: 0.9; letter-spacing: 0.1em; white-space: nowrap">MOCKTAIL</h1>
+  <div style="margin-top: 10px; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid #1d1c1a" class="hp"><div style="font-family: 'Cormorant Garamond', Garamond, serif; font-style: italic; font-weight: 500; font-size: 28px; line-height: 30px; color: #9a4b24">Espresso mocktail series</div><div class="pr"><b>Rp</b>25.000</div></div>
+
+  <div style="margin-top: 24px; flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; row-gap: 24px">
+    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px">
+      <div style="position: relative"><img class="ph" src="img/e4c72c3e8349d5af3dcf9fd6f915dd76.webp" alt="Merah Delima" style="width: 150px; height: 210px; object-fit: contain; display: block"></div>
+      <div class="nm">Merah Delima</div>
+      <div class="ds">Espresso, cranberry juice &amp; pomegranate.</div>
+      <div style="margin-top: 2px; display: flex; flex-direction: column; align-items: center; gap: 2px"></div>
+    </div>
+    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px">
+      <div style="position: relative"><img class="ph" src="img/50ccadcbf6d796d7678a49637e9e07ac.webp" alt="Dua Persik" style="width: 150px; height: 210px; object-fit: contain; display: block"></div>
+      <div class="nm">Dua Persik</div>
+      <div class="ds">Espresso, peach &amp; signature juice.</div>
+      <div style="margin-top: 2px; display: flex; flex-direction: column; align-items: center; gap: 2px"></div>
+    </div>
+    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px">
+      <div style="position: relative"><img class="ph" src="img/1ded2600b517d99edcfe8835516eebaf.webp" alt="Sembrani" style="width: 150px; height: 210px; object-fit: contain; display: block"></div>
+      <div class="nm">Sembrani</div>
+      <div class="ds">Espresso, Javanese ginger, honey &amp; lime.</div>
+      <div style="margin-top: 2px; display: flex; flex-direction: column; align-items: center; gap: 2px"></div>
+    </div>
+    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px">
+      <div style="position: relative"><img class="ph" src="img/e0059aba18de283f74018f8f72a83d46.webp" alt="Tropiss" style="width: 150px; height: 210px; object-fit: contain; display: block"></div>
+      <div class="nm">Tropiss</div>
+      <div class="ds">Espresso, pineapple, mango &amp; citrus.</div>
+      <div style="margin-top: 2px; display: flex; flex-direction: column; align-items: center; gap: 2px"></div>
+    </div>
+  </div>
+  <div style="margin-top: auto; padding-top: 16px; border-top: 1px solid #1d1c1a; display: flex; justify-content: space-between; gap: 16px">
+    <div style="font-size: 12px; line-height: 16px; color: #5e5446">Harga dalam Rupiah (IDR) · <em>Prices in Indonesian Rupiah</em></div>
+    <div style="font-size: 12px; line-height: 16px; font-weight: 700; color: #5e5446">04</div>
+  </div>
+
+</div></template></section>
+<section class="pg" data-w="665" data-h="945" aria-label="All Day Meals" hidden><template><style>
+body{margin:0}
+.paper{background-color:#f1e9dc;background-image:radial-gradient(ellipse 80% 60% at 22% 12%,rgba(255,252,244,0.45),rgba(255,252,244,0) 70%),radial-gradient(ellipse 90% 70% at 100% 100%,rgba(120,96,64,0.1),rgba(120,96,64,0) 65%),url(img/2646f9c56ee556a9075ca2edfdc318ca.png);background-size:auto,auto,512px 512px;box-shadow:inset 0 0 0 1px rgba(120,96,64,0.08),inset -160px -160px 220px -150px rgba(120,100,70,0.3),inset 40px 40px 120px -100px rgba(255,255,255,0.6)}
+a{color:#9a4b24}a:hover{color:#1c3a26}
+.lbl{font-size:12px;line-height:16px;font-weight:700;letter-spacing:0.16em;color:#9a4b24}
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:8px;border-bottom:1px solid #1d1c1a}
+.sh{font-family:'Cormorant Garamond',Garamond,serif;font-weight:600;font-size:24px;line-height:28px;letter-spacing:0.12em}
+.pr{display:flex;align-items:baseline;gap:4px;font-size:19px;line-height:23px;font-weight:700}
+.sec .pr,.hp .pr{font-size:24px;line-height:28px}
+.sec .pr b,.hp .pr b{font-size:12px;line-height:15px}
+.pr b{font-size:11px;line-height:14px;font-weight:700;color:#9a4b24}
+.nm{font-family:'Cormorant Garamond',Garamond,serif;font-weight:700;font-size:23px;line-height:25px;letter-spacing:0.03em;text-transform:uppercase}
+.it{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:7px 0;border-bottom:1px dashed rgba(28,58,38,0.22);font-size:15px;line-height:20px;font-weight:600}
+.pr i{font-style:normal;font-size:10px;line-height:14px;font-weight:700;letter-spacing:0.14em;color:#9a4b24;margin-left:4px}
+.no{position:absolute;left:0;top:4px;border-radius:9px;padding:2px 8px;background:rgba(251,248,242,0.8);border:1px solid rgba(28,58,38,0.12);font-family:'Cormorant Garamond',Garamond,serif;font-weight:700;font-size:15px;line-height:20px}
+.ph{filter:drop-shadow(0 14px 14px rgba(70,50,28,0.28))}
+</style><div class="paper" style="position: relative; width: 665px; height: 945px; box-sizing: border-box; overflow: hidden; padding: 48px; display: flex; flex-direction: column; font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif; color: #1c3a26">
+
+  <div style="display: flex; align-items: center; gap: 14px; height: 36px">
+    <img src="img/c89b90154fb73a162b5ac16b19473db1.png" alt="SUA Cafe" style="height: 36px; width: auto; display: block">
+    <div style="width: 1px; height: 22px; background: rgba(28, 58, 38, 0.3)"></div>
+    <div class="lbl">MAKANAN · FOOD</div>
+  </div>
+
+  <div style="margin-top: 36px; display: flex; align-items: flex-end; gap: 18px">
+    <h1 style="margin: 0; font-family: 'Cormorant Garamond', Garamond, serif; font-weight: 600; font-size: 56px; line-height: 0.9; letter-spacing: 0.12em">ALL DAY MEALS</h1>
+  </div>
+  <div style="margin-top: 10px; font-family: 'Cormorant Garamond', Garamond, serif; font-style: italic; font-weight: 500; font-size: 28px; line-height: 30px; color: #9a4b24; padding-bottom: 14px; border-bottom: 1px solid #1d1c1a">Makanan sepanjang hari</div>
+
+  <div style="margin-top: 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 20px; row-gap: 10px">
+    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px">
+      <div style="position: relative"><img class="ph" src="img/78d535192626590c5fec9015c205bbdb.webp" alt="Glass Noodles Tom Yum" style="width: 144px; height: 144px; object-fit: contain; display: block"><span class="no">01</span></div>
+      <div class="nm">Glass Noodles Tom Yum</div>
+      <div style="font-size: 12px; line-height: 16px">Spicy-sour soup with seafood &amp; glass noodles.</div>
+      <div style="margin-top: 2px; display: flex; flex-direction: column; gap: 2px"><div style="display: flex; justify-content: center; align-items: baseline; gap: 8px"><div class="pr" style="justify-content: center"><b>Rp</b>40.000</div><span style="font-size: 13px; line-height: 17px; font-weight: 700; color: #9a4b24">+ Nasi 5.000</span></div></div>
+    </div>
+    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px">
+      <div style="position: relative"><img class="ph" src="img/a5acd72427aa9dceaa15b1eaf966ede8.webp" alt="Chicken Schnitzel" style="width: 144px; height: 144px; object-fit: contain; display: block"><span class="no">02</span></div>
+      <div class="nm">Chicken Schnitzel</div>
+      <div style="font-size: 12px; line-height: 16px">With crinkle fries, salad &amp; mushroom sauce.</div>
+      <div style="margin-top: 2px; display: flex; flex-direction: column; gap: 2px"></div><div class="pr" style="justify-content: center"><b>Rp</b>40.000</div>
+    </div>
+    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px">
+      <div style="position: relative"><img class="ph" src="img/36c48ebc482ecc8f13fc05be627743d0.webp" alt="Chicken Tomato Spaghetti" style="width: 144px; height: 144px; object-fit: contain; display: block"><span class="no">03</span></div>
+      <div class="nm">Chicken Tomato Spaghetti</div>
+      <div style="font-size: 12px; line-height: 16px">Crispy chicken on tomato spaghetti.</div>
+      <div style="margin-top: 2px; display: flex; flex-direction: column; gap: 2px"><div class="pr" style="justify-content: center"><b>Rp</b>38.000<i>CREAMY</i></div><div class="pr" style="justify-content: center"><b>Rp</b>35.000<i>ORIGINAL</i></div></div>
+    </div>
+    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px">
+      <div style="position: relative"><img class="ph" src="img/3a2a4c263b35a787b4edfc55b1a7af81.webp" alt="Classic Beef Rice" style="width: 144px; height: 144px; object-fit: contain; display: block"><span class="no">04</span></div>
+      <div class="nm">Classic Beef Rice</div>
+      <div style="font-size: 12px; line-height: 16px">Sliced beef, mushroom &amp; egg on rice.</div>
+      <div style="margin-top: 2px; display: flex; flex-direction: column; gap: 2px"><div class="pr" style="justify-content: center"><b>Rp</b>36.000</div></div>
+    </div>
+    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px">
+      <div style="position: relative"><img class="ph" src="img/5584a3bc007b9296dc5c8219775bde9e.webp" alt="Curry Katsu" style="width: 144px; height: 144px; object-fit: contain; display: block"><span class="no">05</span></div>
+      <div class="nm">Curry Katsu</div>
+      <div style="font-size: 12px; line-height: 16px">Chicken katsu, rice, slaw &amp; curry sauce.</div>
+      <div style="margin-top: 2px; display: flex; flex-direction: column; gap: 2px"><div class="pr" style="justify-content: center"><b>Rp</b>35.000</div></div>
+    </div>
+    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px">
+      <div style="position: relative"><img class="ph" src="img/a7402ca58bb4dd15e55fba84d8fe6b86.webp" alt="Black Pepper Katsu" style="width: 144px; height: 144px; object-fit: contain; display: block"><span class="no">06</span></div>
+      <div class="nm">Black Pepper Katsu</div>
+      <div style="font-size: 12px; line-height: 16px">Chicken katsu, rice, slaw &amp; black pepper sauce.</div>
+      <div style="margin-top: 2px; display: flex; flex-direction: column; gap: 2px"><div class="pr" style="justify-content: center"><b>Rp</b>35.000</div></div>
+    </div>
+  </div>
+
+  <div style="margin-top: auto; padding-top: 16px; border-top: 1px solid #1d1c1a; display: flex; justify-content: space-between; gap: 16px">
+    <div style="font-size: 12px; line-height: 16px; color: #5e5446">Harga dalam Rupiah (IDR) · <em>Prices in Indonesian Rupiah</em></div>
+    <div style="font-size: 12px; line-height: 16px; font-weight: 700; color: #5e5446">05</div>
+  </div>
+
+</div></template></section>
+<section class="pg" data-w="665" data-h="945" aria-label="Burger Club" hidden><template><style>
+body{margin:0}
+.paper{background-color:#f1e9dc;background-image:radial-gradient(ellipse 80% 60% at 22% 12%,rgba(255,252,244,0.45),rgba(255,252,244,0) 70%),radial-gradient(ellipse 90% 70% at 100% 100%,rgba(120,96,64,0.1),rgba(120,96,64,0) 65%),url(img/2646f9c56ee556a9075ca2edfdc318ca.png);background-size:auto,auto,512px 512px;box-shadow:inset 0 0 0 1px rgba(120,96,64,0.08),inset -160px -160px 220px -150px rgba(120,100,70,0.3),inset 40px 40px 120px -100px rgba(255,255,255,0.6)}
+a{color:#9a4b24}a:hover{color:#1c3a26}
+.lbl{font-size:12px;line-height:16px;font-weight:700;letter-spacing:0.16em;color:#9a4b24}
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:8px;border-bottom:1px solid #1d1c1a}
+.sh{font-family:'Cormorant Garamond',Garamond,serif;font-weight:600;font-size:24px;line-height:28px;letter-spacing:0.12em}
+.pr{display:flex;align-items:baseline;gap:4px;font-size:19px;line-height:23px;font-weight:700}
+.sec .pr,.hp .pr{font-size:24px;line-height:28px}
+.sec .pr b,.hp .pr b{font-size:12px;line-height:15px}
+.pr b{font-size:11px;line-height:14px;font-weight:700;color:#9a4b24}
+.nm{font-family:'Cormorant Garamond',Garamond,serif;font-weight:700;font-size:23px;line-height:25px;letter-spacing:0.03em;text-transform:uppercase}
+.it{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:7px 0;border-bottom:1px dashed rgba(28,58,38,0.22);font-size:15px;line-height:20px;font-weight:600}
+.pr i{font-style:normal;font-size:10px;line-height:14px;font-weight:700;letter-spacing:0.14em;color:#9a4b24;margin-left:4px}
+.no{position:absolute;left:0;top:4px;border-radius:9px;padding:2px 8px;background:rgba(251,248,242,0.8);border:1px solid rgba(28,58,38,0.12);font-family:'Cormorant Garamond',Garamond,serif;font-weight:700;font-size:15px;line-height:20px}
+.ph{filter:drop-shadow(0 14px 14px rgba(70,50,28,0.28))}
+</style><div class="paper" style="position: relative; width: 665px; height: 945px; box-sizing: border-box; overflow: hidden; padding: 48px; display: flex; flex-direction: column; font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif; color: #1c3a26">
+
+  <div style="display: flex; align-items: center; gap: 14px; height: 36px">
+    <img src="img/c89b90154fb73a162b5ac16b19473db1.png" alt="SUA Cafe" style="height: 36px; width: auto; display: block">
+    <div style="width: 1px; height: 22px; background: rgba(28, 58, 38, 0.3)"></div>
+    <div class="lbl">MAKANAN · FOOD</div>
+  </div>
+
+  <div style="margin-top: 36px; display: flex; align-items: flex-end; gap: 18px">
+    <h1 style="margin: 0; font-family: 'Cormorant Garamond', Garamond, serif; font-weight: 600; font-size: 56px; line-height: 0.9; letter-spacing: 0.12em">BURGER CLUB</h1>
+  </div>
+  <div style="margin-top: 10px; font-family: 'Cormorant Garamond', Garamond, serif; font-style: italic; font-weight: 500; font-size: 28px; line-height: 30px; color: #9a4b24">Burger andalan SUA</div>
+
+  <div style="margin-top: 14px" class="sec"><div class="sh">BEEF BURGER</div></div>
+  <div style="margin-top: 6px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 20px">
+      <div style="display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; gap: 4px">
+        <img class="ph" src="img/f49c172edbde9d663c9a28702250bc53.webp" alt="Classic" style="width: 158px; height: 137px; object-fit: contain; display: block">
+        <div class="nm">Classic</div>
+        <div style="font-size: 12px; line-height: 16px">Beef, cheese &amp; house sauce.</div>
+        <div style="margin-top: 2px; display: flex; flex-direction: column; align-items: center; gap: 2px"><div class="pr"><b>Rp</b>28.000</div><div style="font-size: 13px; line-height: 17px; font-weight: 700; color: #9a4b24">Double cheese Rp32.000</div></div>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; gap: 4px">
+        <img class="ph" src="img/b3e410bd1cd0fccbf09255adabfcb7e7.webp" alt="Double Patty" style="width: 158px; height: 137px; object-fit: contain; display: block">
+        <div class="nm">Double Patty</div>
+        <div style="font-size: 12px; line-height: 16px">Two patties, cheese &amp; veggies.</div>
+        <div style="margin-top: 2px; display: flex; flex-direction: column; align-items: center; gap: 2px"><div class="pr"><b>Rp</b>35.000</div><div style="font-size: 13px; line-height: 17px; font-weight: 700; color: #9a4b24">Double cheese Rp38.000</div></div>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; gap: 4px">
+        <img class="ph" src="img/a1e6fc08c77032ef0e7acd4c99eba810.webp" alt="Cheesy Egg" style="width: 158px; height: 137px; object-fit: contain; display: block">
+        <div class="nm">Cheesy Egg</div>
+        <div style="font-size: 12px; line-height: 16px">Beef, fried egg &amp; cheese.</div>
+        <div style="margin-top: 2px; display: flex; flex-direction: column; align-items: center; gap: 2px"><div class="pr"><b>Rp</b>32.000</div><div style="font-size: 13px; line-height: 17px; font-weight: 700; color: #9a4b24">Double cheese Rp35.000</div></div>
+      </div>
+  </div>
+  <div style="margin-top: 14px" class="sec"><div class="sh">CHICKEN BURGER</div></div>
+  <div style="margin-top: 6px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 20px">
+      <div style="display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; gap: 4px">
+        <img class="ph" src="img/62bbcc24be25e333fdd0619f18a43fd9.webp" alt="Red Hot Chilli Nashville" style="width: 158px; height: 137px; object-fit: contain; display: block">
+        <div class="nm">Red Hot Chilli Nashville</div>
+        <div style="font-size: 12px; line-height: 16px">Crispy chicken &amp; red hot sauce.</div>
+        <div style="margin-top: 2px; display: flex; flex-direction: column; align-items: center; gap: 2px"><div class="pr"><b>Rp</b>26.000</div></div>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; gap: 4px">
+        <img class="ph" src="img/ce2ad1b20dbb92bca1536f3633b78a2d.webp" alt="Yellow Mellow" style="width: 158px; height: 137px; object-fit: contain; display: block">
+        <div class="nm" style="margin-top: 12px">Yellow Mellow</div>
+        <div style="font-size: 12px; line-height: 16px">Crispy chicken &amp; house sauce.</div>
+        <div style="margin-top: 2px; display: flex; flex-direction: column; align-items: center; gap: 2px"><div class="pr"><b>Rp</b>26.000</div></div>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; gap: 4px">
+        <img class="ph" src="img/cb444bf4853123aa1320af2d105bf9ad.webp" alt="Truffelo" style="width: 158px; height: 137px; object-fit: contain; display: block">
+        <div class="nm" style="margin-top: 12px">Truffelo</div>
+        <div style="font-size: 12px; line-height: 16px">Crispy chicken &amp; truffle mayo.</div>
+        <div style="margin-top: 2px; display: flex; flex-direction: column; align-items: center; gap: 2px"><div class="pr"><b>Rp</b>28.000</div></div>
+      </div>
+  </div>
+
+  <div style="margin-top: auto; padding-top: 16px; border-top: 1px solid #1d1c1a; display: flex; justify-content: space-between; gap: 16px">
+    <div style="font-size: 12px; line-height: 16px; color: #5e5446">Harga dalam Rupiah (IDR) · <em>Prices in Indonesian Rupiah</em></div>
+    <div style="font-size: 12px; line-height: 16px; font-weight: 700; color: #5e5446">06</div>
+  </div>
+
+</div></template></section>
+<section class="pg" data-w="665" data-h="945" aria-label="Sweet &amp; Savory" hidden><template><style>
+body{margin:0}
+.paper{background-color:#f1e9dc;background-image:radial-gradient(ellipse 80% 60% at 22% 12%,rgba(255,252,244,0.45),rgba(255,252,244,0) 70%),radial-gradient(ellipse 90% 70% at 100% 100%,rgba(120,96,64,0.1),rgba(120,96,64,0) 65%),url(img/2646f9c56ee556a9075ca2edfdc318ca.png);background-size:auto,auto,512px 512px;box-shadow:inset 0 0 0 1px rgba(120,96,64,0.08),inset -160px -160px 220px -150px rgba(120,100,70,0.3),inset 40px 40px 120px -100px rgba(255,255,255,0.6)}
+a{color:#9a4b24}a:hover{color:#1c3a26}
+.lbl{font-size:12px;line-height:16px;font-weight:700;letter-spacing:0.16em;color:#9a4b24}
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:8px;border-bottom:1px solid #1d1c1a}
+.sh{font-family:'Cormorant Garamond',Garamond,serif;font-weight:600;font-size:24px;line-height:28px;letter-spacing:0.12em}
+.pr{display:flex;align-items:baseline;gap:4px;font-size:19px;line-height:23px;font-weight:700}
+.sec .pr,.hp .pr{font-size:24px;line-height:28px}
+.sec .pr b,.hp .pr b{font-size:12px;line-height:15px}
+.pr b{font-size:11px;line-height:14px;font-weight:700;color:#9a4b24}
+.nm{font-family:'Cormorant Garamond',Garamond,serif;font-weight:700;font-size:23px;line-height:25px;letter-spacing:0.03em;text-transform:uppercase}
+.it{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:7px 0;border-bottom:1px dashed rgba(28,58,38,0.22);font-size:15px;line-height:20px;font-weight:600}
+.pr i{font-style:normal;font-size:10px;line-height:14px;font-weight:700;letter-spacing:0.14em;color:#9a4b24;margin-left:4px}
+.no{position:absolute;left:0;top:4px;border-radius:9px;padding:2px 8px;background:rgba(251,248,242,0.8);border:1px solid rgba(28,58,38,0.12);font-family:'Cormorant Garamond',Garamond,serif;font-weight:700;font-size:15px;line-height:20px}
+.it2{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:10px 0;border-bottom:1px dashed rgba(28,58,38,0.22);font-size:16px;line-height:21px;font-weight:600}
+.ds{font-size:12px;line-height:16px}
+.ph{filter:drop-shadow(0 14px 14px rgba(70,50,28,0.28))}
+</style><div class="paper" style="position: relative; width: 665px; height: 945px; box-sizing: border-box; overflow: hidden; padding: 48px; display: flex; flex-direction: column; font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif; color: #1c3a26">
+
+  <div style="display: flex; align-items: center; gap: 14px; height: 36px">
+    <img src="img/c89b90154fb73a162b5ac16b19473db1.png" alt="SUA Cafe" style="height: 36px; width: auto; display: block">
+    <div style="width: 1px; height: 22px; background: rgba(28, 58, 38, 0.3)"></div>
+    <div class="lbl">CAMILAN · SNACKS</div>
+  </div>
+
+  <h1 style="margin: 36px 0 0; font-family: 'Cormorant Garamond', Garamond, serif; font-weight: 600; font-size: 46px; line-height: 0.9; letter-spacing: 0.1em; white-space: nowrap">SWEET &amp; SAVORY</h1>
+  <div style="margin-top: 10px; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid #1d1c1a" class="hp"><div style="font-family: 'Cormorant Garamond', Garamond, serif; font-style: italic; font-weight: 500; font-size: 28px; line-height: 30px; color: #9a4b24">Manis &amp; gurih</div></div>
+
+  <div style="margin-top: 24px; flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; row-gap: 24px">
+    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px">
+      <div style="position: relative"><img class="ph" src="img/b9cdd51528457365506bf70d21fabd4c.webp" alt="Mix Platters" style="width: 172px; height: 172px; object-fit: contain; display: block"></div>
+      <div class="nm">Mix Platters</div>
+      <div class="ds">Fries, sausage &amp; dimsum with chilli sauce.</div>
+      <div style="margin-top: 2px; display: flex; flex-direction: column; align-items: center; gap: 2px"><div class="pr" style="justify-content: center"><b>Rp</b>25.000</div><div style="font-size: 13px; line-height: 17px; font-weight: 700; color: #9a4b24">French Fries only Rp23.000</div></div>
+    </div>
+    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px">
+      <div style="position: relative"><img class="ph" src="img/4c8f62fe6b01ece51c2b95573fb918d6.webp" alt="Banana Fritters" style="width: 172px; height: 172px; object-fit: contain; display: block"></div>
+      <div class="nm">Banana Fritters</div>
+      <div class="ds">Crispy fried banana with dipping sauce.</div>
+      <div style="margin-top: 2px; display: flex; flex-direction: column; align-items: center; gap: 2px"><div class="pr" style="justify-content: center"><b>Rp</b>25.000</div></div>
+    </div>
+    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px">
+      <div style="position: relative"><img class="ph" src="img/787d6952a97da08124a98f47ae0d2e3e.webp" alt="YK Cheesecake" style="width: 172px; height: 172px; object-fit: contain; display: block"></div>
+      <div class="nm">YK Cheesecake</div>
+      <div class="ds">Strawberry or blueberry.</div>
+      <div style="margin-top: 2px; display: flex; flex-direction: column; align-items: center; gap: 2px"><div class="pr" style="justify-content: center"><b>Rp</b>25.000</div></div>
+    </div>
+    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px">
+      <div style="position: relative"><img class="ph" src="img/2c36115b040f92e628a37f98650e3ecf.webp" alt="French Toast" style="width: 172px; height: 172px; object-fit: contain; display: block"></div>
+      <div class="nm">French Toast</div>
+      <div class="ds">Strawberry or blueberry.</div>
+      <div style="margin-top: 2px; display: flex; flex-direction: column; align-items: center; gap: 2px"><div class="pr" style="justify-content: center"><b>Rp</b>30.000</div></div>
+    </div>
+  </div>
+  <div style="margin-top: auto; padding-top: 16px; border-top: 1px solid #1d1c1a; display: flex; justify-content: space-between; gap: 16px">
+    <div style="font-size: 12px; line-height: 16px; color: #5e5446">Harga dalam Rupiah (IDR) · <em>Prices in Indonesian Rupiah</em></div>
+    <div style="font-size: 12px; line-height: 16px; font-weight: 700; color: #5e5446">07</div>
+  </div>
+
+</div></template></section>
+<section class="pg" data-w="665" data-h="945" aria-label="Smoothies" hidden><template><style>
+body{margin:0}
+.paper{background-color:#f1e9dc;background-image:radial-gradient(ellipse 80% 60% at 22% 12%,rgba(255,252,244,0.45),rgba(255,252,244,0) 70%),radial-gradient(ellipse 90% 70% at 100% 100%,rgba(120,96,64,0.1),rgba(120,96,64,0) 65%),url(img/2646f9c56ee556a9075ca2edfdc318ca.png);background-size:auto,auto,512px 512px;box-shadow:inset 0 0 0 1px rgba(120,96,64,0.08),inset -160px -160px 220px -150px rgba(120,100,70,0.3),inset 40px 40px 120px -100px rgba(255,255,255,0.6)}
+a{color:#9a4b24}a:hover{color:#1c3a26}
+.lbl{font-size:12px;line-height:16px;font-weight:700;letter-spacing:0.16em;color:#9a4b24}
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:8px;border-bottom:1px solid #1d1c1a}
+.sh{font-family:'Cormorant Garamond',Garamond,serif;font-weight:600;font-size:24px;line-height:28px;letter-spacing:0.12em}
+.pr{display:flex;align-items:baseline;gap:4px;font-size:19px;line-height:23px;font-weight:700}
+.sec .pr,.hp .pr{font-size:24px;line-height:28px}
+.sec .pr b,.hp .pr b{font-size:12px;line-height:15px}
+.pr b{font-size:11px;line-height:14px;font-weight:700;color:#9a4b24}
+.nm{font-family:'Cormorant Garamond',Garamond,serif;font-weight:700;font-size:23px;line-height:25px;letter-spacing:0.03em;text-transform:uppercase}
+.it{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:7px 0;border-bottom:1px dashed rgba(28,58,38,0.22);font-size:15px;line-height:20px;font-weight:600}
+.pr i{font-style:normal;font-size:10px;line-height:14px;font-weight:700;letter-spacing:0.14em;color:#9a4b24;margin-left:4px}
+.no{position:absolute;left:0;top:4px;border-radius:9px;padding:2px 8px;background:rgba(251,248,242,0.8);border:1px solid rgba(28,58,38,0.12);font-family:'Cormorant Garamond',Garamond,serif;font-weight:700;font-size:15px;line-height:20px}
+.it2{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:10px 0;border-bottom:1px dashed rgba(28,58,38,0.22);font-size:16px;line-height:21px;font-weight:600}
+.ds{font-size:12px;line-height:16px}
+.call{position:absolute;display:flex;flex-direction:column;gap:2px}
+.cn{font-family:'Cormorant Garamond',Garamond,serif;font-weight:700;font-size:24px;line-height:24px;letter-spacing:0.03em;text-transform:uppercase}
+.cs{font-family:'Cormorant Garamond',Garamond,serif;font-style:italic;font-weight:500;font-size:18px;line-height:20px;color:#9a4b24}
+.chip{border:1px solid rgba(28,58,38,0.3);border-radius:9999px;padding:5px 12px;font-size:11px;line-height:14px;font-weight:700;letter-spacing:0.14em;background:rgba(251,248,242,0.6)}
+.ph{filter:drop-shadow(0 14px 14px rgba(70,50,28,0.28))}
+</style><div class="paper" style="position: relative; width: 665px; height: 945px; box-sizing: border-box; overflow: hidden; padding: 48px; font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif; color: #1c3a26">
+
+  <div style="position: relative; z-index: 3; display: flex; align-items: center; gap: 14px; height: 36px">
+    <img src="img/c89b90154fb73a162b5ac16b19473db1.png" alt="SUA Cafe" style="height: 36px; width: auto; display: block">
+    <div style="width: 1px; height: 22px; background: rgba(28, 58, 38, 0.3)"></div>
+    <div class="lbl">MINUMAN · DRINKS</div>
+    <div style="margin-left: auto; font-size: 12px; line-height: 16px; font-weight: 700; color: #5e5446">08</div>
+  </div>
+
+  <h1 style="position: relative; z-index: 3; margin: 30px 0 0; font-family: 'Cormorant Garamond', Garamond, serif; font-weight: 600; font-size: 92px; line-height: 0.86; letter-spacing: 0.06em; margin-left: -4px">SMOOTHIES</h1>
+  <div style="position: relative; z-index: 3; margin: 6px 0 0 120px; font-family: 'Cormorant Garamond', Garamond, serif; font-style: italic; font-weight: 500; font-size: 34px; line-height: 36px; color: #9a4b24">buah asli &amp; yogurt</div>
+
+  <div style="position: absolute; z-index: 4; right: 48px; top: 214px; width: 104px; height: 104px; border-radius: 50%; background: #1c3a26; color: #fbf8f2; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-10deg); box-shadow: 0 16px 28px -16px rgba(28, 58, 38, 0.8), inset 0 0 0 4px #1c3a26, inset 0 0 0 5px rgba(217, 149, 90, 0.7)">
+    <div style="font-size: 10px; line-height: 12px; font-weight: 700; letter-spacing: 0.16em; color: #d9955a">SEMUA</div>
+    <div style="display: flex; align-items: baseline; gap: 3px; font-size: 22px; line-height: 26px; font-weight: 700"><span style="font-size: 10px; color: #d9955a">Rp</span>27.000</div>
+  </div>
+
+  <div style="position: relative; z-index: 3; margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px">
+    <span class="chip">100% FRUIT</span><span class="chip">GREEK YOGURT</span><span class="chip">NO SUGAR ADDED</span>
+  </div>
+
+  <img class="ph" src="img/de55890c11056db2149782f1e93a8e15.webp" alt="Strawberry Twist, Antioxidant Berry and Golden Banana smoothies raised in a toast" style="position: absolute; z-index: 1; left: -10px; top: 340px; width: 685px; height: 604px; display: block">
+
+  <svg aria-hidden="true" width="665" height="945" viewBox="0 0 665 945" style="position: absolute; z-index: 2; left: 0; top: 0; pointer-events: none">
+    <g fill="none" stroke="#1c3a26" stroke-width="1.2">
+      <path d="M112 424 C 124 452, 150 468, 186 488"/>
+      <path d="M478 402 C 466 408, 450 412, 432 418"/>
+      <path d="M500 648 C 484 642, 464 638, 442 634"/>
+    </g>
+    <g fill="#9a4b24"><circle cx="186" cy="488" r="4"/><circle cx="432" cy="418" r="4"/><circle cx="442" cy="634" r="4"/></g>
+  </svg>
+
+  <div class="call" style="z-index: 3; left: 48px; top: 344px"><div class="cn">Strawberry<br>Twist</div><div class="cs">stroberi</div></div>
+  <div class="call" style="z-index: 3; right: 48px; top: 324px; text-align: right; align-items: flex-end"><div class="cn">Antioxidant<br>Berry</div><div class="cs">beri campur</div></div>
+  <div class="call" style="z-index: 3; right: 48px; top: 584px; text-align: right; align-items: flex-end"><div class="cn">Golden<br>Banana</div><div class="cs">pisang</div></div>
+
+</div></template></section>
+<section class="pg" data-w="665" data-h="945" aria-label="Healthy Drinks" hidden><template><style>
+body{margin:0}
+.paper{background-color:#f1e9dc;background-image:radial-gradient(ellipse 80% 60% at 22% 12%,rgba(255,252,244,0.45),rgba(255,252,244,0) 70%),radial-gradient(ellipse 90% 70% at 100% 100%,rgba(120,96,64,0.1),rgba(120,96,64,0) 65%),url(img/2646f9c56ee556a9075ca2edfdc318ca.png);background-size:auto,auto,512px 512px;box-shadow:inset 0 0 0 1px rgba(120,96,64,0.08),inset -160px -160px 220px -150px rgba(120,100,70,0.3),inset 40px 40px 120px -100px rgba(255,255,255,0.6)}
+a{color:#9a4b24}a:hover{color:#1c3a26}
+.lbl{font-size:12px;line-height:16px;font-weight:700;letter-spacing:0.16em;color:#9a4b24}
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:8px;border-bottom:1px solid #1d1c1a}
+.sh{font-family:'Cormorant Garamond',Garamond,serif;font-weight:600;font-size:24px;line-height:28px;letter-spacing:0.12em}
+.pr{display:flex;align-items:baseline;gap:4px;font-size:19px;line-height:23px;font-weight:700}
+.sec .pr,.hp .pr{font-size:24px;line-height:28px}
+.sec .pr b,.hp .pr b{font-size:12px;line-height:15px}
+.pr b{font-size:11px;line-height:14px;font-weight:700;color:#9a4b24}
+.nm{font-family:'Cormorant Garamond',Garamond,serif;font-weight:700;font-size:23px;line-height:25px;letter-spacing:0.03em;text-transform:uppercase}
+.it{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:7px 0;border-bottom:1px dashed rgba(28,58,38,0.22);font-size:15px;line-height:20px;font-weight:600}
+.pr i{font-style:normal;font-size:10px;line-height:14px;font-weight:700;letter-spacing:0.14em;color:#9a4b24;margin-left:4px}
+.no{position:absolute;left:0;top:4px;border-radius:9px;padding:2px 8px;background:rgba(251,248,242,0.8);border:1px solid rgba(28,58,38,0.12);font-family:'Cormorant Garamond',Garamond,serif;font-weight:700;font-size:15px;line-height:20px}
+.it2{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:10px 0;border-bottom:1px dashed rgba(28,58,38,0.22);font-size:16px;line-height:21px;font-weight:600}
+.ds{font-size:12px;line-height:16px}
+.ph{filter:drop-shadow(0 14px 14px rgba(70,50,28,0.28))}
+</style><div class="paper" style="position: relative; width: 665px; height: 945px; box-sizing: border-box; overflow: hidden; padding: 48px; display: flex; flex-direction: column; font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif; color: #1c3a26">
+
+  <div style="display: flex; align-items: center; gap: 14px; height: 36px">
+    <img src="img/c89b90154fb73a162b5ac16b19473db1.png" alt="SUA Cafe" style="height: 36px; width: auto; display: block">
+    <div style="width: 1px; height: 22px; background: rgba(28, 58, 38, 0.3)"></div>
+    <div class="lbl">MINUMAN · DRINKS</div>
+  </div>
+
+  <h1 style="margin: 36px 0 0; font-family: 'Cormorant Garamond', Garamond, serif; font-weight: 600; font-size: 56px; line-height: 0.9; letter-spacing: 0.1em; white-space: nowrap">HEALTHY</h1>
+  <div style="margin-top: 10px; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid #1d1c1a" class="hp"><div style="font-family: 'Cormorant Garamond', Garamond, serif; font-style: italic; font-weight: 500; font-size: 28px; line-height: 30px; color: #9a4b24">Jus &amp; minuman sehat</div><div class="pr"><b>Rp</b>25.000</div></div>
+
+  <div style="margin-top: 22px; flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 20px; row-gap: 22px">
+    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px">
+      <div style="position: relative"><img class="ph" src="img/82a5173261536e87cc49458cdc458191.webp" alt="Green Detox" style="width: 150px; height: 190px; object-fit: contain; display: block"></div>
+      <div class="nm">Green Detox</div>
+      <div class="ds">Pineapple, leafy greens &amp; cucumber.</div>
+      <div style="margin-top: 2px; display: flex; flex-direction: column; align-items: center; gap: 2px"></div>
+    </div>
+    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px">
+      <div style="position: relative"><img class="ph" src="img/efc7ef55ce441c505487e6cb3b3e4452.webp" alt="Tropical Glow" style="width: 150px; height: 190px; object-fit: contain; display: block"></div>
+      <div class="nm">Tropical Glow</div>
+      <div class="ds">Pineapple, carrot &amp; banana.</div>
+      <div style="margin-top: 2px; display: flex; flex-direction: column; align-items: center; gap: 2px"></div>
+    </div>
+    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px">
+      <div style="position: relative"><img class="ph" src="img/136ee6d612789b8a8d220f4d2859f7ce.webp" alt="Pineapple Breeze" style="width: 150px; height: 190px; object-fit: contain; display: block"></div>
+      <div class="nm">Pineapple Breeze</div>
+      <div class="ds">Pineapple, lemon &amp; mint.</div>
+      <div style="margin-top: 2px; display: flex; flex-direction: column; align-items: center; gap: 2px"></div>
+    </div>
+    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px">
+      <div style="position: relative"><img class="ph" src="img/017935eb7fb680c578558f0f1e5d3362.webp" alt="Choco Banana Boost" style="width: 150px; height: 190px; object-fit: contain; display: block"></div>
+      <div class="nm">Choco Banana Boost</div>
+      <div class="ds">Banana, chocolate &amp; milk.</div>
+      <div style="margin-top: 2px; display: flex; flex-direction: column; align-items: center; gap: 2px"></div>
+    </div>
+    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px">
+      <div style="position: relative"><img class="ph" src="img/de86e524325afa29f5408bbaece1ca39.webp" alt="Avocado Velvet" style="width: 150px; height: 190px; object-fit: contain; display: block"></div>
+      <div class="nm">Avocado Velvet</div>
+      <div class="ds">Avocado, milk &amp; chocolate.</div>
+      <div style="margin-top: 2px; display: flex; flex-direction: column; align-items: center; gap: 2px"></div>
+    </div>
+    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px">
+      <div style="position: relative"><img class="ph" src="img/871c7710e19a55368a61175f3a7bace2.webp" alt="Watermelon Juice" style="width: 150px; height: 190px; object-fit: contain; display: block"></div>
+      <div class="nm">Watermelon Juice</div>
+      <div class="ds">No sugar added.</div>
+      <div style="margin-top: 2px; display: flex; flex-direction: column; align-items: center; gap: 2px"></div>
+    </div>
+  </div>
+  <div style="margin-top: auto; padding-top: 16px; border-top: 1px solid #1d1c1a; display: flex; justify-content: space-between; gap: 16px">
+    <div style="font-size: 12px; line-height: 16px; color: #5e5446">Harga dalam Rupiah (IDR) · <em>Prices in Indonesian Rupiah</em></div>
+    <div style="font-size: 12px; line-height: 16px; font-weight: 700; color: #5e5446">09</div>
+  </div>
+
+</div></template></section>
+<section class="pg" data-w="665" data-h="945" aria-label="Healthy Bowls" hidden><template><style>
+body{margin:0}
+.paper{background-color:#f1e9dc;background-image:radial-gradient(ellipse 80% 60% at 22% 12%,rgba(255,252,244,0.45),rgba(255,252,244,0) 70%),radial-gradient(ellipse 90% 70% at 100% 100%,rgba(120,96,64,0.1),rgba(120,96,64,0) 65%),url(img/2646f9c56ee556a9075ca2edfdc318ca.png);background-size:auto,auto,512px 512px;box-shadow:inset 0 0 0 1px rgba(120,96,64,0.08),inset -160px -160px 220px -150px rgba(120,100,70,0.3),inset 40px 40px 120px -100px rgba(255,255,255,0.6)}
+a{color:#9a4b24}a:hover{color:#1c3a26}
+.lbl{font-size:12px;line-height:16px;font-weight:700;letter-spacing:0.16em;color:#9a4b24}
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:8px;border-bottom:1px solid #1d1c1a}
+.sh{font-family:'Cormorant Garamond',Garamond,serif;font-weight:600;font-size:24px;line-height:28px;letter-spacing:0.12em}
+.pr{display:flex;align-items:baseline;gap:4px;font-size:19px;line-height:23px;font-weight:700}
+.sec .pr,.hp .pr{font-size:24px;line-height:28px}
+.sec .pr b,.hp .pr b{font-size:12px;line-height:15px}
+.pr b{font-size:11px;line-height:14px;font-weight:700;color:#9a4b24}
+.nm{font-family:'Cormorant Garamond',Garamond,serif;font-weight:700;font-size:23px;line-height:25px;letter-spacing:0.03em;text-transform:uppercase}
+.it{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:7px 0;border-bottom:1px dashed rgba(28,58,38,0.22);font-size:15px;line-height:20px;font-weight:600}
+.pr i{font-style:normal;font-size:10px;line-height:14px;font-weight:700;letter-spacing:0.14em;color:#9a4b24;margin-left:4px}
+.no{position:absolute;left:0;top:4px;border-radius:9px;padding:2px 8px;background:rgba(251,248,242,0.8);border:1px solid rgba(28,58,38,0.12);font-family:'Cormorant Garamond',Garamond,serif;font-weight:700;font-size:15px;line-height:20px}
+.it2{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:10px 0;border-bottom:1px dashed rgba(28,58,38,0.22);font-size:16px;line-height:21px;font-weight:600}
+.ds{font-size:12px;line-height:16px}
+.ph{filter:drop-shadow(0 14px 14px rgba(70,50,28,0.28))}
+</style><div class="paper" style="position: relative; width: 665px; height: 945px; box-sizing: border-box; overflow: hidden; padding: 48px; display: flex; flex-direction: column; font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif; color: #1c3a26">
+
+  <div style="display: flex; align-items: center; gap: 14px; height: 36px">
+    <img src="img/c89b90154fb73a162b5ac16b19473db1.png" alt="SUA Cafe" style="height: 36px; width: auto; display: block">
+    <div style="width: 1px; height: 22px; background: rgba(28, 58, 38, 0.3)"></div>
+    <div class="lbl">MAKANAN · FOOD</div>
+  </div>
+
+  <h1 style="margin: 36px 0 0; font-family: 'Cormorant Garamond', Garamond, serif; font-weight: 600; font-size: 46px; line-height: 0.9; letter-spacing: 0.1em; white-space: nowrap">HEALTHY BOWLS</h1>
+  <div style="margin-top: 10px; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid #1d1c1a" class="hp"><div style="font-family: 'Cormorant Garamond', Garamond, serif; font-style: italic; font-weight: 500; font-size: 28px; line-height: 30px; color: #9a4b24">Mangkuk sehat</div></div>
+
+  <div style="flex: 1; display: flex; flex-direction: column; justify-content: space-evenly">
+  <div style="margin-top: 0px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; row-gap: 18px">
+    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px">
+      <div style="position: relative"><img class="ph" src="img/aa4bb6678df5d3e7cbd0e56310b279f5.webp" alt="Smoothies Bowl" style="width: 210px; height: 210px; object-fit: contain; display: block"></div>
+      <div class="nm">Smoothies Bowl</div>
+      <div class="ds">Fruit smoothie topped with banana &amp; granola.</div>
+      <div style="margin-top: 2px; display: flex; flex-direction: column; align-items: center; gap: 2px"><div class="pr" style="justify-content: center"><b>Rp</b>30.000</div></div>
+    </div>
+    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px">
+      <div style="position: relative"><img class="ph" src="img/0b7db45576bc97a33997b5b834439676.webp" alt="Green Salad" style="width: 210px; height: 210px; object-fit: contain; display: block"></div>
+      <div class="nm">Green Salad</div>
+      <div class="ds">Fresh greens, egg, tomato &amp; croutons.</div>
+      <div style="margin-top: 2px; display: flex; flex-direction: column; align-items: center; gap: 2px"><div class="pr" style="justify-content: center"><b>Rp</b>30.000</div></div>
+    </div>
+  </div>
+  <div style="display: flex; justify-content: center">
+    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px">
+      <div style="position: relative"><img class="ph" src="img/73b1d11a0d72507ac942337f60999d1e.webp" alt="Tropical Fruit" style="width: 210px; height: 210px; object-fit: contain; display: block"></div>
+      <div class="nm">Tropical Fruit</div>
+      <div class="ds">Seasonal fresh-cut fruit.</div>
+      <div style="margin-top: 2px; display: flex; flex-direction: column; align-items: center; gap: 2px"><div class="pr" style="justify-content: center"><b>Rp</b>23.000</div></div>
+    </div>
+  </div>
+  </div>
+
+  <div style="margin-top: auto; padding-top: 16px; border-top: 1px solid #1d1c1a; display: flex; justify-content: space-between; gap: 16px">
+    <div style="font-size: 12px; line-height: 16px; color: #5e5446">Harga dalam Rupiah (IDR) · <em>Prices in Indonesian Rupiah</em></div>
+    <div style="font-size: 12px; line-height: 16px; font-weight: 700; color: #5e5446">10</div>
+  </div>
+
+</div></template></section>
+<section class="pg" data-w="665" data-h="945" aria-label="Breakfast Club" hidden><template><style>
+body{margin:0}
+.paper{background-color:#f1e9dc;background-image:radial-gradient(ellipse 80% 60% at 22% 12%,rgba(255,252,244,0.45),rgba(255,252,244,0) 70%),radial-gradient(ellipse 90% 70% at 100% 100%,rgba(120,96,64,0.1),rgba(120,96,64,0) 65%),url(img/2646f9c56ee556a9075ca2edfdc318ca.png);background-size:auto,auto,512px 512px;box-shadow:inset 0 0 0 1px rgba(120,96,64,0.08),inset -160px -160px 220px -150px rgba(120,100,70,0.3),inset 40px 40px 120px -100px rgba(255,255,255,0.6)}
+a{color:#9a4b24}a:hover{color:#1c3a26}
+.lbl{font-size:12px;line-height:16px;font-weight:700;letter-spacing:0.16em;color:#9a4b24}
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:8px;border-bottom:1px solid #1d1c1a}
+.sh{font-family:'Cormorant Garamond',Garamond,serif;font-weight:600;font-size:24px;line-height:28px;letter-spacing:0.12em}
+.pr{display:flex;align-items:baseline;gap:4px;font-size:19px;line-height:23px;font-weight:700}
+.sec .pr,.hp .pr{font-size:24px;line-height:28px}
+.sec .pr b,.hp .pr b{font-size:12px;line-height:15px}
+.pr b{font-size:11px;line-height:14px;font-weight:700;color:#9a4b24}
+.nm{font-family:'Cormorant Garamond',Garamond,serif;font-weight:700;font-size:23px;line-height:25px;letter-spacing:0.03em;text-transform:uppercase}
+.it{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:7px 0;border-bottom:1px dashed rgba(28,58,38,0.22);font-size:15px;line-height:20px;font-weight:600}
+.pr i{font-style:normal;font-size:10px;line-height:14px;font-weight:700;letter-spacing:0.14em;color:#9a4b24;margin-left:4px}
+.no{position:absolute;left:0;top:4px;border-radius:9px;padding:2px 8px;background:rgba(251,248,242,0.8);border:1px solid rgba(28,58,38,0.12);font-family:'Cormorant Garamond',Garamond,serif;font-weight:700;font-size:15px;line-height:20px}
+.it2{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:10px 0;border-bottom:1px dashed rgba(28,58,38,0.22);font-size:16px;line-height:21px;font-weight:600}
+.ds{font-size:12px;line-height:16px}
+.tag{position:absolute;z-index:3;display:flex;flex-direction:column;gap:2px;padding:8px 12px;border-radius:12px;background:rgba(251,248,242,0.86);border:1px solid rgba(255,255,255,0.7);box-shadow:0 12px 24px -14px rgba(0,0,0,0.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.tn{font-family:'Cormorant Garamond',Garamond,serif;font-weight:700;font-size:19px;line-height:20px;letter-spacing:0.03em;text-transform:uppercase}
+.td{font-size:11px;line-height:14px;color:#5e5446}
+.ph{filter:drop-shadow(0 14px 14px rgba(70,50,28,0.28))}
+</style><div class="paper" style="position: relative; width: 665px; height: 945px; box-sizing: border-box; overflow: hidden; padding: 48px; font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif; color: #1c3a26">
+
+  <img src="img/749af4e050b0eafb8834801e71993fc7.webp" alt="Breakfast Club spread: tortilla tuna, American breakfast and mushroom egg toast with drinks" style="position: absolute; z-index: 0; left: 0; top: 390px; width: 665px; height: 615px; object-fit: cover; object-position: center top; display: block; -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0) 0px, rgba(0,0,0,0.35) 22px, #000 56px); mask-image: linear-gradient(180deg, rgba(0,0,0,0) 0px, rgba(0,0,0,0.35) 22px, #000 56px)">
+
+  <div style="position: relative; z-index: 3; display: flex; align-items: center; gap: 14px; height: 36px">
+    <img src="img/c89b90154fb73a162b5ac16b19473db1.png" alt="SUA Cafe" style="height: 36px; width: auto; display: block">
+    <div style="width: 1px; height: 22px; background: rgba(28, 58, 38, 0.3)"></div>
+    <div class="lbl">SARAPAN · BREAKFAST</div>
+    <div style="margin-left: auto; font-size: 12px; line-height: 16px; font-weight: 700; color: #5e5446">11</div>
+  </div>
+
+  <div style="position: relative; z-index: 3; margin-top: 26px">
+    <div>
+      <h1 style="margin: 0; font-family: 'Cormorant Garamond', Garamond, serif; font-weight: 600; font-size: 80px; line-height: 0.86; letter-spacing: 0.07em">BREAKFAST<br>CLUB</h1>
+    </div>
+    <div style="position: absolute; right: 0; bottom: 6px; font-family: 'Cormorant Garamond', Garamond, serif; font-style: italic; font-weight: 500; font-size: 32px; line-height: 36px; color: #9a4b24; text-align: right; white-space: nowrap">pilih satu,<br>mulai harimu</div>
+  </div>
+
+  <div style="position: relative; z-index: 3; margin-top: 20px; display: flex; gap: 12px">
+    <div style="flex: 1; background: #1c3a26; color: #fbf8f2; border-radius: 18px; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; gap: 10px; box-shadow: 0 14px 28px -18px rgba(70, 50, 28, 0.5)"><div style="display: flex; flex-direction: column; gap: 3px"><div style="font-size: 13px; line-height: 16px; font-weight: 700; letter-spacing: 0.16em; color: #d9955a">FULL SET</div><div style="font-size: 13px; line-height: 17px">Coffee + main + fruit or salad</div></div><div style="display: flex; align-items: baseline; gap: 4px; font-size: 28px; line-height: 32px; font-weight: 700; white-space: nowrap"><span style="font-size: 12px; color: #d9955a">Rp</span>60.000</div></div>
+    <div style="flex: 1; background: #fbf8f2; color: #1c3a26; border-radius: 18px; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; gap: 10px; box-shadow: 0 14px 28px -18px rgba(70, 50, 28, 0.5)"><div style="display: flex; flex-direction: column; gap: 3px"><div style="font-size: 13px; line-height: 16px; font-weight: 700; letter-spacing: 0.16em; color: #9a4b24">MAIN ONLY</div><div style="font-size: 13px; line-height: 17px">Carbo &amp; protein</div></div><div style="display: flex; align-items: baseline; gap: 4px; font-size: 28px; line-height: 32px; font-weight: 700; white-space: nowrap"><span style="font-size: 12px; color: #9a4b24">Rp</span>30.000</div></div>
+  </div>
+
+  <svg aria-hidden="true" width="665" height="945" viewBox="0 0 665 945" style="position: absolute; z-index: 2; left: 0; top: 0; pointer-events: none">
+    <g fill="none" stroke="#fbf8f2" stroke-width="1.4"><path d="M120 530 L 140 560"></path><path d="M110 720 L 150 670"></path><path d="M470 700 L 420 760"></path></g>
+    <g fill="#d9955a" stroke="#fbf8f2" stroke-width="1.5"><circle cx="140" cy="560" r="4.5"></circle><circle cx="150" cy="670" r="4.5"></circle><circle cx="420" cy="760" r="4.5"></circle></g>
+  </svg>
+
+  <div class="tag" style="left: 48px; top: 478px"><div class="tn">Tortilla Tuna</div><div class="td">Toasted tortilla with tuna</div></div>
+  <div class="tag" style="left: 48px; top: 720px"><div class="tn">American Breakfast</div><div class="td">Toast, sausage, beef &amp; egg</div></div>
+  <div class="tag" style="right: 48px; top: 648px; align-items: flex-end; text-align: right"><div class="tn">Mushroom Egg Toast</div><div class="td">Thick toast, egg &amp; mushroom</div></div>
+
+</div></template></section>
+</div></main>
+<footer><button id="pv" aria-label="Halaman sebelumnya">‹</button><span id="no">1 / 12</span><button id="nx" aria-label="Halaman berikutnya">›</button></footer>
+<script>
+(function () {
+  var W = 665, H = 945, secs = document.querySelectorAll('.pg'), N = secs.length, cur = 0, busy = false;
+  var stage = document.querySelector('.stage'), main = document.querySelector('main'), chips = document.querySelectorAll('nav button');
+  for (var i = 0; i < N; i++) {
+    var s = secs[i], t = s.querySelector('template'), r = s.attachShadow({ mode: 'open' });
+    r.innerHTML = '<style>:host{display:block}.bk{width:' + s.dataset.w + 'px;height:' + s.dataset.h + 'px;transform-origin:0 0}</style><div class="bk"></div>';
+    r.querySelector('.bk').appendChild(t.content.cloneNode(true));
+  }
+  function fit() {   /* the whole page always fits the screen */
+    var vw = document.documentElement.clientWidth, vh = window.innerHeight,   /* from the window, so the old page size never feeds back */
+        aw = Math.min(vw, 720) - 16, ah = vh - document.querySelector('header').offsetHeight - document.querySelector('footer').offsetHeight - 20, k = Math.max(.2, Math.min(aw / W, ah / H));
+    stage.style.width = Math.floor(W * k) + 'px'; stage.style.height = Math.floor(H * k) + 'px';
+    for (var i = 0; i < N; i++) secs[i].shadowRoot.querySelector('.bk').style.transform = 'scale(' + (k * W / (+secs[i].dataset.w || W)) + ')';
+  }
+  function ui() {
+    document.getElementById('no').textContent = (cur + 1) + ' / ' + N;
+    document.getElementById('pv').disabled = cur === 0; document.getElementById('nx').disabled = cur === N - 1;
+    for (var i = 0; i < N; i++) chips[i].classList.toggle('on', i === cur);
+    var c = chips[cur]; c.parentNode.scrollTo({ left: c.offsetLeft - 16, behavior: 'smooth' });
+  }
+  function done(a, b) { a.hidden = true; a.className = 'pg'; b.className = 'pg'; busy = false; }
+  function go(n) {   /* forward: this page turns away to the left; back: the earlier page turns back over it */
+    if (busy || n === cur || n < 0 || n >= N) return;
+    var a = secs[cur], b = secs[n], fwd = n > cur; busy = true; b.hidden = false;
+    (fwd ? a : b).className = 'pg top ' + (fwd ? 'out' : 'in');
+    setTimeout(function () { done(a, b); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 30 : 720);   /* timer, not animationend: never gets stuck */
+    cur = n; ui();
+  }
+  document.getElementById('pv').onclick = function () { go(cur - 1); };
+  document.getElementById('nx').onclick = function () { go(cur + 1); };
+  for (var j = 0; j < N; j++) chips[j].onclick = (function (n) { return function () { go(n); }; })(j);
+  stage.addEventListener('click', function (e) {   /* tap the right part of the page = next, the left part = back */
+    var r = stage.getBoundingClientRect(), x = (e.clientX - r.left) / r.width; if (x > .6) go(cur + 1); else if (x < .4) go(cur - 1);
+  });
+  var sx = 0, sy = 0, many = false;
+  stage.addEventListener('touchstart', function (e) { many = e.touches.length > 1; sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  stage.addEventListener('touchend', function (e) {
+    if (many) return; var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) { e.preventDefault(); go(cur + (dx < 0 ? 1 : -1)); }
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
+  fit(); ui();
+  var rq = 0; function refit() { cancelAnimationFrame(rq); rq = requestAnimationFrame(fit); }
+  window.addEventListener('resize', refit); window.addEventListener('orientationchange', function () { setTimeout(fit, 300); });
+})();
+</script>
+</body>
+</html>
