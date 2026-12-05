@@ -113,6 +113,7 @@
   .sua-frame { display: block; padding: 8px; background: #fff; border-radius: 14px; border: 1px solid rgba(31,74,56,.18); }
   .sua-frame img { display: block; width: 120px; height: 120px; }
   .sua .btn2.wa { align-self: stretch; }
+  .btn2.sua-menu { align-self: stretch; background: #fff; color: #1F4A38; border: 1.5px solid #1F4A38; }   
   .sua-num { margin: -2px 0 0; font: 600 14px/20px var(--sans); color: #1F4A38; text-decoration: none; } .sua-num b { white-space: nowrap; }
   .sua-hrs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-self: stretch; }
   .sua-hrs div { padding: 10px 8px; border-radius: 14px; background: rgba(255,255,255,.72); border: 1px solid rgba(31,74,56,.18); }
@@ -257,7 +258,7 @@ const T = {
         tCafe: 'Room Service · SUA Cafe', tCafeS: 'Diskon 10% untuk tamu · diantar ke kamar', discT: 'Diskon 10% untuk tamu', discS: 'Untuk semua menu reguler SUA Cafe selama Anda menginap.', tContact: 'Hubungi Kami', tContactS: 'Chat resepsionis via WhatsApp', foot: 'Matur nuwun sudah menginap di sini',
         close: 'Tutup', back: 'Kembali', home: 'Beranda', wifiName: 'Nama Wi-Fi', password: 'Password', copy: 'Salin Password', copied: 'Password Disalin ✓',
         contactP: 'Ada yang bisa kami bantu? Langsung chat resepsionis Ndalem Kemetiran saja, ya.',
-        rs: 'Room Service', cafeP: 'Lapar atau haus? Pesan langsung ke SUA Cafe lewat WhatsApp, nanti diantar ke kamar Anda.', hours: 'Jam buka', cafeBtn: 'WhatsApp SUA Cafe',
+        rs: 'Room Service', cafeP: 'Lapar atau haus? Pesan langsung ke SUA Cafe lewat WhatsApp, nanti diantar ke kamar Anda.', hours: 'Jam buka', cafeBtn: 'WhatsApp SUA Cafe', suaMenu: 'Lihat Menu SUA Cafe',
         cafeName: 'Sebutkan nama dan nomor kamar saat pesan untuk dapat diskon 10%.', cafeMsg: 'Halo SUA Cafe, saya {g} dari kamar {r} mau order nih!',
         addT: 'Tambah Sarapan', addP: 'Pesanan kamar Anda belum termasuk sarapan, tapi bisa ditambah, kok.', price: 'Harga', perPax: '{p} / orang', incl: 'Isi', inclV: '1 makanan + 1 minuman',
         chatRec: 'Chat Resepsionis', orCafe: 'Atau pesan di SUA Cafe', addMsg: 'Halo, saya {g} dari kamar {r}, mau tambah sarapan untuk besok pagi.',
@@ -308,7 +309,7 @@ const T = {
         tCafe: 'Room Service · SUA Cafe', tCafeS: '10% off for guests · to your room', discT: '10% off for our guests', discS: 'On the whole SUA Cafe regular menu during your stay.', tContact: 'Contact Us', tContactS: 'Chat with reception on WhatsApp', foot: 'Matur nuwun, thank you for staying with us',
         close: 'Close', back: 'Back', home: 'Home', wifiName: 'Network', password: 'Password', copy: 'Copy Password', copied: 'Password Copied ✓',
         contactP: 'Need anything? Just chat with the Ndalem Kemetiran reception.',
-        rs: 'Room Service', cafeP: 'Hungry or thirsty? Order straight from SUA Cafe on WhatsApp and we’ll bring it to your room.', hours: 'Opening hours', cafeBtn: 'WhatsApp SUA Cafe',
+        rs: 'Room Service', cafeP: 'Hungry or thirsty? Order straight from SUA Cafe on WhatsApp and we’ll bring it to your room.', hours: 'Opening hours', cafeBtn: 'WhatsApp SUA Cafe', suaMenu: 'See SUA Cafe Menu',
         cafeName: 'Mention your name and room number when you order to get 10% off.', cafeMsg: 'Hi SUA Cafe, this is {g} from room {r}. I would like to order!',
         addT: 'Add Breakfast', addP: 'Your booking doesn’t include breakfast, but you can add it.', price: 'Price', perPax: '{p} / person', incl: 'Includes', inclV: '1 food + 1 drink',
         chatRec: 'Chat Reception', orCafe: 'Or order from SUA Cafe', addMsg: 'Hi, this is {g} from room {r}. I would like to add breakfast for tomorrow morning.',
@@ -395,6 +396,7 @@ const run = (fn, ...a) => {
 };
 function toast(m) { const d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); d.textContent = m; document.body.appendChild(d); setTimeout(() => d.remove(), 3500); }
 const IC = {
+    book: '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v16H5.5A1.5 1.5 0 0 0 4 20.5zM4 20.5A1.5 1.5 0 0 0 5.5 22H20"></path></svg>',
     hanger: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9a5 5 0 0 1 10 0v12H7z"></path><circle cx="12" cy="8" r="2"></circle><path d="M9.5 14h5M9.5 17h5"></path></svg>',
     wifi: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5c5-4.5 13-4.5 18 0M6 13c3.4-3 8.6-3 12 0M9 16.5c1.8-1.5 4.2-1.5 6 0"></path><circle cx="12" cy="19.5" r="1" fill="currentColor"></circle></svg>',
     map: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l5.5-2 7 2L21 4v14l-5.5 2-7-2L3 20z"></path><path d="M8.5 4v14M15.5 6v14"></path></svg>',
@@ -496,6 +498,7 @@ function draw() {
     app.innerHTML = (views[V.view] || homeView)();
     drawSheet();
 }
+const SUA_MENU = 'https://ndalemkemetiranmalioboro.github.io/menu/sua/';
 const HOTEL_WA = '6282241938880', REVIEW_URL = 'https://maps.app.goo.gl/ixX9PyV6bQE9zxvV6';
 function byeView() {
     return ("<div class=\"top\">" + (logo()) + (langSwitch()) + "</div>\n    <section class=\"hero bye\">" + (KAWUNG) + "<div class=\"glow\" aria-hidden=\"true\"></div>\n      <span class=\"eyebrow\" style=\"color:#F3CFDA\">" + (t('byeEy')) + "</span><h1>" + (t('byeT')) + "</h1><p>" + (t('byeP')) + "</p></section>\n    <div class=\"bye-c gl\"><p>" + (t('byeBookP')) + "</p><a class=\"btn2 wa\" href=\"" + (esc(wa(HOTEL_WA, t('byeBookMsg')))) + "\" target=\"_blank\" rel=\"noopener\">" + (IC.wa) + " " + (t('byeBook')) + "</a>\n      <a class=\"sua-num\" style=\"text-align:center;color:var(--muted)\" href=\"https://wa.me/" + (HOTEL_WA) + "\" target=\"_blank\" rel=\"noopener\">WhatsApp <b>+62 822-4193-8880</b></a></div>\n    <div class=\"bye-c gl\"><span class=\"stars\" aria-hidden=\"true\">\u2605\u2605\u2605\u2605\u2605</span><p>" + (t('byeRevP')) + "</p><a class=\"btn2 main\" href=\"" + (REVIEW_URL) + "\" target=\"_blank\" rel=\"noopener\">" + (t('byeRev')) + " <span aria-hidden=\"true\">\u2197</span></a></div>\n    <p class=\"foot\">" + (t('foot')) + "</p>");
@@ -524,7 +527,7 @@ function drawSheet() {
         h = ("<span class=\"bub b7\">" + (IC.chat) + "</span><h2>" + (t('tContact')) + "</h2><p class=\"p\">" + (t('contactP')) + "</p>\n      <a class=\"btn2 wa\" href=\"https://wa.me/" + (esc(G.hotelWa)) + "\" target=\"_blank\" rel=\"noopener\">" + (IC.wa) + " WhatsApp +62 822-4193-8880</a>");
     else if (V.sheet === 'cafe') {
         const link = wa(G.cafeWa, fill(t('cafeMsg'), { g: name1, r: room }));
-        h = ("<h2>" + (t('rs')) + "</h2><p class=\"p\">" + (t('cafeP')) + "</p>\n      <div class=\"sua\">" + (IMG ? ("<img class=\"sua-logo\" src=\"" + (IMG) + "sua-cafe-logo.png\" alt=\"SUA Cafe\" width=\"92\" height=\"49\">") : '<span class="sua-word">SUA</span>') + "\n        <div class=\"sua-t\"><small>WhatsApp</small><em>Order</em></div>\n        <div class=\"sua-disc\"><b>10%</b><div><span>" + (t('discT')) + "</span><small>" + (t('discS')) + "</small></div></div><div class=\"sua-rule\">Order made easy</div>\n        " + (IMG ? ("<a class=\"sua-frame\" href=\"" + (esc(link)) + "\" target=\"_blank\" rel=\"noopener\" aria-label=\"QR WhatsApp SUA Cafe\"><img src=\"" + (IMG) + "sua-qr.png\" alt=\"QR code WhatsApp SUA Cafe\" width=\"120\" height=\"120\"></a>") : '') + "\n        <a class=\"btn2 wa\" href=\"" + (esc(link)) + "\" target=\"_blank\" rel=\"noopener\">" + (IC.wa) + " " + (t('cafeBtn')) + "</a>\n        <a class=\"sua-num\" href=\"" + (esc(link)) + "\" target=\"_blank\" rel=\"noopener\">WhatsApp <b>+62 812-9090-2648</b></a>\n        <div class=\"sua-rule\">" + (t('hours')) + "</div>\n        <div class=\"sua-hrs\"><div><span>Shift 1</span><b>08:00 \u2013 13:00</b></div><div><span>Shift 2</span><b>16:00 \u2013 23:30</b></div></div>\n        <p class=\"sua-end\">Thank you &amp; enjoy!</p></div>\n      <p class=\"small\">" + (t('cafeName')) + "</p>");
+        h = ("<h2>" + (t('rs')) + "</h2><p class=\"p\">" + (t('cafeP')) + "</p>\n      <div class=\"sua\">" + (IMG ? ("<img class=\"sua-logo\" src=\"" + (IMG) + "sua-cafe-logo.png\" alt=\"SUA Cafe\" width=\"92\" height=\"49\">") : '<span class="sua-word">SUA</span>') + "\n        <div class=\"sua-t\"><small>WhatsApp</small><em>Order</em></div>\n        <div class=\"sua-disc\"><b>10%</b><div><span>" + (t('discT')) + "</span><small>" + (t('discS')) + "</small></div></div><div class=\"sua-rule\">Order made easy</div>\n        <a class=\"btn2 sua-menu\" href=\"" + (SUA_MENU) + "\" target=\"_blank\" rel=\"noopener\">" + (IC.book) + " " + (t('suaMenu')) + "</a>\n        <a class=\"btn2 wa\" href=\"" + (esc(link)) + "\" target=\"_blank\" rel=\"noopener\">" + (IC.wa) + " " + (t('cafeBtn')) + "</a>\n        <a class=\"sua-num\" href=\"" + (esc(link)) + "\" target=\"_blank\" rel=\"noopener\">WhatsApp <b>+62 812-9090-2648</b></a>\n        <div class=\"sua-rule\">" + (t('hours')) + "</div>\n        <div class=\"sua-hrs\"><div><span>Shift 1</span><b>08:00 \u2013 13:00</b></div><div><span>Shift 2</span><b>16:00 \u2013 23:30</b></div></div>\n        <p class=\"sua-end\">Thank you &amp; enjoy!</p></div>\n      <p class=\"small\">" + (t('cafeName')) + "</p>");
     }
     else if (V.sheet === 'addbf')
         h = ("<span class=\"bub b4\">" + (IC.cup) + "</span><h2>" + (t('addT')) + "</h2><p class=\"p\">" + (t('addP')) + "</p>\n      <div class=\"kv gl\"><span>" + (t('price')) + "</span><b>" + (esc(fill(t('perPax'), { p: rupiah(G.menu.addonPrice) }))) + "</b><span>" + (t('incl')) + "</span><b>" + (t('inclV')) + "</b></div>\n      <button class=\"btn2 main\" data-a=\"go\" data-v=\"menu\">" + (t('seeMenu')) + " \u2192</button>\n      <a class=\"btn2 wa\" href=\"" + (esc(wa(G.hotelWa, fill(t('addMsg'), { g: name1, r: room })))) + "\" target=\"_blank\" rel=\"noopener\">" + (IC.wa) + " " + (t('chatRec')) + "</a>\n      <button class=\"btn2 line\" data-a=\"sheet\" data-v=\"cafe\">" + (t('orCafe')) + "</button>");
