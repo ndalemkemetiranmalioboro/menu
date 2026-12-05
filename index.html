@@ -362,7 +362,7 @@ const DRINK = /bever|drink|minum/i, NOT_DINNER = /nasi\s*goreng/i;
 const IMG = window.NK_IMG || '';
 let lang = 'id';
 try {
-    lang = localStorage.getItem('nkLang') || ((navigator.language || 'id').toLowerCase().startsWith('id') ? 'id' : 'en');
+    lang = localStorage.getItem('nkLang') || 'id';
 }
 catch (e) { }
 let TOKEN = '', G = null, PH = {}, loadedAt = 0;
