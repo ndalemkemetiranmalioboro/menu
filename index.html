@@ -621,7 +621,7 @@ function begin(morning, kind) {
     V.view = 'order';
 }
 const isDinner = () => O && O.meal === 'Dinner';
-const foods = () => (G.menu.items || []).filter(i => !DRINK.test(i.cat) && !(isDinner() && NOT_DINNER.test(i.name)));
+const foods = () => (G.menu.items || []).filter(i => !DRINK.test(i.cat) && !((isDinner() || O.d.noNasi) && NOT_DINNER.test(i.name)));
 const drinks = () => (G.menu.items || []).filter(i => DRINK.test(i.cat));
 const mealDay = () => isDinner() ? O.date : O.d.morning;
 const slotsNow = () => !isDinner() ? (O.d.bfSlots || G.menu.slots).filter(x => O.d.morning > G.today || mins(x) >= nowMin()) : (O.same ? O.d.sameSlots : O.d.dinnerSlots).filter(x => O.date > G.today || mins(x) - nowMin() >= 30);
