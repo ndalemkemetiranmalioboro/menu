@@ -46,10 +46,8 @@
   .hero p { margin-top: 12px; font-size: 15px; line-height: 1.5; color: #4d4438; }
   .hero div { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
   .two { position: relative; margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .tile { min-height: 164px; border-radius: 28px; padding: 18px 16px; display: flex; flex-direction: column; }
+  .tile { min-height: 138px; border-radius: 28px; padding: 18px 16px; display: flex; flex-direction: column; }
   .ten { font-size: 38px; line-height: 1; font-weight: 500; letter-spacing: -.03em; color: #9a4b24; }
-  .meter { position: relative; height: 8px; border-radius: 4px; background: rgba(28,58,38,.14); }
-  .meter i { position: absolute; top: 0; bottom: 0; border-radius: 4px; background: #1c3a26; }
   .st { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; }
   .st i { width: 8px; height: 8px; border-radius: 50%; background: #1c3a26; box-shadow: 0 0 0 4px rgba(28,58,38,.16); }
   .st.shut i { background: #9a4b24; box-shadow: 0 0 0 4px rgba(154,75,36,.16); }
@@ -146,12 +144,10 @@
   <div class="two">
     <div class="card tile">
       <p class="ten">10%</p>
-      <div class="meter" style="margin-top: 12px" aria-hidden="true"><i style="left: 0; width: 10%; background: #9a4b24"></i></div>
       <p style="margin-top: 10px; font-size: 12.5px; line-height: 1.45" data-t="off"></p>
     </div>
     <div class="card tile" style="justify-content: space-between; gap: 8px">
       <p class="st" id="st"><i aria-hidden="true"></i><span></span></p>
-      <div class="meter" aria-hidden="true"><i style="left: 33.3%; width: 20.9%"></i><i style="left: 66.7%; right: 0"></i></div>
       <p style="font-size: clamp(14px, 4.4vw, 17px); line-height: 1.35; white-space: nowrap; font-weight: 500; letter-spacing: -.01em">08.00–13.00<br>16.00–24.00</p>
       <p style="font-size: 12.5px; color: #5e5446" data-t="last"></p>
     </div>
