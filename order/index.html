@@ -42,6 +42,7 @@
   #home .sp { flex: 1; min-height: 70px; }
   .hero { position: relative; border-radius: 34px; padding: 24px 22px 22px; }
   .hero h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(38px, 12.8vw, 50px); line-height: .98; font-weight: 700; }
+  html[lang=id] .hero h1 { font-size: clamp(34px, 11.5vw, 45px); }
   .hero p { margin-top: 12px; font-size: 15px; line-height: 1.5; color: #4d4438; }
   .hero div { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
   .two { position: relative; margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -53,38 +54,49 @@
   .st i { width: 8px; height: 8px; border-radius: 50%; background: #1c3a26; box-shadow: 0 0 0 4px rgba(28,58,38,.16); }
   .st.shut i { background: #9a4b24; box-shadow: 0 0 0 4px rgba(154,75,36,.16); }
 
+  #home .hd { position: relative; display: flex; align-items: center; justify-content: space-between; }
+  .lang { padding: 2px; border-radius: 16px; display: flex; gap: 2px; }
+  .lang button { width: 46px; height: 44px; border: 1px solid transparent; border-radius: 13px; background: transparent; font-size: 13.5px; font-weight: 600; }
+  .lang button.on { background-color: #1c3a26; border-color: #1c3a26; color: #f3ece1; }
+  .back { flex: none; width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; }
+
   /* 2. the menu book */
   #menu { position: fixed; inset: 0; display: flex; flex-direction: column; gap: 12px; padding: 14px 14px calc(16px + env(safe-area-inset-bottom)); }
   #menu .top { flex: none; border-radius: 28px; padding: 12px 0 12px 14px; overflow: hidden; }
   .row { display: flex; align-items: center; justify-content: space-between; }
   #menu .row { padding-right: 14px; margin-bottom: 10px; }
   .tag { padding: 8px 12px; border-radius: 10px; border: 1px solid rgba(154,75,36,.5); font-size: 12px; line-height: 1; font-weight: 600; color: #9a4b24; }
+  #menu .row { gap: 12px; } #menu .row > a { margin-right: auto; }
   .lg { display: block; width: 58px; height: 30px; }
-  #book { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
-  .frame { border-radius: 26px; padding: 9px; }
+  #book { position: relative; flex: 1; min-height: 0; margin: 0 -8px; display: flex; align-items: center; justify-content: center; }
+  .frame { border-radius: 22px; padding: 5px; }
   .stage { position: relative; perspective: 2200px; touch-action: pan-y pinch-zoom; }
-  .pg { position: absolute; inset: 0; border-radius: 18px; overflow: hidden; background: #f1e9dc; transform-origin: 0 50%; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .pg { position: absolute; inset: 0; border-radius: 17px; overflow: hidden; background: #f1e9dc; transform-origin: 0 50%; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
   .pg.top2 { z-index: 2; } .pg.out { animation: out .7s cubic-bezier(.45,.05,.3,1) forwards; } .pg.in { animation: in .7s cubic-bezier(.45,.05,.3,1) forwards; }
   @keyframes out { from { transform: rotateY(0); } to { transform: rotateY(-180deg); } }
   @keyframes in { from { transform: rotateY(-180deg); } to { transform: rotateY(0); } }
   @media (prefers-reduced-motion: reduce) { .pg.out, .pg.in { animation-duration: .01s; } }
   .load { padding: 20px; text-align: center; font-size: 14px; line-height: 1.6; }
   .load a { color: #1c3a26; font-weight: 700; }
-  .nav { flex: none; display: flex; align-items: center; gap: 16px; }
-  .nav button { flex: none; width: 46px; height: 46px; border-radius: 14px; font-size: 22px; font-weight: 500; }
-  .nav button:disabled { opacity: .35; cursor: default; }
-  .nav div { flex: 1; text-align: center; }
-  .nav span { display: block; font-size: 13px; line-height: 1; font-weight: 600; letter-spacing: .08em; font-variant-numeric: tabular-nums; }
-  input[type=range] { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 28px; margin: 0 0 2px; background: transparent; cursor: pointer; --f: 0%; }
-  input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 4px; background: linear-gradient(90deg, #1c3a26 var(--f), rgba(28,58,38,.16) var(--f)); }
-  input[type=range]::-moz-range-track { height: 6px; border-radius: 4px; background: linear-gradient(90deg, #1c3a26 var(--f), rgba(28,58,38,.16) var(--f)); }
-  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 22px; margin-top: -8px; border-radius: 5px; border: 4px solid #1c3a26; background: #f3ece1; }
-  input[type=range]::-moz-range-thumb { width: 12px; height: 22px; border-radius: 5px; border: 4px solid #1c3a26; background: #f3ece1; }
+  /* for keyboards and screen readers: shown only when focused */
+  .nav { position: absolute; left: 50%; bottom: 84px; z-index: 6; transform: translateX(-50%); display: flex; gap: 8px; align-items: center; }
+  .nav:not(:focus-within) { width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .nav button { width: 46px; height: 46px; border-radius: 14px; font-size: 22px; background: #f3ece1; border: 1px solid rgba(28,58,38,.3); }
+  .nav span { padding: 8px; border-radius: 10px; background: #f3ece1; font-size: 13px; font-weight: 600; white-space: nowrap; }
+  /* the swipe pop-up */
+  #hint { position: absolute; left: 50%; bottom: 22px; z-index: 4; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; padding: 12px 18px 12px 14px; border-radius: 18px; font-size: 14px; line-height: 1.2; font-weight: 600; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .35s; background-color: rgba(241,233,220,.62); }
+  #hint.show { opacity: 1; }
+  #hint svg { flex: none; overflow: visible; }
+  #hint.show .hand { animation: hand 1.7s ease-in-out infinite; }
+  @keyframes hand { 0%, 12% { transform: translateX(8px); } 60%, 78% { transform: translateX(-8px); } 100% { transform: translateX(8px); } }
+  .pg.peek { animation: peek 1.7s ease-in-out 2; }
+  @keyframes peek { 0%, 12% { transform: rotateY(0); } 60%, 70% { transform: rotateY(-24deg); } 100% { transform: rotateY(0); } }
+  @media (prefers-reduced-motion: reduce) { .pg.peek, #hint.show .hand { animation: none; } }
 
   /* 3. tap to order */
   #order { padding: 18px 16px 190px; }
-  #order h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 36px; line-height: 1; font-weight: 700; }
-  #order .head { padding: 0 6px; }
+  #order h1 { flex: 1; font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(26px, 8.6vw, 36px); line-height: 1; font-weight: 700; white-space: nowrap; }
+  #order .head { gap: 12px; padding-right: 6px; }
   .rooms { margin-top: 14px; border-radius: 28px; padding: 15px 16px 16px; scroll-margin-top: 14px; }
   .lab { font-size: 14px; line-height: 18px; font-weight: 600; }
   .rooms .g { margin-top: 10px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
@@ -121,46 +133,46 @@
 
 <main id="home" class="wrap">
   <img class="sketch" src="img/sketch.png" alt="">
-  <img class="logo" src="img/logo.png" alt="SUA Cafe">
+  <div class="hd"><img class="logo" src="img/logo.png" alt="SUA Cafe"><div class="track lang" role="group" aria-label="Language / Bahasa"><button type="button" data-l="en" lang="en" aria-label="English">EN</button><button type="button" data-l="id" lang="id" aria-label="Bahasa Indonesia">ID</button></div></div>
   <div class="sp"></div>
   <div class="card hero">
-    <h1>From SUA<br>to Your Room</h1>
-    <p>Get cozy. Pick what you love, and we’ll bring it to you.</p>
+    <h1 data-t="h1"></h1>
+    <p data-t="sub"></p>
     <div>
-      <a href="#menu" class="cta on"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3.5 4.5v14c3.5 0 6.500.5 8.500 2 2-1.500 5-2 8.500-2v-14C17 4.500 14 5 12 6.500z"/><path d="M12 6.500v14"/></svg>See the Menu</a>
-      <a href="#order" class="cta btn"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4.4A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.6c0 3.6 2.8 6.4 6.4 6.4l.6-1.8-2-1-1 .9c-1-.5-1.7-1.2-2.2-2.2l.9-1-1-2z"/></svg>Order on WhatsApp</a>
+      <a href="#menu" class="cta on"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3.5 4.5v14c3.5 0 6.500.5 8.500 2 2-1.500 5-2 8.500-2v-14C17 4.500 14 5 12 6.500z"/><path d="M12 6.500v14"/></svg><span data-t="see"></span></a>
+      <a href="#order" class="cta btn"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4.4A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.6c0 3.6 2.8 6.4 6.4 6.4l.6-1.8-2-1-1 .9c-1-.5-1.7-1.2-2.2-2.2l.9-1-1-2z"/></svg><span data-t="wa"></span></a>
     </div>
   </div>
   <div class="two">
     <div class="card tile">
       <p class="ten">10%</p>
       <div class="meter" style="margin-top: 12px" aria-hidden="true"><i style="left: 0; width: 10%; background: #9a4b24"></i></div>
-      <p style="margin-top: 10px; font-size: 12.5px; line-height: 1.45">Off our café menu for in-house guests. Just tap your room number.</p>
+      <p style="margin-top: 10px; font-size: 12.5px; line-height: 1.45" data-t="off"></p>
     </div>
     <div class="card tile" style="justify-content: space-between; gap: 8px">
       <p class="st" id="st"><i aria-hidden="true"></i><span></span></p>
       <div class="meter" aria-hidden="true"><i style="left: 33.3%; width: 20.9%"></i><i style="left: 66.7%; right: 0"></i></div>
       <p style="font-size: clamp(14px, 4.4vw, 17px); line-height: 1.35; white-space: nowrap; font-weight: 500; letter-spacing: -.01em">08.00–13.00<br>16.00–24.00</p>
-      <p style="font-size: 12.5px; color: #5e5446">Last order 23.00</p>
+      <p style="font-size: 12.5px; color: #5e5446" data-t="last"></p>
     </div>
   </div>
 </main>
 
 <main id="menu" class="wrap" hidden>
   <div class="card top">
-    <div class="row"><a href="#" aria-label="SUA Cafe, back to the start"><img class="lg" src="img/logo.png" alt=""></a><b class="tag">In-House −10%</b></div>
-    <nav class="tabs" id="bt" aria-label="Menu pages"></nav>
+    <div class="row"><button type="button" class="back btn" data-back data-ta="back"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4"/><path d="M10.5 5.500L4 12l6.500 6.500"/></svg></button><a href="#" data-ta="start"><img class="lg" src="img/logo.png" alt=""></a><b class="tag" data-t="tag"></b></div>
+    <nav class="tabs" id="bt" data-ta="pages"></nav>
   </div>
-  <div id="book"><p class="load" id="ld" role="status">Opening the menu…</p><div class="card frame" id="fr" hidden><div class="stage" id="sg"></div></div></div>
-  <div class="nav"><button class="btn" id="pv" aria-label="Previous page">‹</button><div><input type="range" id="rg" min="1" max="15" value="1" aria-label="Menu page"><span id="no" aria-live="polite"></span></div><button class="btn" id="nx" aria-label="Next page">›</button></div>
-  <a href="#order" class="cta on" style="flex: none" id="bo"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4.4A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.6c0 3.6 2.8 6.4 6.4 6.4l.6-1.8-2-1-1 .9c-1-.5-1.7-1.2-2.2-2.2l.9-1-1-2z"/></svg>Order on WhatsApp</a>
+  <div id="book"><p class="load" id="ld" role="status"></p><div class="card frame" id="fr" hidden><div class="stage" id="sg"></div></div><div id="hint" class="glassbar" aria-hidden="true"><svg width="34" height="26" viewBox="0 0 34 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H2M4.500 1.500L2 4l2.500 2.500" opacity=".55"/><g class="hand"><path d="M15 15V5.500a2 2 0 0 1 4 0V12l5.300 1a2.600 2.600 0 0 1 2.100 2.900l-.8 5.100a3.400 3.400 0 0 1-3.400 2.900h-3.900a3.400 3.400 0 0 1-2.600-1.200l-4.300-5.100a1.800 1.800 0 0 1 2.600-2.500z"/></g></svg><span data-t="swipe"></span></div></div>
+  <div class="nav"><button type="button" id="pv" data-ta="prev">‹</button><span id="no" aria-live="polite"></span><button type="button" id="nx" data-ta="next">›</button></div>
+  <a href="#order" class="cta on" style="flex: none" id="bo"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4.4A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.6c0 3.6 2.8 6.4 6.4 6.4l.6-1.8-2-1-1 .9c-1-.5-1.7-1.2-2.2-2.2l.9-1-1-2z"/></svg><span data-t="wa"></span></a>
 </main>
 
 <main id="order" class="wrap" hidden>
-  <div class="row head"><h1>Your Order</h1><a href="#" aria-label="SUA Cafe, back to the start"><img class="lg" src="img/logo.png" alt=""></a></div>
-  <div class="card rooms" id="rm"><p class="lab" id="rl">Tap your room number</p><div class="g" role="group" aria-labelledby="rl" id="rs"></div></div>
-  <div class="addh"><p class="lab">Tap + to add</p><a href="#menu">See the Menu</a></div>
-  <div class="tabs" id="cats" role="group" aria-label="Categories"></div>
+  <div class="row head"><button type="button" class="back btn" data-back data-ta="back"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4"/><path d="M10.5 5.500L4 12l6.500 6.500"/></svg></button><h1 data-t="your"></h1><a href="#" data-ta="start"><img class="lg" src="img/logo.png" alt=""></a></div>
+  <div class="card rooms" id="rm"><p class="lab" id="rl" data-t="room"></p><div class="g" role="group" aria-labelledby="rl" id="rs"></div></div>
+  <div class="addh"><p class="lab" data-t="add"></p><a href="#menu" data-t="see"></a></div>
+  <div class="tabs" id="cats" role="group" data-ta="cats"></div>
   <div class="card list" id="ls"></div>
   <div class="bar"><div class="glassbar"><p class="sum" id="sm" aria-live="polite"></p><a class="cta on" id="go" target="_blank" rel="noopener" href="#order"></a></div></div>
 </main>
@@ -168,7 +180,26 @@
 <script>
 (function () {
   var WA = '6281290902648', ROOMS = [1,2,3,4,5,7,8,9,10,11], MENU = [{"c":"Room Service","g":"Room Service","page":1,"noDisc":true,"note":"Every plate comes with iced or hot tea.","items":[{"n":"Katsu Rice","p":35,"o":[["Sauce","Curry","Black pepper"],["Tea","Iced tea","Hot tea"]]},{"n":"Classic Beef Rice","p":36,"o":[["Tea","Iced tea","Hot tea"]]},{"n":"Chicken Schnitzel","p":40,"o":[["Tea","Iced tea","Hot tea"]]},{"n":"Mie Spesial","p":30,"o":[["Style","Goreng (fried)","Rebus (soup)"],["Tea","Iced tea","Hot tea"]]},{"n":"Chicken Rice Plate","p":35,"o":[["Chicken","Grilled","Fried"],["Tea","Iced tea","Hot tea"]]},{"n":"Chicken Tomato Spaghetti","p":35,"o":[["Sauce",["Original",35],["Creamy",38]],["Tea","Iced tea","Hot tea"]]},{"n":"Glass Noodle Tom Yum","p":40,"o":[["Tea","Iced tea","Hot tea"]],"x":[["Rice",5]]}]},{"c":"Coffee","g":"Drinks","page":2,"items":[{"n":"Lor","p":27},{"n":"Kidul","p":27},{"n":"Cappuccino","p":25,"o":[["Temperature","Iced","Hot"]]},{"n":"Latte","p":25,"o":[["Temperature","Iced","Hot"]]},{"n":"Flat White","p":25},{"n":"Affogato","p":25},{"n":"Americano","p":25,"o":[["Temperature","Iced","Hot"]]},{"n":"Magic","p":27},{"n":"Salted Caramel","p":27},{"n":"Butterscotch","p":27},{"n":"Caramel Latte","p":27},{"n":"Vanilla Latte","p":27},{"n":"Mochaccino","p":27}]},{"c":"Mocktail","g":"Drinks","page":3,"items":[{"n":"Merah Delima","p":25},{"n":"Dua Persik","p":25},{"n":"Sembrani","p":25},{"n":"Tropiss","p":25}]},{"c":"Non Coffee","g":"Drinks","page":4,"items":[{"n":"Sour Berry Tea","p":23},{"n":"Lychee Tea","p":23},{"n":"Sembrani Tea","p":23},{"n":"Earl Grey Tea","p":23,"o":[["Temperature","Iced","Hot"]]},{"n":"Honey Tea","p":23},{"n":"Peach Tea","p":23},{"n":"Chocolate","p":25,"x":[["Ice cream",5]]},{"n":"Thai Tea","p":25,"x":[["Ice cream",5]]},{"n":"Matcha","p":27,"x":[["Ice cream",5]]}]},{"c":"Milk Tea","g":"Drinks","page":5,"items":[{"n":"Original","s":"Original Milk Tea","p":23},{"n":"Matcha","s":"Matcha Milk Tea","p":29},{"n":"Coffee","s":"Coffee Milk Tea","p":27}]},{"c":"Burgers","g":"Food","page":8,"items":[{"n":"Classic","s":"Classic Burger","p":28,"o":[["Cheese",["Single cheese",28],["Double cheese",32]]]},{"n":"Double Patty","s":"Double Patty Burger","p":35,"o":[["Cheese",["Single cheese",35],["Double cheese",38]]]},{"n":"Cheesy Egg","s":"Cheesy Egg Burger","p":32,"o":[["Cheese",["Single cheese",32],["Double cheese",35]]]},{"n":"Red Hot Chilli Nashville","p":26},{"n":"Yellow Mellow","p":26},{"n":"Truffelo","p":28}]},{"c":"Sweet & Savory","g":"Food","page":10,"items":[{"n":"Mix Platters","p":25},{"n":"French Fries","p":23},{"n":"Creamy Mayo Risoles","p":23},{"n":"Banana Fritters","p":25},{"n":"YK Cheesecake","p":25,"o":[["Jam","Strawberry","Blueberry"]]},{"n":"French Toast","p":30,"o":[["Jam","Strawberry","Blueberry"]]}]},{"c":"Smoothies","g":"Drinks","page":11,"items":[{"n":"Strawberry Twist","p":27},{"n":"Antioxidant Berry","p":27},{"n":"Golden Banana","p":27}]},{"c":"Healthy Drinks","g":"Drinks","page":12,"items":[{"n":"Green Detox","p":25},{"n":"Tropical Glow","p":25},{"n":"Pineapple Breeze","p":25},{"n":"Choco Banana Boost","p":25},{"n":"Avocado Velvet","p":25},{"n":"Watermelon Juice","p":25}]},{"c":"Healthy Bowls","g":"Food","page":13,"items":[{"n":"Smoothies Bowl","p":30},{"n":"Green Salad","p":30},{"n":"Tropical Fruit","p":23}]},{"c":"Breakfast Club","g":"Food","page":14,"note":"Main only, or the package with a drink and a fiber side.","items":[{"n":"American Breakfast","s":"American Breakfast","p":30,"set":65,"o":[["Order",["Main only",30],["Package",65]]],"pk":[["Drink","Americano","Cappuccino","Latte","Earl Grey Tea"],["Temperature","Iced","Hot"],["Fiber","Fresh Salad","Tropical Fruit","Banana Granola Yogurt"]]},{"n":"Mushroom Egg Toast","s":"Mushroom Egg Toast","p":30,"set":65,"o":[["Order",["Main only",30],["Package",65]]],"pk":[["Drink","Americano","Cappuccino","Latte","Earl Grey Tea"],["Temperature","Iced","Hot"],["Fiber","Fresh Salad","Tropical Fruit","Banana Granola Yogurt"]]},{"n":"Morning Scramble","s":"Morning Scramble","p":30,"set":65,"o":[["Order",["Main only",30],["Package",65]]],"pk":[["Drink","Americano","Cappuccino","Latte","Earl Grey Tea"],["Temperature","Iced","Hot"],["Fiber","Fresh Salad","Tropical Fruit","Banana Granola Yogurt"]]},{"n":"Tortilla Tuna","s":"Tortilla Tuna","p":30,"set":65,"o":[["Order",["Main only",30],["Package",65]]],"pk":[["Drink","Americano","Cappuccino","Latte","Earl Grey Tea"],["Temperature","Iced","Hot"],["Fiber","Fresh Salad","Tropical Fruit","Banana Granola Yogurt"]]},{"n":"French Toast","s":"French Toast (Breakfast Club)","p":30,"set":65,"o":[["Jam","Strawberry","Blueberry"],["Order",["Main only",30],["Package",65]]],"pk":[["Drink","Americano","Cappuccino","Latte","Earl Grey Tea"],["Temperature","Iced","Hot"],["Fiber","Fresh Salad","Tropical Fruit","Banana Granola Yogurt"]]}]}];
-  var HELLO = "Hello SUA Cafe! I'm a guest at Ndalem Kemetiran Malioboro and I'd like to order.";
+  /* ---------- texts: English first, Indonesian when the guest taps ID ---------- */
+  var T = {
+    en: { h1: 'From SUA<br>to Your Room', sub: 'Get cozy. Pick what you love, and we’ll bring it to you.', see: 'See the Menu', wa: 'Order on WhatsApp', off: 'Off our café menu for in-house guests. Just tap your room number.', last: 'Last order 23.00',
+      tag: 'In-House −10%', your: 'Your Order', room: 'Tap your room number', add: 'Tap + to add', start: 'SUA Cafe, back to the start', back: 'Back', pages: 'Menu pages', prev: 'Previous page', next: 'Next page', swipe: 'Swipe for the next page', cats: 'Categories',
+      open: 'Open now', was: 'Last order was 23.00', at: 'Opens at ', btn: 'Orders Open at ', send: 'Send on WhatsApp', r: 'Room ', noroom: 'No room yet', item: ' item', items: ' items', w1: 'Tap your room number first', w2: 'Tap + to add something first',
+      load: 'Opening the menu…', fail: 'The menu did not open. <a href="../sua/">Open it here</a>', plus: 'Add ', added: ' Added', a1: 'Add one ', d1: 'Remove one ', wth: 'with ',
+      hello: "Hello SUA Cafe! I'm a guest at Ndalem Kemetiran Malioboro and I'd like to order.", mr: 'Room: ', Drinks: 'Drinks', Food: 'Food' },
+    id: { h1: 'Dari SUA<br>ke Kamar Anda', sub: 'Santai saja. Pilih yang Anda suka, nanti kami antar.', see: 'Lihat Menu', wa: 'Pesan via WhatsApp', off: 'Diskon menu kafe untuk tamu yang menginap. Cukup pilih nomor kamar.', last: 'Last order 23.00',
+      tag: 'Tamu NK −10%', your: 'Pesanan Anda', room: 'Pilih nomor kamar', add: 'Ketuk + untuk memesan', start: 'SUA Cafe, kembali ke awal', back: 'Kembali', pages: 'Halaman menu', prev: 'Halaman sebelumnya', next: 'Halaman berikutnya', swipe: 'Geser untuk halaman berikutnya', cats: 'Kategori',
+      open: 'Buka sekarang', was: 'Last order tadi 23.00', at: 'Buka pukul ', btn: 'Pesan Mulai Pukul ', send: 'Kirim via WhatsApp', r: 'Kamar ', noroom: 'Kamar belum dipilih', item: ' item', items: ' item', w1: 'Pilih nomor kamar dulu', w2: 'Ketuk + untuk memilih menu dulu',
+      load: 'Membuka menu…', fail: 'Menu tidak terbuka. <a href="../sua/">Buka di sini</a>', plus: 'Tambah ', added: ' Ditambahkan', a1: 'Tambah satu ', d1: 'Kurangi satu ', wth: 'tambah ',
+      hello: 'Halo SUA Cafe! Saya tamu Ndalem Kemetiran Malioboro, ingin order nih!', mr: 'Kamar: ', Drinks: 'Minuman', Food: 'Makanan' }
+  };
+  var ID = { 'Curry': 'Kari', 'Black pepper': 'Lada hitam', 'Iced tea': 'Es teh', 'Hot tea': 'Teh panas', 'Goreng (fried)': 'Goreng', 'Rebus (soup)': 'Rebus', 'Grilled': 'Bakar', 'Fried': 'Goreng', 'Iced': 'Dingin', 'Hot': 'Panas',
+    'Single cheese': 'Keju single', 'Double cheese': 'Keju double', 'Strawberry': 'Stroberi', 'Main only': 'Menu utama saja', 'Package': 'Paket', 'Rice': 'Nasi', 'Ice cream': 'Es krim',
+    'Sauce': 'Saus', 'Tea': 'Teh', 'Temperature': 'Suhu', 'Style': 'Cara masak', 'Chicken': 'Ayam', 'Cheese': 'Keju', 'Jam': 'Selai', 'Order': 'Pilihan', 'Drink': 'Minuman', 'Fiber': 'Buah / salad',
+    'Every plate comes with iced or hot tea.': 'Setiap porsi sudah dengan es teh atau teh panas.', 'Main only, or the package with a drink and a fiber side.': 'Menu utama saja, atau paket dengan minuman dan buah atau salad.' };
+  var L = 'en'; try { if (sessionStorage.getItem('sua_lang') === 'id') L = 'id'; } catch (e) {}
+  function t_(k) { return T[L][k]; }
+  function tr(s) { return L === 'id' && ID[s] || s; }
   var ICON = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4.4A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.6c0 3.6 2.8 6.4 6.4 6.4l.6-1.8-2-1-1 .9c-1-.5-1.7-1.2-2.2-2.2l.9-1-1-2z"/></svg>';
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
@@ -177,9 +208,9 @@
   /* ---------- opening hours, always Jakarta time (UTC+7), whatever the phone's clock zone ---------- */
   function hours() {
     var m = (Math.floor(Date.now() / 60000) + 420) % 1440;
-    if ((m >= 480 && m < 780) || (m >= 960 && m < 1380)) return { open: true, label: 'Open now' };
-    if (m >= 1380) return { open: false, label: 'Last order was 23.00', btn: 'Orders Open at 08.00' };
-    return m < 480 ? { open: false, label: 'Opens at 08.00', btn: 'Orders Open at 08.00' } : { open: false, label: 'Opens at 16.00', btn: 'Orders Open at 16.00' };
+    if ((m >= 480 && m < 780) || (m >= 960 && m < 1380)) return { open: true, label: t_('open') };
+    if (m >= 1380) return { open: false, label: t_('was'), btn: t_('btn') + '08.00' };
+    return m < 480 ? { open: false, label: t_('at') + '08.00', btn: t_('btn') + '08.00' } : { open: false, label: t_('at') + '16.00', btn: t_('btn') + '16.00' };
   }
 
   /* ---------- the order ---------- */
@@ -194,9 +225,9 @@
     (it.x || []).forEach(function (x, i) { if (u.x[i]) p += x[1]; }); return p;
   }
   function words(it, u) {
-    var w = []; (it.o || []).forEach(function (g, i) { var c = nm(g[1 + u.o[i]]); if (c !== 'Main only') w.push(c.toLowerCase()); });
-    if (isPack(it, u)) it.pk.forEach(function (g, i) { w.push(nm(g[1 + u.k[i]]).toLowerCase()); });
-    (it.x || []).forEach(function (x, i) { if (u.x[i]) w.push('with ' + x[0].toLowerCase()); });
+    var w = []; (it.o || []).forEach(function (g, i) { var c = nm(g[1 + u.o[i]]); if (c !== 'Main only') w.push(tr(c).toLowerCase()); });
+    if (isPack(it, u)) it.pk.forEach(function (g, i) { w.push(tr(nm(g[1 + u.k[i]])).toLowerCase()); });
+    (it.x || []).forEach(function (x, i) { if (u.x[i]) w.push(t_('wth') + tr(x[0]).toLowerCase()); });
     return (it.s || it.n) + (w.length ? ', ' + w.join(', ') : '');
   }
   function each(fn) { MENU.forEach(function (c, ci) { c.items.forEach(function (it, ii) { (S.cart[ci + '.' + ii] || []).forEach(function (u) { fn(c, it, u); }); }); }); }
@@ -208,9 +239,9 @@
     each(function (c, it, u) { var p = price(it, u) * 1000; t.n++; t.full += p; t.pay += c.noDisc ? p : p * 0.9; }); t.pay = Math.round(t.pay); return t;
   }
   function message() {
-    var g = {}, out = [HELLO, '', 'Room: ' + S.room];
+    var g = {}, out = [t_('hello'), '', t_('mr') + S.room];
     each(function (c, it, u) { var w = words(it, u), a = g[c.g] = g[c.g] || [], f = a.filter(function (x) { return x.w === w; })[0]; if (f) f.n++; else a.push({ w: w, n: 1 }); });
-    ['Room Service', 'Drinks', 'Food'].forEach(function (k) { if (g[k]) out.push('', k), g[k].forEach(function (x) { out.push(x.n + 'x ' + x.w); }); });
+    ['Room Service', 'Drinks', 'Food'].forEach(function (k) { if (g[k]) out.push('', t_(k) || k), g[k].forEach(function (x) { out.push(x.n + 'x ' + x.w); }); });
     out.push('', 'Total: ' + rp(total().pay)); return out.join('\n');
   }
 
@@ -219,20 +250,20 @@
   function shown(it) { var v = null; (it.o || []).forEach(function (g) { if (typeof g[1] !== 'string') v = g.slice(1).map(function (c) { return c[1] + 'K'; }).join(' / '); }); return v || it.p + 'K'; }
   function sw(g, sel, key) {
     var n = g.length - 1;
-    return '<div class="track sw' + (n % 2 ? ' n3' : '') + '" role="group" aria-label="' + esc(g[0]) + '">' + g.slice(1).map(function (c, i) {
-      return '<button type="button" data-o="' + key + '.' + i + '" aria-pressed="' + (i === sel) + '"' + (i === sel ? ' class="on"' : '') + '>' + esc(nm(c)) + '</button>'; }).join('') + '</div>';
+    return '<div class="track sw' + (n % 2 ? ' n3' : '') + '" role="group" aria-label="' + esc(tr(g[0])) + '">' + g.slice(1).map(function (c, i) {
+      return '<button type="button" data-o="' + key + '.' + i + '" aria-pressed="' + (i === sel) + '"' + (i === sel ? ' class="on"' : '') + '>' + esc(tr(nm(c))) + '</button>'; }).join('') + '</div>';
   }
   function list() {
     var c = MENU[S.cat];
-    $('ls').innerHTML = (c.note ? '<p class="note">' + esc(c.note) + '</p>' : '') + c.items.map(function (it, ii) {
+    $('ls').innerHTML = (c.note ? '<p class="note">' + esc(tr(c.note)) + '</p>' : '') + c.items.map(function (it, ii) {
       var k = S.cat + '.' + ii, us = S.cart[k] || [], q = us.length, has = it.o || it.x;
       var h = '<div class="it"><div class="ln"><p>' + esc(it.n) + '<span>' + shown(it) + '</span></p>' + (q
-        ? '<div class="track step"><button type="button" class="sq btn" data-d="' + k + '" aria-label="Remove one ' + esc(it.n) + '">−</button><b>' + q + '</b><button type="button" class="sq on" data-a="' + k + '" aria-label="Add one ' + esc(it.n) + '">+</button></div>'
-        : '<button type="button" class="sq btn" data-a="' + k + '" aria-label="Add one ' + esc(it.n) + '">+</button>') + '</div>';
+        ? '<div class="track step"><button type="button" class="sq btn" data-d="' + k + '" aria-label="' + t_('d1') + esc(it.n) + '">−</button><b>' + q + '</b><button type="button" class="sq on" data-a="' + k + '" aria-label="' + t_('a1') + esc(it.n) + '">+</button></div>'
+        : '<button type="button" class="sq btn" data-a="' + k + '" aria-label="' + t_('a1') + esc(it.n) + '">+</button>') + '</div>';
       if (q && has) h += '<div class="opts">' + us.map(function (u, n) {
         return (q > 1 ? '<p class="por">No. ' + (n + 1) + '</p>' : '') + (it.o || []).map(function (g, i) { return sw(g, u.o[i], k + '.' + n + '.o.' + i); }).join('')
           + (isPack(it, u) ? it.pk.map(function (g, i) { return sw(g, u.k[i], k + '.' + n + '.k.' + i); }).join('') : '')
-          + (it.x || []).map(function (x, i) { return '<button type="button" class="ex ' + (u.x[i] ? 'on' : 'btn') + '" aria-pressed="' + !!u.x[i] + '" data-x="' + k + '.' + n + '.' + i + '">' + (u.x[i] ? esc(x[0]) + ' Added' : 'Add ' + esc(x[0])) + ' +' + x[1] + 'K</button>'; }).join('');
+          + (it.x || []).map(function (x, i) { return '<button type="button" class="ex ' + (u.x[i] ? 'on' : 'btn') + '" aria-pressed="' + !!u.x[i] + '" data-x="' + k + '.' + n + '.' + i + '">' + (u.x[i] ? esc(tr(x[0])) + t_('added') : t_('plus') + esc(tr(x[0]))) + ' +' + x[1] + 'K</button>'; }).join('');
       }).join('') + '</div>';
       return h + '</div>';
     }).join('');
@@ -241,9 +272,9 @@
     var t = total(), h = hours(), s = $('sm'), g = $('go');
     if (t.n && S.room) warn = ''; else if (warn === 'room' && S.room) warn = ''; else if (warn === 'item' && t.n) warn = '';
     s.className = 'sum' + (warn ? ' warn' : '');
-    s.innerHTML = '<span>' + (warn === 'room' ? 'Tap your room number first' : warn === 'item' ? 'Tap + to add something first' : (S.room ? 'Room ' + S.room : 'No room yet') + ', ' + t.n + (t.n === 1 ? ' item' : ' items')) + '</span>'
+    s.innerHTML = '<span>' + (warn === 'room' ? t_('w1') : warn === 'item' ? t_('w2') : (S.room ? t_('r') + S.room : t_('noroom')) + ', ' + t.n + (t.n === 1 ? t_('item') : t_('items'))) + '</span>'
       + (t.n ? '<span class="amt">' + (t.pay < t.full ? '<s>' + rp(t.full) + '</s> ' : '') + '<b>' + rp(t.pay) + '</b></span>' : '');
-    g.className = 'cta ' + (h.open ? 'on' : 'shut'); g.innerHTML = h.open ? ICON + 'Send on WhatsApp' : h.btn; g.setAttribute('aria-disabled', String(!h.open));
+    g.className = 'cta ' + (h.open ? 'on' : 'shut'); g.innerHTML = h.open ? ICON + t_('send') : h.btn; g.setAttribute('aria-disabled', String(!h.open));
     g.href = h.open && t.n && S.room ? 'https://wa.me/' + WA + '?text=' + encodeURIComponent(message()) : '#order';
     $('st').className = 'st' + (h.open ? '' : ' shut'); $('st').lastElementChild.textContent = h.label;
   }
@@ -270,23 +301,32 @@
   var W = 665, H = 945, P = [], cur = 0, busy = false, loading = false;
   function fit() {
     if (!P.length || $('menu').hidden) return;
-    var b = $('book'), k = Math.max(.2, Math.min((b.clientWidth - 20) / W, (b.clientHeight - 20) / H)), s = $('sg');
+    var b = $('book'), k = Math.max(.2, Math.min((b.clientWidth - 12) / W, (b.clientHeight - 12) / H)), s = $('sg');
     s.style.width = Math.floor(W * k) + 'px'; s.style.height = Math.floor(H * k) + 'px';
     P.forEach(function (p) { p.bk.style.transform = 'scale(' + (k * W / p.w) + ')'; });
   }
   function ui() {
     var N = P.length; $('no').textContent = (cur + 1) + ' / ' + N; $('pv').disabled = !cur; $('nx').disabled = cur === N - 1;
-    var r = $('rg'); r.max = N; r.value = cur + 1; r.style.setProperty('--f', (cur / (N - 1) * 100) + '%');
     [].forEach.call($('bt').children, function (c, i) { c.className = 'tab ' + (i === cur ? 'on' : 'btn'); c.setAttribute('aria-pressed', i === cur); });
     var c = $('bt').children[cur]; $('bt').scrollTo({ left: c.offsetLeft - $('bt').offsetLeft, behavior: 'smooth' });
   }
   function go(n) {
-    if (busy || n === cur || n < 0 || n >= P.length) { if (P.length) $('rg').value = cur + 1; return; }
-    var a = P[cur].el, b = P[n].el, f = n > cur; busy = true; b.hidden = false; (f ? a : b).className = 'pg top2 ' + (f ? 'out' : 'in'); cur = n; ui();
-    setTimeout(function () { a.hidden = true; a.className = b.className = 'pg'; busy = false; }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 30 : 720);
+    if (busy || n === cur || n < 0 || n >= P.length) return;
+    var a = P[cur].el, b = P[n].el, f = n > cur; busy = true; turned = true; calm(); b.hidden = false; (f ? a : b).className = 'pg top2 ' + (f ? 'out' : 'in'); cur = n; ui();
+    setTimeout(function () { P.forEach(function (p, i) { p.el.hidden = i !== cur; p.el.className = 'pg'; }); busy = false; }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 30 : 720);
+  }
+  /* the pop-up comes each time the menu opens, until the guest has turned a page once */
+  var turned = false, ht = [];
+  function calm() { ht.forEach(clearTimeout); ht = []; $('hint').classList.remove('show'); }
+  function hint() {
+    calm(); if (turned || !P.length || cur >= P.length - 1) return;
+    ht.push(setTimeout(function () {
+      var a = P[cur].el, b = P[cur + 1].el; $('hint').classList.add('show'); b.hidden = false; a.className = 'pg top2 peek';
+      ht.push(setTimeout(function () { a.className = 'pg'; b.hidden = true; }, 3450), setTimeout(calm, 6000));
+    }, 700));
   }
   function load() {
-    if (P.length || loading) return fit(); loading = true; $('ld').textContent = 'Opening the menu…';
+    if (P.length) { P.forEach(function (p, i) { if (!busy) { p.el.hidden = i !== cur; p.el.className = 'pg'; } }); fit(); hint(); return; } if (loading) return; loading = true; $('ld').textContent = t_('load');
     fetch('../sua/index.html').then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) {
       var d = new DOMParser().parseFromString(t, 'text/html'), secs = d.querySelectorAll('section.pg'), chips = ''; if (!secs.length) throw 0;
       [].forEach.call(d.querySelectorAll('link[rel=stylesheet]'), function (l) { var n = document.createElement('link'); n.rel = 'stylesheet'; n.href = l.getAttribute('href'); document.head.appendChild(n); });
@@ -298,28 +338,41 @@
         el.attachShadow({ mode: 'open' }).appendChild(bk); $('sg').appendChild(el); P.push({ el: el, bk: bk, w: w });
         chips += '<button type="button" data-p="' + i + '">' + esc(name) + '</button>';
       });
-      $('bt').innerHTML = chips; $('ld').hidden = true; $('fr').hidden = false; ui(); fit();
-    }).catch(function () { loading = false; $('ld').innerHTML = 'The menu did not open. <a href="../sua/">Open it here</a>'; });
+      $('bt').innerHTML = chips; $('ld').hidden = true; $('fr').hidden = false; ui(); fit(); if (!$('menu').hidden) hint();
+    }).catch(function () { loading = false; $('ld').innerHTML = t_('fail'); });
   }
   $('bt').onclick = function (e) { var b = e.target.closest('button'); if (b) go(+b.dataset.p); };
   $('pv').onclick = function () { go(cur - 1); }; $('nx').onclick = function () { go(cur + 1); };
-  $('rg').onchange = function () { go(+this.value - 1); };
-  $('rg').oninput = function () { if (P.length) { $('no').textContent = this.value + ' / ' + P.length; this.style.setProperty('--f', ((this.value - 1) / (P.length - 1) * 100) + '%'); } };
   $('bo').onclick = function () { var c = 0; if (cur === 6 || cur === 7) c = 0; else MENU.forEach(function (m, i) { if (m.page <= cur) c = i; }); pick(c); };
   var sx = 0, sy = 0, many = false, sg = $('sg');
   sg.addEventListener('click', function (e) { var r = sg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width; if (x > .6) go(cur + 1); else if (x < .4) go(cur - 1); });
   sg.addEventListener('touchstart', function (e) { many = e.touches.length > 1; sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
   sg.addEventListener('touchend', function (e) { if (many) return; var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) { e.preventDefault(); go(cur + (dx < 0 ? 1 : -1)); } });
   window.addEventListener('resize', fit);
+  document.addEventListener('keydown', function (e) { if ($('menu').hidden) return; if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
 
-  /* ---------- one page, three screens; the phone's back button works ---------- */
+  /* ---------- language ---------- */
+  function lang() {
+    document.documentElement.lang = L;
+    [].forEach.call(document.querySelectorAll('[data-t]'), function (e) { e.innerHTML = t_(e.dataset.t); });
+    [].forEach.call(document.querySelectorAll('[data-ta]'), function (e) { e.setAttribute('aria-label', t_(e.dataset.ta)); });
+    [].forEach.call(document.querySelectorAll('[data-l]'), function (b) { var on = b.dataset.l === L; b.className = on ? 'on' : ''; b.setAttribute('aria-pressed', on); });
+    list(); bar();
+  }
+  [].forEach.call(document.querySelectorAll('[data-l]'), function (b) { b.onclick = function () { L = b.dataset.l; try { sessionStorage.setItem('sua_lang', L); } catch (e) {} lang(); }; });
+
+  /* ---------- one page, three screens; the back button here and the phone's own both go to the screen before ---------- */
+  function st(d) { try { history.replaceState({ d: d }, ''); } catch (e) {} depth = d; }   /* how many screens of this page are behind */
+  var depth = 0; st(history.state && history.state.d || 0);
+  window.addEventListener('hashchange', function () { if (history.state && history.state.d >= 0) depth = history.state.d; else st(depth + 1); });
+  [].forEach.call(document.querySelectorAll('[data-back]'), function (b) { b.onclick = function () { if (depth > 0) history.back(); else location.replace('#'); }; });
   function show() {
     var v = location.hash === '#menu' ? 'menu' : location.hash === '#order' ? 'order' : 'home';
     ['home', 'menu', 'order'].forEach(function (k) { $(k).hidden = k !== v; });
     window.scrollTo(0, 0); if (v === 'menu') load(); if (v === 'order') pick(S.cat); bar();
   }
   window.addEventListener('hashchange', show); document.addEventListener('visibilitychange', bar); setInterval(bar, 30000);
-  rooms(); cats(); list(); show();
+  rooms(); cats(); lang(); show();
 })();
 </script>
 </body>
