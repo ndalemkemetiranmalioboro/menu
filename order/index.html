@@ -212,7 +212,10 @@
     'Single cheese': 'Keju single', 'Double cheese': 'Keju double', 'Strawberry': 'Stroberi', 'Main only': 'Menu utama saja', 'Package': 'Paket', 'Rice': 'Nasi', 'Ice cream': 'Es krim',
     'Sauce': 'Saus', 'Tea': 'Teh', 'Temperature': 'Suhu', 'Style': 'Cara masak', 'Chicken': 'Ayam', 'Cheese': 'Keju', 'Jam': 'Selai', 'Order': 'Pilihan', 'Drink': 'Minuman', 'Fiber': 'Buah / salad',
     'Every plate comes with iced or hot tea.': 'Setiap porsi sudah dengan es teh atau teh panas.', 'Main only, or the package with a drink and a fiber side.': 'Menu utama saja, atau paket dengan minuman dan buah atau salad.' };
-  var L = 'en'; try { if (sessionStorage.getItem('sua_lang') === 'id') L = 'id'; } catch (e) {}
+  /* v45: from the guest link: ?room=7&lang=id. Used once per link, so a room or language the guest changes later stays. */
+  var FROM = { room: +((/[?&]room=(\d{1,2})(?=&|$)/.exec(location.search) || [])[1] || 0), lang: (/[?&]lang=(id|en)(?=&|$)/.exec(location.search) || [])[1] || '' }, fresh = !!(FROM.room || FROM.lang);
+  try { if (fresh && sessionStorage.getItem('sua_from') === location.search) fresh = false; else if (fresh) sessionStorage.setItem('sua_from', location.search); } catch (e) {}
+  var L = 'en'; try { if (fresh && FROM.lang) sessionStorage.setItem('sua_lang', FROM.lang); if (sessionStorage.getItem('sua_lang') === 'id') L = 'id'; } catch (e) { L = FROM.lang || 'en'; }
   function t_(k) { return T[L][k]; }
   function tr(s) { return L === 'id' && ID[s] || s; }
   var ICON = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4.4A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.6c0 3.6 2.8 6.4 6.4 6.4l.6-1.8-2-1-1 .9c-1-.5-1.7-1.2-2.2-2.2l.9-1-1-2z"/></svg>';
@@ -231,6 +234,7 @@
   /* ---------- the order ---------- */
   var S = { room: 0, cat: 0, cart: {} }, warn = '';
   try { var o = JSON.parse(sessionStorage.getItem('sua_order')); if (o && o.cart && o.v === 1) { S.room = ROOMS.indexOf(o.room) < 0 ? 0 : o.room; S.cart = o.cart; } } catch (e) {}
+  if (fresh && ROOMS.indexOf(FROM.room) >= 0) S.room = FROM.room;
   function save() { try { sessionStorage.setItem('sua_order', JSON.stringify({ v: 1, room: S.room, cart: S.cart })); } catch (e) {} }
   function nm(c) { return typeof c === 'string' ? c : c[0]; }
   function isPack(it, u) { return !!it.pk && nm(it.o[it.o.length - 1][1 + u.o[it.o.length - 1]]) === 'Package'; }
