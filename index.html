@@ -253,6 +253,7 @@
 <script>
 const T = {
     id: {
+        roomN: 'Kamar {r}', andW: ' & ', nextRoom: 'Lanjut Pilih Kamar {r} \u2192', multiHint: 'Link ini untuk semua kamar Anda: {r}. Pilih menu per kamar.', wifiMulti: 'Password sama untuk semua kamar.', cafePick: 'Pilih dulu nomor kamar tujuan pesanan Anda.',
         sugeng: 'Sugeng rawuh', hi: 'Selamat datang', heroSub: 'Semua info menginap Anda, ada di sini.', nights: 'malam', bfPill: 'Sarapan {n} orang', roomOnly: 'Tanpa sarapan',
         ctaBf: 'Pilih Menu Sarapan', howLink: 'Cara pesan \u00b7 paling lambat 20:30', ctaCafe: 'Lapar? Pesan di SUA Cafe', addLink: 'Mau tambah sarapan?',
         explore: 'Jelajahi', exploreSub: 'Pilih yang Anda cari', tHouse: 'Housekeeping & Check-out', tHouseS: 'Kamar dibersihkan & kembalikan kunci', tWifi: 'Wi-Fi', tWifiS: 'Nama & password',
@@ -304,6 +305,7 @@ const T = {
         error: 'Tidak bisa memuat. Periksa internet, lalu coba lagi.', busy: 'Sedang sibuk, coba lagi sebentar.', closedNow: 'Waktu memilih sudah lewat. Silakan hubungi resepsionis.', retry: 'Coba Lagi'
     },
     en: {
+        roomN: 'Room {r}', andW: ' & ', nextRoom: 'Next: Choose for Room {r} \u2192', multiHint: 'This link is for all your rooms: {r}. Choose the menu for each room.', wifiMulti: 'The password is the same for every room.', cafePick: 'Choose which room to deliver to first.',
         sugeng: 'Sugeng rawuh', hi: 'Welcome', heroSub: 'Everything for your stay, all in one place.', nights: 'nights', bfPill: 'Breakfast for {n}', roomOnly: 'Room only',
         ctaBf: 'Choose Breakfast', howLink: 'How to order \u00b7 by 20:30', ctaCafe: 'Hungry? Order at SUA Cafe', addLink: 'Add breakfast?',
         explore: 'Explore', exploreSub: 'Find what you need', tHouse: 'Housekeeping & Check-out', tHouseS: 'Room cleaning & key return', tWifi: 'Wi-Fi', tWifiS: 'Network & password',
@@ -478,11 +480,26 @@ const ROUTES = [
 ];
 const L = o => o[lang] || o.id;
 const LI = a => (lang === 'en' ? a[1] : a[0]);
+function joinRooms(g) {
+    if (!g || !g.ok)
+        return g;
+    if (!g.rooms || !g.rooms.length)
+        g.rooms = [{ room: g.room, type: g.type, wifi: g.wifi, stay: g.stay, days: g.days || [] }];
+    g.rooms.sort((a, b) => a.room - b.room);
+    g.days = [].concat(...g.rooms.map(r => (r.days || []).map(d => Object.assign(d, { room: r.room, type: r.type })))).sort((a, b) => (a.morning < b.morning ? -1 : a.morning > b.morning ? 1 : a.room - b.room));
+    const s = g.rooms.map(r => r.stay).filter(x => x && x.ci && x.co);
+    if (s.length)
+        g.stay = { ci: s.map(x => x.ci).sort()[0], co: s.map(x => x.co).sort().pop(), bf: g.stay && g.stay.bf };
+    return g;
+}
+const multi = () => !!(G && G.rooms && G.rooms.length > 1);
+const roomList = () => { const n = multi() ? G.rooms.map(r => r.room) : [G.room || '']; return n.length > 1 ? n.slice(0, -1).join(', ') + t('andW') + n[n.length - 1] : String(n[0]); };
+const roomTag = r => fill(t('roomN'), { r });
 async function load(keepView) {
     if (!keepView)
         document.getElementById('app').innerHTML = '<div class="load">\u2026</div>';
     try {
-        G = await run('getGuest', TOKEN);
+        G = joinRooms(await run('getGuest', TOKEN));
         loadedAt = Date.now();
     }
     catch (e) {
@@ -500,7 +517,7 @@ const langSwitch = () => ("<div class=\"lang gl\" role=\"group\" aria-label=\"" 
 const logo = () => ("<div class=\"logo\" role=\"img\" aria-label=\"Ndalem Kemetiran Malioboro\">" + (IMG ? ("<img class=\"m\" src=\"" + (IMG) + "nk-mark-ink.png\" alt=\"\"><img class=\"w\" src=\"" + (IMG) + "nk-wordmark-ink.png\" alt=\"\">") : '<span class="tx">Ndalem Kemetiran<br>Malioboro</span>') + "</div>");
 const backBtn = (to, label) => ("<button class=\"back\" data-a=\"go\" data-v=\"" + (to) + "\"><span aria-hidden=\"true\">\u2039</span> " + (esc(label || t('back'))) + "</button>");
 const nightsOf = () => { const s = G.stay || {}; return s.ci && s.co ? Math.round((Date.parse(s.co) - Date.parse(s.ci)) / 86400000) : 0; };
-const bfPax = () => (G.stay && G.stay.bf) || ((G.days || []).find(d => d.pax) || {}).pax || 0;
+const bfPax = () => (G.rooms || [G]).reduce((n, r) => n + ((r.stay && r.stay.bf) || ((r.days || []).find(d => d.pax) || {}).pax || 0), 0);
 const hasBf = () => bfPax() > 0;
 const firstName = () => G.guest || '';
 function draw() {
@@ -528,13 +545,14 @@ function byeView() {
 }
 function menuView() {
     const all = G.menu.items || [], card = it => ("<div class=\"it gl ro\"><div class=\"ph\">" + (PH[it.code] ? ("<img src=\"" + (esc(PH[it.code])) + "\" alt=\"\" loading=\"lazy\">") : esc(it.code)) + "</div><span class=\"nm\">" + (esc(it.code)) + ". " + (esc(it.name)) + "</span>" + (it.variants.length ? ("<small class=\"hint\">" + (esc(it.variants.join(' / '))) + "</small>") : '') + "</div>");
-    return ("<div class=\"top\">" + (backBtn('home', t('home'))) + (langSwitch()) + "</div>\n    <div><span class=\"eyebrow\">" + (esc(fill(t('perPax'), { p: rupiah(G.menu.addonPrice) }))) + " \u00B7 " + (t('inclV')) + "</span><h1 class=\"pt\">" + (t('mnT')) + "</h1><p class=\"sub\">" + (t('mnP')) + "</p></div>\n    <div class=\"kv gl\">" + (G.menu.from && G.menu.until ? ("<span>" + (t('mnHrs')) + "</span><b>" + (esc(G.menu.from)) + " \u2013 " + (esc(G.menu.until)) + "</b>") : '') + "<span>" + (t('mnServe')) + "</span><b>" + (t('mnServeV')) + "</b><span>" + (t('mnBy')) + "</span><b>" + (t('mnByV')) + "</b></div>\n    <p class=\"cat\">" + (t('food')) + "</p><div class=\"g\">" + (all.filter(i => !DRINK.test(i.cat)).map(card).join('')) + "</div>\n    <p class=\"cat\">" + (t('drink')) + "</p><div class=\"g\">" + (all.filter(i => DRINK.test(i.cat)).map(card).join('')) + "</div>\n    <a class=\"btn2 wa\" href=\"" + (esc(wa(G.hotelWa, fill(t('addMsg'), { g: firstName() || (lang === 'id' ? 'tamu' : 'a guest'), r: G.room || '' })))) + "\" target=\"_blank\" rel=\"noopener\">" + (IC.wa) + " " + (t('addBtn')) + "</a>");
+    return ("<div class=\"top\">" + (backBtn('home', t('home'))) + (langSwitch()) + "</div>\n    <div><span class=\"eyebrow\">" + (esc(fill(t('perPax'), { p: rupiah(G.menu.addonPrice) }))) + " \u00B7 " + (t('inclV')) + "</span><h1 class=\"pt\">" + (t('mnT')) + "</h1><p class=\"sub\">" + (t('mnP')) + "</p></div>\n    <div class=\"kv gl\">" + (G.menu.from && G.menu.until ? ("<span>" + (t('mnHrs')) + "</span><b>" + (esc(G.menu.from)) + " \u2013 " + (esc(G.menu.until)) + "</b>") : '') + "<span>" + (t('mnServe')) + "</span><b>" + (t('mnServeV')) + "</b><span>" + (t('mnBy')) + "</span><b>" + (t('mnByV')) + "</b></div>\n    <p class=\"cat\">" + (t('food')) + "</p><div class=\"g\">" + (all.filter(i => !DRINK.test(i.cat)).map(card).join('')) + "</div>\n    <p class=\"cat\">" + (t('drink')) + "</p><div class=\"g\">" + (all.filter(i => DRINK.test(i.cat)).map(card).join('')) + "</div>\n    <a class=\"btn2 wa\" href=\"" + (esc(wa(G.hotelWa, fill(t('addMsg'), { g: firstName() || (lang === 'id' ? 'tamu' : 'a guest'), r: roomList() })))) + "\" target=\"_blank\" rel=\"noopener\">" + (IC.wa) + " " + (t('addBtn')) + "</a>");
 }
 function homeView() {
     const s = G.stay || {}, n = nightsOf(), bf = hasBf(), canOrder = bf && (G.days || []).length > 0;
     const tile = (a, v, bub, ic, title, sub, wide) => ("<button class=\"tile gl" + (wide ? ' wide' : '') + "\" data-a=\"" + (a) + "\" data-v=\"" + (v) + "\"><span class=\"bub " + (bub) + "\">" + (ic) + "</span><span><b>" + (esc(title)) + "</b><small>" + (esc(sub)) + "</small></span>" + (wide ? '<span class="go" aria-hidden="true">\u203a</span>' : '') + "</button>");
-    return ("<div class=\"top\">" + (logo()) + (langSwitch()) + "</div>\n    <section class=\"hero\" aria-label=\"" + (esc(t('hi'))) + "\">" + (KAWUNG) + "<div class=\"glow\" aria-hidden=\"true\"></div>\n      " + (n ? ("<div class=\"stamp\" aria-hidden=\"true\"><div><b>" + (n) + "</b><span>" + (t('nights')) + "</span></div></div>") : '') + "\n      <span class=\"eyebrow\" style=\"color:#F3CFDA\">" + (t('sugeng')) + "</span>\n      <h1>" + (esc(t('hi'))) + (firstName() ? (", <em class=\"" + (firstName().length > 14 ? 'nm-xl' : firstName().length > 10 ? 'nm-l' : '') + "\">" + (esc(firstName())) + "</em>") : '') + "</h1>\n      <p>" + (t('heroSub')) + "</p>\n      <div class=\"pills\">" + (s.ci && s.co ? ("<span class=\"pill\">" + (esc(dayShort(s.ci))) + " \u2192 " + (esc(dayShort(s.co))) + "</span>") : '') + (bf ? ("<span class=\"pill bf\">" + (esc(fill(t('bfPill'), { n: bfPax() }))) + "</span>") : ("<span class=\"pill\">" + (t('roomOnly')) + "</span>")) + "</div>\n      " + (canOrder ? ("<button class=\"cta\" data-a=\"go\" data-v=\"order\">" + (t('ctaBf')) + " <i aria-hidden=\"true\">\u2192</i></button><button class=\"hlink\" data-a=\"sheet\" data-v=\"meal\">" + (t('howLink')) + "</button>") : ("<button class=\"cta\" data-a=\"sheet\" data-v=\"cafe\">" + (t('ctaCafe')) + " <i aria-hidden=\"true\">\u2192</i></button>" + (bf ? '' : ("<button class=\"hlink\" data-a=\"sheet\" data-v=\"addbf\">" + (t('addLink')) + "</button>")))) + "\n    </section>\n    <div class=\"row2\"><h2>" + (t('explore')) + "</h2><span class=\"small\">" + (t('exploreSub')) + "</span></div>\n    <div class=\"bento\">\n      " + (tile('go', 'house', 'b5', IC.hanger, t('tHouse'), t('tHouseS'))) + "\n      " + (tile('sheet', 'wifi', 'b2', IC.wifi, t('tWifi'), t('tWifiS'))) + "\n      " + (tile('go', 'places', 'b3', IC.map, t('tPlaces'), fill(t('tPlacesS'), { n: PL.length }))) + "\n      " + (bf ? tile('sheet', 'meal', 'b4', IC.cup, t('tMeal'), t('tMealS')) : tile('sheet', 'addbf', 'b4', IC.cup, t('tAdd'), fill(t('tAddS'), { p: rupiah(G.menu.addonPrice) }))) + "\n      " + (tile('sheet', 'cafe', 'b6', IC.coffee, t('tCafe'), t('tCafeS'), true)) + "\n      " + (tile('sheet', 'contact', 'b7', IC.chat, t('tContact'), t('tContactS'), true)) + "\n    </div>\n    <p class=\"foot\">" + (t('foot')) + "</p>");
+    return ("<div class=\"top\">" + (logo()) + (langSwitch()) + "</div>\n    <section class=\"hero\" aria-label=\"" + (esc(t('hi'))) + "\">" + (KAWUNG) + "<div class=\"glow\" aria-hidden=\"true\"></div>\n      " + (n ? ("<div class=\"stamp\" aria-hidden=\"true\"><div><b>" + (n) + "</b><span>" + (t('nights')) + "</span></div></div>") : '') + "\n      <span class=\"eyebrow\" style=\"color:#F3CFDA\">" + (t('sugeng')) + "</span>\n      <h1>" + (esc(t('hi'))) + (firstName() ? (", <em class=\"" + (firstName().length > 14 ? 'nm-xl' : firstName().length > 10 ? 'nm-l' : '') + "\">" + (esc(firstName())) + "</em>") : '') + "</h1>\n      <p>" + (t('heroSub')) + "</p>\n      <div class=\"pills\">" + (multi() ? ("<span class=\"pill\">" + (esc(roomTag(roomList()))) + "</span>") : '') + (s.ci && s.co ? ("<span class=\"pill\">" + (esc(dayShort(s.ci))) + " \u2192 " + (esc(dayShort(s.co))) + "</span>") : '') + (bf ? ("<span class=\"pill bf\">" + (esc(fill(t('bfPill'), { n: bfPax() }))) + "</span>") : ("<span class=\"pill\">" + (t('roomOnly')) + "</span>")) + "</div>\n      " + (canOrder ? ("<button class=\"cta\" data-a=\"go\" data-v=\"order\">" + (t('ctaBf')) + " <i aria-hidden=\"true\">\u2192</i></button><button class=\"hlink\" data-a=\"sheet\" data-v=\"meal\">" + (t('howLink')) + "</button>") : ("<button class=\"cta\" data-a=\"sheet\" data-v=\"cafe\">" + (t('ctaCafe')) + " <i aria-hidden=\"true\">\u2192</i></button>" + (bf ? '' : ("<button class=\"hlink\" data-a=\"sheet\" data-v=\"addbf\">" + (t('addLink')) + "</button>")))) + "\n    </section>\n    <div class=\"row2\"><h2>" + (t('explore')) + "</h2><span class=\"small\">" + (t('exploreSub')) + "</span></div>\n    <div class=\"bento\">\n      " + (tile('go', 'house', 'b5', IC.hanger, t('tHouse'), t('tHouseS'))) + "\n      " + (tile('sheet', 'wifi', 'b2', IC.wifi, t('tWifi'), t('tWifiS'))) + "\n      " + (tile('go', 'places', 'b3', IC.map, t('tPlaces'), fill(t('tPlacesS'), { n: PL.length }))) + "\n      " + (bf ? tile('sheet', 'meal', 'b4', IC.cup, t('tMeal'), t('tMealS')) : tile('sheet', 'addbf', 'b4', IC.cup, t('tAdd'), fill(t('tAddS'), { p: rupiah(G.menu.addonPrice) }))) + "\n      " + (tile('sheet', 'cafe', 'b6', IC.coffee, t('tCafe'), t('tCafeS'), true)) + "\n      " + (tile('sheet', 'contact', 'b7', IC.chat, t('tContact'), t('tContactS'), true)) + "\n    </div>\n    <p class=\"foot\">" + (t('foot')) + "</p>");
 }
+const wifiSplit = () => multi() && G.rooms.some(r => r.wifi.name !== G.rooms[0].wifi.name);
 function drawSheet() {
     const L2 = document.getElementById('layer');
     document.body.classList.toggle('lock', !!V.sheet);
@@ -542,15 +560,15 @@ function drawSheet() {
         L2.innerHTML = '';
         return;
     }
-    const name1 = firstName() || (lang === 'id' ? 'tamu' : 'a guest'), room = G.room || '';
+    const name1 = firstName() || (lang === 'id' ? 'tamu' : 'a guest'), room = roomList();
     let h = '';
     if (V.sheet === 'wifi')
-        h = ("<span class=\"bub b2\">" + (IC.wifi) + "</span><h2>Wi-Fi</h2>\n      <div class=\"kv gl\"><span>" + (t('wifiName')) + "</span><b>" + (esc(G.wifi.name)) + "</b><span>" + (t('password')) + "</span><b>" + (esc(G.wifi.pass)) + "</b></div>\n      <button class=\"btn2 main\" data-a=\"copy\">" + (V.copied ? t('copied') : t('copy')) + "</button>");
+        h = ("<span class=\"bub b2\">" + (IC.wifi) + "</span><h2>Wi-Fi</h2>\n      " + (wifiSplit() ? ("<p class=\"p\">" + (t('wifiMulti')) + "</p>") : '') + "<div class=\"kv gl\">" + (wifiSplit() ? G.rooms.map(r => ("<span>" + (esc(roomTag(r.room))) + "</span><b>" + (esc(r.wifi.name)) + "</b>")).join('') : ("<span>" + (t('wifiName')) + "</span><b>" + (esc(G.wifi.name)) + "</b>")) + "<span>" + (t('password')) + "</span><b>" + (esc(G.wifi.pass)) + "</b></div>\n      <button class=\"btn2 main\" data-a=\"copy\">" + (V.copied ? t('copied') : t('copy')) + "</button>");
     else if (V.sheet === 'contact')
         h = ("<span class=\"bub b7\">" + (IC.chat) + "</span><h2>" + (t('tContact')) + "</h2><p class=\"p\">" + (t('contactP')) + "</p>\n      <a class=\"btn2 wa\" href=\"https://wa.me/" + (esc(G.hotelWa)) + "\" target=\"_blank\" rel=\"noopener\">" + (IC.wa) + " WhatsApp +62 822-4193-8880</a>");
     else if (V.sheet === 'cafe') {
-        const link = wa(G.cafeWa, fill(t('cafeMsg'), { g: name1, r: room })), order = SUA_ORDER + '?room=' + encodeURIComponent(room) + '&lang=' + lang;
-        h = ("<h2>" + (t('rs')) + "</h2><p class=\"p\">" + (t('cafeP')) + "</p>\n      <div class=\"sua\">" + (IMG ? ("<img class=\"sua-logo\" src=\"" + (IMG) + "sua-cafe-logo.png\" alt=\"SUA Cafe\" width=\"92\" height=\"49\">") : '<span class="sua-word">SUA</span>') + "\n        <div class=\"sua-disc\"><b>10%</b><div><span>" + (t('discT')) + "</span><small>" + (t('discS')) + "</small></div></div>\n        <a class=\"btn2 sua-go\" href=\"" + (esc(order)) + "\" target=\"_blank\" rel=\"noopener\">" + (IC.book) + " " + (esc(t('cafeGo'))) + " <span aria-hidden=\"true\">\u2192</span></a>\n        " + (room ? ("<p class=\"sua-note\">" + (fill(t('cafeRoom'), { r: esc(room) })) + "</p>") : '') + "\n        <div class=\"sua-rule\">" + (t('hours')) + "</div>\n        <div class=\"sua-hrs\"><div><span>Shift 1</span><b>08:00 \u2013 13:00</b></div><div><span>Shift 2</span><b>16:00 \u2013 24:00</b></div></div><p class=\"sua-note last\">Last order 23:00</p>\n        <p class=\"sua-end\">" + (esc(t('cafeEnd'))) + "</p></div>\n      <a class=\"sua-num ask\" href=\"" + (esc(link)) + "\" target=\"_blank\" rel=\"noopener\">" + (t('cafeAsk')) + " WhatsApp <b>+62 812-9090-2648</b></a>");
+        const link = wa(G.cafeWa, fill(t('cafeMsg'), { g: name1, r: room })), order = SUA_ORDER + '?' + (multi() ? '' : 'room=' + encodeURIComponent(room) + '&') + 'lang=' + lang;
+        h = ("<h2>" + (t('rs')) + "</h2><p class=\"p\">" + (t('cafeP')) + "</p>\n      <div class=\"sua\">" + (IMG ? ("<img class=\"sua-logo\" src=\"" + (IMG) + "sua-cafe-logo.png\" alt=\"SUA Cafe\" width=\"92\" height=\"49\">") : '<span class="sua-word">SUA</span>') + "\n        <div class=\"sua-disc\"><b>10%</b><div><span>" + (t('discT')) + "</span><small>" + (t('discS')) + "</small></div></div>\n        <a class=\"btn2 sua-go\" href=\"" + (esc(order)) + "\" target=\"_blank\" rel=\"noopener\">" + (IC.book) + " " + (esc(t('cafeGo'))) + " <span aria-hidden=\"true\">\u2192</span></a>\n        " + (room ? ("<p class=\"sua-note\">" + (multi() ? t('cafePick') : fill(t('cafeRoom'), { r: esc(room) })) + "</p>") : '') + "\n        <div class=\"sua-rule\">" + (t('hours')) + "</div>\n        <div class=\"sua-hrs\"><div><span>Shift 1</span><b>08:00 \u2013 13:00</b></div><div><span>Shift 2</span><b>16:00 \u2013 24:00</b></div></div><p class=\"sua-note last\">Last order 23:00</p>\n        <p class=\"sua-end\">" + (esc(t('cafeEnd'))) + "</p></div>\n      <a class=\"sua-num ask\" href=\"" + (esc(link)) + "\" target=\"_blank\" rel=\"noopener\">" + (t('cafeAsk')) + " WhatsApp <b>+62 812-9090-2648</b></a>");
     }
     else if (V.sheet === 'addbf')
         h = ("<span class=\"bub b4\">" + (IC.cup) + "</span><h2>" + (t('addT')) + "</h2><p class=\"p\">" + (t('addP')) + "</p>\n      <div class=\"kv gl\"><span>" + (t('price')) + "</span><b>" + (esc(fill(t('perPax'), { p: rupiah(G.menu.addonPrice) }))) + "</b><span>" + (t('incl')) + "</span><b>" + (t('inclV')) + "</b></div>\n      <button class=\"btn2 main\" data-a=\"go\" data-v=\"menu\">" + (t('seeMenu')) + " \u2192</button>\n      <a class=\"btn2 wa\" href=\"" + (esc(wa(G.hotelWa, fill(t('addMsg'), { g: name1, r: room })))) + "\" target=\"_blank\" rel=\"noopener\">" + (IC.wa) + " " + (t('chatRec')) + "</a>\n      <button class=\"btn2 line\" data-a=\"sheet\" data-v=\"cafe\">" + (t('orCafe')) + "</button>");
@@ -582,49 +600,52 @@ function placesView() {
     const body = routes ? ("<div class=\"list\">" + (ROUTES.map(r => ("<div class=\"route gl\"><div><h3>" + (esc(LI(r.t))) + "</h3><small>" + (esc(LI(r.s))) + "</small></div>" + (r.stops.map(s => ("<div class=\"stop\"><i>" + (esc(Array.isArray(s[0]) ? LI(s[0]) : s[0])) + "</i><span>" + (esc(lang === 'en' ? s[2] : s[1])) + "</span></div>")).join('')) + "</div>")).join('')) + "</div>") : ("<div style=\"display:flex;align-items:center;justify-content:space-between;gap:10px\"><span class=\"small\">" + (esc(fill(t('nPlaces'), { n: shown.length }) + (V.walk ? t('nWalk') : ''))) + "</span>\n        <button class=\"walk" + (V.walk ? ' on' : '') + "\" aria-pressed=\"" + (V.walk) + "\" data-a=\"walk\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"13\" cy=\"4\" r=\"2\"></circle><path d=\"M10 21l2-6 3 3v3M8 12l3-4 3 2 3 1M11 8l-1 5\"></path></svg>" + (t('walkF')) + "</button></div>\n      <div class=\"list\">" + (shown.map(p => ("<button class=\"card gl\" data-a=\"place\" data-v=\"" + (p.i) + "\"><span class=\"th c-" + (p.cat) + "\" aria-hidden=\"true\"></span><span style=\"flex:1 1 auto;min-width:0\"><b>" + (esc(L(p.n))) + "</b><span class=\"hl\">" + (esc(L(p.h))) + "</span>\n        <span class=\"meta\"><span class=\"tg " + (modeCls(p)) + "\">" + (esc(modeTag(p) + L(p.dist).replace(lang === 'en' ? ' by ojek' : ' naik ojek', ''))) + "</span>" + (L(p.closed) ? ("<span class=\"tg shut\">" + (esc(L(p.closed))) + "</span>") : '') + (L(p.note) ? ("<span class=\"tg book\">" + (esc(L(p.note))) + "</span>") : '') + "</span></span></button>")).join('')) + "\n        " + (shown.length ? '' : ("<p class=\"small center\">" + (t('emptyWalk')) + "</p>")) + "</div>\n      <p class=\"small center\">" + (t('hoursNote')) + "</p>");
     return ("<div class=\"top\">" + (backBtn('home', t('home'))) + (langSwitch()) + "</div><div><h1 class=\"pt\" style=\"margin:0\">" + (t('tPlaces')) + "</h1><p class=\"sub\">" + (t('plSub')) + "</p></div>\n    <div class=\"chips\" role=\"tablist\">" + (chips) + "</div>" + (body));
 }
-const dayOf = m => (G.days || []).find(d => d.morning === m);
-const dinnerTaken = (date, exceptMorning) => (G.days || []).filter(d => d.morning !== exceptMorning && d.dinnerChosen === date);
+const dayOf = (m, room) => (G.days || []).find(d => d.morning === m && String(d.room) === String(room));
+const dinnerTaken = (date, exceptMorning, room) => (G.days || []).filter(d => String(d.room) === String(room) && d.morning !== exceptMorning && d.dinnerChosen === date);
 const openPrevSlots = d => (d.dinnerSlots || []).filter(x => d.dinnerDate > G.today || mins(x) - nowMin() >= 30);
 const bfByText = d => d.morning === G.today ? fill(t('bfLate'), { d: t('thisMorningL') })
     : d.dinnerDate === G.today && nowMin() >= 20 * 60 + 30 ? fill(t('bfLate'), { d: t('tmrwMorningL') })
         : fill(t('bfBy'), { d: d.dinnerDate === G.today ? t('tonightL') : day(d.dinnerDate) });
 function orderStart() {
     const cards = (G.days || []).map(d => {
-        const rows = [], w = wname(d.morning);
+        const rows = [], w = wname(d.morning), tag = multi() ? ("<span class=\"eyebrow\">" + (esc(roomTag(d.room))) + (d.type ? ' \u00b7 ' + esc(d.type) : '') + "</span>") : '';
         if (d.service === 'Skip')
             return '';
         if (d.dinnerChosen) {
             const o = d.order || {};
             rows.push(("<div class=\"opt done\"><span class=\"oi night\">" + (IC.moon) + "</span><span><b>" + (esc(fill(t('optDin'), { d: day(d.dinnerChosen) }))) + "</b><small>" + (esc([t('ordered'), o.time, o.location ? placeName(o.location) : ''].filter(Boolean).join(' \u00b7 '))) + "</small></span><span class=\"tick\" aria-hidden=\"true\">\u2713</span></div>"));
-            return ("<section class=\"day gl\"><h3>" + (esc(fill(t('bfOf'), { d: day(d.morning) }))) + "</h3><p class=\"dsub\">" + (esc(fill(t('swapped'), { n: d.pax }))) + "</p>" + (rows.join('')) + "</section>");
+            return ("<section class=\"day gl\">" + (tag) + "<h3>" + (esc(fill(t('bfOf'), { d: day(d.morning) }))) + "</h3><p class=\"dsub\">" + (esc(fill(t('swapped'), { n: d.pax }))) + "</p>" + (rows.join('')) + "</section>");
         }
         const has = d.order && d.order.items && d.order.items.length && d.order.service !== 'Dinner';
         if (d.breakfastOpen)
-            rows.push(("<button class=\"opt\" data-a=\"start\" data-v=\"" + (d.morning) + "|bf\"><span class=\"oi\">" + (IC.cup) + "</span><span><b>" + (esc(fill(t(has ? 'optBfCh' : 'optBf'), { w }))) + "</b><small>" + (esc(has ? fill(t('before'), { x: (d.order.time ? d.order.time + ' \u00b7 ' : '') + orderText(d.order) }) : bfByText(d))) + "</small></span><span class=\"go\" aria-hidden=\"true\">\u203A</span></button>"));
+            rows.push(("<button class=\"opt\" data-a=\"start\" data-v=\"" + (d.morning) + "|bf|" + (d.room) + "\"><span class=\"oi\">" + (IC.cup) + "</span><span><b>" + (esc(fill(t(has ? 'optBfCh' : 'optBf'), { w }))) + "</b><small>" + (esc(has ? fill(t('before'), { x: (d.order.time ? d.order.time + ' \u00b7 ' : '') + orderText(d.order) }) : bfByText(d))) + "</small></span><span class=\"go\" aria-hidden=\"true\">\u203A</span></button>"));
         else if (has)
             rows.push(("<div class=\"opt done\"><span class=\"oi\">" + (IC.cup) + "</span><span><b>" + (t('bfDone')) + "</b><small>" + (esc((d.order.time ? d.order.time + ' \u00b7 ' : '') + orderText(d.order))) + "</small></span><span class=\"tick\" aria-hidden=\"true\">\u2713</span></div>"));
         if (d.dinnerOpen && openPrevSlots(d).length)
-            rows.push(("<button class=\"opt\" data-a=\"start\" data-v=\"" + (d.morning) + "|prev\"><span class=\"oi night\">" + (IC.moon) + "</span><span><b>" + (esc(fill(t('optDin'), { d: day(d.dinnerDate) }))) + "</b><small>" + (esc(d.dinnerDate === G.today ? t('prevToday') : t('prevS'))) + "</small></span><span class=\"go\" aria-hidden=\"true\">\u203A</span></button>"));
+            rows.push(("<button class=\"opt\" data-a=\"start\" data-v=\"" + (d.morning) + "|prev|" + (d.room) + "\"><span class=\"oi night\">" + (IC.moon) + "</span><span><b>" + (esc(fill(t('optDin'), { d: day(d.dinnerDate) }))) + "</b><small>" + (esc(d.dinnerDate === G.today ? t('prevToday') : t('prevS'))) + "</small></span><span class=\"go\" aria-hidden=\"true\">\u203A</span></button>"));
         if (d.sameOpen)
-            rows.push(("<button class=\"opt\" data-a=\"start\" data-v=\"" + (d.morning) + "|same\"><span class=\"oi night\">" + (IC.moon) + "</span><span><b>" + (esc(fill(t('optDin'), { d: day(d.sameDate) }))) + "</b><small>" + (esc(fill(t('sameS'), { w }))) + "</small></span><span class=\"go\" aria-hidden=\"true\">\u203A</span></button>"));
+            rows.push(("<button class=\"opt\" data-a=\"start\" data-v=\"" + (d.morning) + "|same|" + (d.room) + "\"><span class=\"oi night\">" + (IC.moon) + "</span><span><b>" + (esc(fill(t('optDin'), { d: day(d.sameDate) }))) + "</b><small>" + (esc(fill(t('sameS'), { w }))) + "</small></span><span class=\"go\" aria-hidden=\"true\">\u203A</span></button>"));
         if (!rows.length)
             return '';
-        return ("<section class=\"day gl\"><h3>" + (esc(fill(t('bfOf'), { d: day(d.morning) }))) + "</h3><p class=\"dsub\">" + (esc(fill(t('pickOne'), { n: d.pax }))) + "</p>" + (rows.join('')) + "</section>");
+        return ("<section class=\"day gl\">" + (tag) + "<h3>" + (esc(fill(t('bfOf'), { d: day(d.morning) }))) + "</h3><p class=\"dsub\">" + (esc(fill(t('pickOne'), { n: d.pax }))) + "</p>" + (rows.join('')) + "</section>");
     }).filter(Boolean);
-    return ("<div class=\"top\">" + (backBtn('home', t('home'))) + (langSwitch()) + "</div><div><span class=\"eyebrow\">" + (esc(G.type || 'Ndalem Kemetiran')) + "</span><h1 class=\"pt\">" + (esc(t('hi') + (firstName() ? ', ' + firstName() : ''))) + "</h1></div>\n    <div><p class=\"cat\" style=\"margin:0\">" + (t('orderT')) + "</p><p class=\"sub\">" + (t('orderSub')) + "</p></div>\n    " + (cards.length ? cards.join('') : ("<div class=\"msg gl\">" + (t('closed')) + "</div>")) + "\n    " + (cards.length ? ("<p class=\"small center\">" + (t('later')) + "</p>") : ''));
+    return ("<div class=\"top\">" + (backBtn('home', t('home'))) + (langSwitch()) + "</div><div><span class=\"eyebrow\">" + (esc(multi() ? roomTag(roomList()) : G.type || 'Ndalem Kemetiran')) + "</span><h1 class=\"pt\">" + (esc(t('hi') + (firstName() ? ', ' + firstName() : ''))) + "</h1></div>\n    <div><p class=\"cat\" style=\"margin:0\">" + (t('orderT')) + "</p><p class=\"sub\">" + (t('orderSub')) + "</p>" + (multi() ? ("<p class=\"sub\"><b>" + (esc(fill(t('multiHint'), { r: roomList() }))) + "</b></p>") : '') + "</div>\n    " + (cards.length ? cards.join('') : ("<div class=\"msg gl\">" + (t('closed')) + "</div>")) + "\n    " + (cards.length ? ("<p class=\"small center\">" + (t('later')) + "</p>") : ''));
 }
 const placeName = l => l === 'Diantar ke kamar' ? t('room') : t('down');
 const orderText = o => (o.items || []).map(x => x.qty + '\u00d7 ' + name(x.code, x.variant) + (x.note ? ' (' + x.note + ')' : '')).join(', ');
-function begin(morning, kind) {
-    const d = dayOf(morning);
+function begin(morning, kind, room) {
+    const d = dayOf(morning, room), prev = O && O.step === 'done' ? O : null;
     const meal = kind === 'bf' ? 'Breakfast' : 'Dinner', date = kind === 'same' ? d.sameDate : kind === 'prev' ? d.dinnerDate : '';
-    O = { d, meal, date, same: kind === 'same', step: 'menu', g: 0, time: '', loc: '', picks: Array.from({ length: d.pax }, () => ({ food: '', fv: '', drink: '', dv: '', ch: {}, free: '' })) };
+    O = { d, meal, date, kind, same: kind === 'same', step: 'menu', g: 0, time: prev ? prev.time : '', loc: prev ? prev.loc : '', picks: Array.from({ length: d.pax }, () => ({ food: '', fv: '', drink: '', dv: '', ch: {}, free: '' })) };
     V.view = 'order';
 }
 const isDinner = () => O && O.meal === 'Dinner';
 const foods = () => (G.menu.items || []).filter(i => !DRINK.test(i.cat) && !((isDinner() || O.d.noNasi) && NOT_DINNER.test(i.name)));
 const drinks = () => (G.menu.items || []).filter(i => DRINK.test(i.cat));
 const mealDay = () => isDinner() ? O.date : O.d.morning;
+const roomPre = () => multi() ? roomTag(O.d.room) + ' \u00b7 ' : '';
+const nextRoom = () => multi() && G.days.find(d => d.room !== O.d.room && d.morning === O.d.morning && d.service !== 'Skip' && !d.saved && !d.dinnerChosen && !(d.order && d.order.items && d.order.items.length) &&
+    (O.kind === 'bf' ? d.breakfastOpen : O.kind === 'same' ? d.sameOpen : d.dinnerOpen && openPrevSlots(d).length));
 const slotsNow = () => !isDinner() ? (O.d.bfSlots || G.menu.slots).filter(x => O.d.morning > G.today || mins(x) >= nowMin()) : (O.same ? O.d.sameSlots : O.d.dinnerSlots).filter(x => O.date > G.today || mins(x) - nowMin() >= 30);
 const optOn = (p, kind, gi, g, o) => { const v = p.ch[kind + '|' + gi]; return v ? v === o : !!g.def && g.def === o; };
 const optLabel = (g, o) => {
@@ -667,26 +688,27 @@ function orderView() {
         return ("<div class=\"spin\" role=\"status\"></div><h1 class=\"pt center\">" + (t('savingT')) + "</h1><p class=\"sub center\">" + (t('savingS')) + "</p>");
     if (O.step === 'menu') {
         const p = O.picks[O.g], m = missing(p), n = O.picks.length;
-        return ("" + (top) + "<div><h1 class=\"pt\" style=\"margin:0\">" + (isDinner() ? t('din') : t('bf')) + "</h1><p class=\"sub\">" + (esc(day(mealDay()))) + " \u00B7 " + (esc(fill(t('guestOf'), { i: O.g + 1, n }))) + "</p></div>\n      <div class=\"steps\" aria-hidden=\"true\">" + (O.picks.map((_, i) => ("<i class=\"" + (i <= O.g ? 'on' : '') + "\"></i>")).join('')) + "<i></i></div>\n      <p class=\"cat\">" + (t('food')) + "</p>" + (grid(foods(), p, 'food')) + "\n      <p class=\"cat\">" + (t('drink')) + "</p>" + (grid(drinks(), p, 'drink')) + "\n      <input class=\"free gl\" id=\"free\" maxlength=\"60\" placeholder=\"" + (esc(t('other'))) + "\" value=\"" + (esc(p.free)) + "\" aria-label=\"" + (esc(t('other'))) + "\">\n      " + (O.g ? ("<button class=\"skipg\" data-a=\"skipGuest\">" + (esc(fill(t('skipG'), { i: O.g + 1 }))) + "</button>") : '') + "\n      " + (m ? ("<div class=\"warn\" role=\"status\">\uD83D\uDC46 " + (esc(m)) + "</div>") : '') + "\n      <button class=\"btn2 main\" data-a=\"next\" " + (m ? 'disabled' : '') + ">" + (t('next')) + "</button><button class=\"btn2 line\" data-a=\"back\">" + (t('backB')) + "</button>");
+        return ("" + (top) + "<div><h1 class=\"pt\" style=\"margin:0\">" + (isDinner() ? t('din') : t('bf')) + "</h1><p class=\"sub\">" + (esc(roomPre() + day(mealDay()))) + " \u00B7 " + (esc(fill(t('guestOf'), { i: O.g + 1, n }))) + "</p></div>\n      <div class=\"steps\" aria-hidden=\"true\">" + (O.picks.map((_, i) => ("<i class=\"" + (i <= O.g ? 'on' : '') + "\"></i>")).join('')) + "<i></i></div>\n      <p class=\"cat\">" + (t('food')) + "</p>" + (grid(foods(), p, 'food')) + "\n      <p class=\"cat\">" + (t('drink')) + "</p>" + (grid(drinks(), p, 'drink')) + "\n      <input class=\"free gl\" id=\"free\" maxlength=\"60\" placeholder=\"" + (esc(t('other'))) + "\" value=\"" + (esc(p.free)) + "\" aria-label=\"" + (esc(t('other'))) + "\">\n      " + (O.g ? ("<button class=\"skipg\" data-a=\"skipGuest\">" + (esc(fill(t('skipG'), { i: O.g + 1 }))) + "</button>") : '') + "\n      " + (m ? ("<div class=\"warn\" role=\"status\">\uD83D\uDC46 " + (esc(m)) + "</div>") : '') + "\n      <button class=\"btn2 main\" data-a=\"next\" " + (m ? 'disabled' : '') + ">" + (t('next')) + "</button><button class=\"btn2 line\" data-a=\"back\">" + (t('backB')) + "</button>");
     }
     if (O.step === 'time') {
         const list = slotsNow(), need = !O.time && !O.loc ? t('needBoth') : !O.time ? t('needTime') : !O.loc ? t('needPlace') : '';
-        return ("" + (top) + "<div><h1 class=\"pt\" style=\"margin:0\">" + (t('when')) + "</h1><p class=\"sub\">" + (esc(day(mealDay()))) + (isDinner() && O.date === G.today ? ' \u00b7 ' + t('lead') : '') + "</p></div>\n      <p class=\"cat\">" + (t('time')) + "</p><div class=\"slots\">" + (list.map(x => ("<button class=\"gl" + (O.time === x ? ' on' : '') + "\" data-a=\"time\" data-v=\"" + (x) + "\">" + (x) + "</button>")).join('')) + "</div>\n      <p class=\"cat\">" + (t('place')) + "</p><div class=\"place\">" + (G.menu.locations.map((l, i) => ("<button class=\"gl" + (O.loc === l ? ' on' : '') + "\" data-a=\"loc\" data-v=\"" + (esc(l)) + "\">" + (i ? '\u2615' : '\ud83d\udecf') + " " + (esc(placeName(l))) + "</button>")).join('')) + "</div>\n      " + (need ? ("<div class=\"warn\" role=\"status\">\uD83D\uDC46 " + (esc(need)) + "</div>") : '') + "\n      <button class=\"btn2 main\" data-a=\"confirm\" " + (need ? 'disabled' : '') + ">" + (t('confirm')) + "</button><button class=\"btn2 line\" data-a=\"back\">" + (t('backB')) + "</button>");
+        return ("" + (top) + "<div><h1 class=\"pt\" style=\"margin:0\">" + (t('when')) + "</h1><p class=\"sub\">" + (esc(roomPre() + day(mealDay()))) + (isDinner() && O.date === G.today ? ' \u00b7 ' + t('lead') : '') + "</p></div>\n      <p class=\"cat\">" + (t('time')) + "</p><div class=\"slots\">" + (list.map(x => ("<button class=\"gl" + (O.time === x ? ' on' : '') + "\" data-a=\"time\" data-v=\"" + (x) + "\">" + (x) + "</button>")).join('')) + "</div>\n      <p class=\"cat\">" + (t('place')) + "</p><div class=\"place\">" + (G.menu.locations.map((l, i) => ("<button class=\"gl" + (O.loc === l ? ' on' : '') + "\" data-a=\"loc\" data-v=\"" + (esc(l)) + "\">" + (i ? '\u2615' : '\ud83d\udecf') + " " + (esc(placeName(l))) + "</button>")).join('')) + "</div>\n      " + (need ? ("<div class=\"warn\" role=\"status\">\uD83D\uDC46 " + (esc(need)) + "</div>") : '') + "\n      <button class=\"btn2 main\" data-a=\"confirm\" " + (need ? 'disabled' : '') + ">" + (t('confirm')) + "</button><button class=\"btn2 line\" data-a=\"back\">" + (t('backB')) + "</button>");
     }
     if (O.step === 'sure')
         return ("" + (top) + "<h1 class=\"pt\" style=\"margin:0\">" + (t('sure')) + "</h1>" + (summary()) + "<div class=\"warn\">" + (esc(fill(t('sureWarn'), { d: day(O.d.morning) }))) + "</div>\n      <button class=\"btn2 main\" data-a=\"save\">" + (t('yes')) + "</button><button class=\"btn2 line\" data-a=\"back\">" + (t('backB')) + "</button>");
-    const msg = isDinner() ? fill(t('msgDin'), { g: firstName(), d: day(mealDay()), t: O.time }) : fill(t('msgBf'), { g: firstName(), v: O.changed ? t('changed') : t('chose'), d: day(mealDay()), t: O.time });
-    return ("<div class=\"ok\" aria-hidden=\"true\">\u2713</div><h1 class=\"pt center\">" + (t('thanks')) + (firstName() ? ', ' + esc(firstName()) : '') + "!</h1><p class=\"sub center\">" + (t('saved')) + "</p>" + (summary()) + "\n    <p class=\"small\">" + (t('sendHint')) + "</p><a class=\"btn2 wa\" href=\"" + (esc(wa(G.hotelWa, msg))) + "\" target=\"_blank\" rel=\"noopener\">" + (IC.wa) + " " + (t('send')) + "</a>\n    <button class=\"btn2 line\" data-a=\"home\">" + (t('homeB')) + "</button>");
+    const md = (multi() ? roomTag(O.d.room).toLowerCase() + ', ' : '') + day(mealDay()), nx = nextRoom();
+    const msg = isDinner() ? fill(t('msgDin'), { g: firstName(), d: md, t: O.time }) : fill(t('msgBf'), { g: firstName(), v: O.changed ? t('changed') : t('chose'), d: md, t: O.time });
+    return ("<div class=\"ok\" aria-hidden=\"true\">\u2713</div><h1 class=\"pt center\">" + (t('thanks')) + (firstName() ? ', ' + esc(firstName()) : '') + "!</h1><p class=\"sub center\">" + (t('saved')) + "</p>" + (summary()) + "\n    " + (nx ? ("<button class=\"btn2 main\" data-a=\"start\" data-v=\"" + (nx.morning) + "|" + (O.kind) + "|" + (nx.room) + "\">" + (esc(fill(t('nextRoom'), { r: nx.room }))) + "</button>") : '') + "\n    <p class=\"small\">" + (t('sendHint')) + "</p><a class=\"btn2 wa\" href=\"" + (esc(wa(G.hotelWa, msg))) + "\" target=\"_blank\" rel=\"noopener\">" + (IC.wa) + " " + (t('send')) + "</a>\n    <button class=\"btn2 line\" data-a=\"home\">" + (t('homeB')) + "</button>");
 }
 const pickLine = (p, i) => ("" + (t('guest')) + " " + (i + 1) + " \u00B7 " + (esc(name(p.food, p.fv))) + " \u00B7 " + (esc(name(p.drink, p.dv))) + (notesOf(p, 'food').concat(notesOf(p, 'drink'), p.free.trim() ? [p.free.trim()] : []).length ? ' (' + esc(notesOf(p, 'food').concat(notesOf(p, 'drink'), p.free.trim() ? [p.free.trim()] : []).join(', ')) + ')' : ''));
-const summary = () => ("<div class=\"box gl\"><b>" + (isDinner() ? t('din') : t('bf')) + " \u00B7 " + (esc(day(mealDay()))) + " \u00B7 " + (esc(O.time)) + "</b><br>" + (esc(placeName(O.loc))) + "<br>" + (O.picks.map(pickLine).join('<br>')) + "</div>");
+const summary = () => ("<div class=\"box gl\"><b>" + (esc(roomPre())) + (isDinner() ? t('din') : t('bf')) + " \u00B7 " + (esc(day(mealDay()))) + " \u00B7 " + (esc(O.time)) + "</b><br>" + (esc(placeName(O.loc))) + "<br>" + (O.picks.map(pickLine).join('<br>')) + "</div>");
 async function save() {
     if (O.saving)
         return;
     O.saving = true;
     window.scrollTo(0, 0);
     draw();
-    const input = { morning: O.d.morning, meal: O.meal, dinnerDate: O.date, time: O.time, location: O.loc,
+    const input = { room: O.d.room, morning: O.d.morning, meal: O.meal, dinnerDate: O.date, time: O.time, location: O.loc,
         picks: O.picks.map(p => {
             const fn = notesOf(p, 'food'), dn = notesOf(p, 'drink'), fr = p.free.trim();
             return { food: p.food, fv: p.fv, drink: p.drink, dv: p.dv, notes: fn.concat(dn, fr ? [fr] : []), dnotes: dn };
@@ -707,6 +729,7 @@ async function save() {
     }
     O.changed = !!r.changed;
     O.step = 'done';
+    O.d.saved = true;
     window.scrollTo(0, 0);
     draw();
 }
@@ -788,14 +811,14 @@ document.addEventListener('click', e => {
         return drawSheet();
     }
     if (a === 'start') {
-        const [m, kind] = v.split('|'), d = dayOf(m), date = kind === 'same' ? d.sameDate : kind === 'prev' ? d.dinnerDate : '';
-        const taken = date ? dinnerTaken(date, m) : [];
+        const [m, kind, room] = v.split('|'), d = dayOf(m, room), date = kind === 'same' ? d.sameDate : kind === 'prev' ? d.dinnerDate : '';
+        const taken = date ? dinnerTaken(date, m, room) : [];
         if (taken.length) {
-            V.again = { date, morning: m, kind, total: d.pax + taken.reduce((s, x) => s + (x.pax || 0), 0) };
+            V.again = { date, morning: m, kind, room, total: d.pax + taken.reduce((s, x) => s + (x.pax || 0), 0) };
             V.sheet = 'again';
             return drawSheet();
         }
-        begin(m, kind);
+        begin(m, kind, room);
         top();
         return draw();
     }
@@ -805,7 +828,7 @@ document.addEventListener('click', e => {
         V.again = null;
         if (!w)
             return drawSheet();
-        begin(w.morning, w.kind);
+        begin(w.morning, w.kind, w.room);
         top();
         return draw();
     }
