@@ -295,9 +295,9 @@ const T = {
         sure: 'Yakin pesan makan malam?', sureWarn: 'Makan malam ini menggantikan sarapan {d} dan tidak bisa diubah lewat link.', yes: 'Ya, Pesan Makan Malam',
         savingT: 'Menyimpan pesanan\u2026', savingS: 'Mohon tunggu, jangan tutup halaman ini.', thanks: 'Terima kasih', saved: 'Pesanan Anda sudah tersimpan.',
         sendHint: 'Ketuk untuk memberi tahu kami lewat WhatsApp.', send: 'Kirim Pesan ke Ndalem Kemetiran', homeB: 'Kembali ke Beranda',
-        msgBf: 'Hi Ndalem Kemetiran, saya {g} sudah {v} menu sarapan untuk {d} jam {t}.', msgDin: 'Hi Ndalem Kemetiran, saya {g} sudah memilih menu makan malam untuk {d} jam {t}.',
+        msgBf: 'Hi Ndalem Kemetiran, saya {g} sudah {v} menu sarapan untuk {w}.', msgDin: 'Hi Ndalem Kemetiran, saya {g} sudah memilih menu makan malam untuk {w}.', atTime: ' jam ', sendAll: 'Setelah semua kamar selesai, ketuk untuk memberi tahu kami lewat WhatsApp.',
         chose: 'memilih', changed: 'mengubah', guest: 'Tamu',
-        seeMenu: 'Lihat Menu Sarapan', mnT: 'Menu Sarapan', mnP: 'Ini pilihan sarapan kami. Mau tambah? Chat resepsionis, ya.', addBtn: 'Tambah Sarapan via WhatsApp', mnHrs: 'Jam sarapan', mnServe: 'Disajikan', mnServeV: 'Diantar ke kamar atau makan di bawah', mnBy: 'Pesan', mnByV: 'Paling lambat 20:30 malam sebelumnya',
+        soldOut: 'Maaf, menu yang dipilih baru saja habis. Silakan pilih menu lain.', seeMenu: 'Lihat Menu Sarapan', mnT: 'Menu Sarapan', mnP: 'Ini pilihan sarapan kami. Mau tambah? Chat resepsionis, ya.', addBtn: 'Tambah Sarapan via WhatsApp', mnHrs: 'Jam sarapan', mnServe: 'Disajikan', mnServeV: 'Diantar ke kamar atau makan di bawah', mnBy: 'Pesan', mnByV: 'Paling lambat 20:30 malam sebelumnya',
         byeEy: 'Matur nuwun', byeT: 'Terima kasih sudah menginap di Ndalem Kemetiran Malioboro', byeP: 'Semoga perjalanan Anda menyenangkan. Kami tunggu kedatangan Anda berikutnya.',
         byeBookP: 'Mau menginap lagi? Reservasi langsung lewat WhatsApp kami.', byeBook: 'Reservasi via WhatsApp', byeBookMsg: 'Halo Ndalem Kemetiran Malioboro, saya mau reservasi kamar.',
         byeRevP: 'Suka menginap di sini? Bantu kami dengan ulasan bintang 5 di Google Maps.', byeRev: 'Beri Ulasan di Google Maps',
@@ -347,9 +347,9 @@ const T = {
         sure: 'Order this dinner?', sureWarn: 'This dinner replaces breakfast on {d} and cannot be changed with the link.', yes: 'Yes, Order Dinner',
         savingT: 'Saving your order\u2026', savingS: 'Please wait, do not close this page.', thanks: 'Thank you', saved: 'Your order is saved.',
         sendHint: 'Tap to let us know on WhatsApp.', send: 'Message Ndalem Kemetiran', homeB: 'Back to Home',
-        msgBf: 'Hi Ndalem Kemetiran, I am {g} and I have {v} my breakfast for {d} at {t}.', msgDin: 'Hi Ndalem Kemetiran, I am {g} and I have chosen my dinner for {d} at {t}.',
+        msgBf: 'Hi Ndalem Kemetiran, I am {g} and I have {v} my breakfast for {w}.', msgDin: 'Hi Ndalem Kemetiran, I am {g} and I have chosen my dinner for {w}.', atTime: ' at ', sendAll: 'When every room is done, tap to let us know on WhatsApp.',
         chose: 'chosen', changed: 'changed', guest: 'Guest',
-        seeMenu: 'See Breakfast Menu', mnT: 'Breakfast Menu', mnP: 'Here is what we serve for breakfast. To add it, just chat with reception.', addBtn: 'Add Breakfast on WhatsApp', mnHrs: 'Breakfast hours', mnServe: 'Served', mnServeV: 'Brought to your room or eaten downstairs', mnBy: 'Order', mnByV: 'By 20:30 the evening before',
+        soldOut: 'Sorry, a dish you chose has just sold out. Please choose another one.', seeMenu: 'See Breakfast Menu', mnT: 'Breakfast Menu', mnP: 'Here is what we serve for breakfast. To add it, just chat with reception.', addBtn: 'Add Breakfast on WhatsApp', mnHrs: 'Breakfast hours', mnServe: 'Served', mnServeV: 'Brought to your room or eaten downstairs', mnBy: 'Order', mnByV: 'By 20:30 the evening before',
         byeEy: 'Matur nuwun', byeT: 'Thank you for staying at Ndalem Kemetiran Malioboro', byeP: 'We hope you had a lovely trip and look forward to welcoming you again.',
         byeBookP: 'Coming back? Book your next stay directly with us on WhatsApp.', byeBook: 'Book on WhatsApp', byeBookMsg: 'Hi Ndalem Kemetiran Malioboro, I would like to book a room.',
         byeRevP: 'Enjoyed your stay? A 5-star review on Google Maps helps us a lot.', byeRev: 'Review Us on Google Maps',
@@ -364,6 +364,7 @@ const DAYS = { id: ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabt
 const DSH = { id: ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'], en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] };
 const MON = { id: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'], en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] };
 const DRINK = /bever|drink|minum/i, NOT_DINNER = /nasi\s*goreng/i;
+const DISH = { 1: 'Nasi Goreng', 2: 'Nasi Ayam Bakar', 3: 'Rice Beef', 4: 'Mie Spesial', 5: 'American Breakfast', 6: 'Katsu Rice', 7: 'Tortilla Tuna', 8: 'French Toast', A: 'Teh', B: 'Orange Juice' };
 const IMG = window.NK_IMG || '';
 let lang = 'id';
 try {
@@ -372,6 +373,7 @@ try {
 catch (e) { }
 let TOKEN = '', G = null, PH = {}, loadedAt = 0;
 let V = { view: 'home', sheet: '', cat: 'near', walk: false, place: -1, tab: 'hk', sign: 'make', way: 'late', copied: false };
+let SENT = {};
 let O = null;
 const t = k => (T[lang][k] !== undefined ? T[lang][k] : T.id[k]);
 const fill = (s, o) => s.replace(/\{(\w)\}/g, (_, k) => (o[k] === undefined ? '' : o[k]));
@@ -383,7 +385,7 @@ const dayShort = iso => { const [, m, d] = parts(iso); return DSH[lang][wd(iso)]
 const wname = iso => DAYS[lang][wd(iso)];
 const mins = x => Number(x.slice(0, 2)) * 60 + Number(x.slice(3, 5));
 const nowMin = () => G.nowMin + Math.floor((Date.now() - loadedAt) / 60000);
-const item = c => (G.menu.items || []).find(i => i.code === c) || { code: c, name: c, cat: '', variants: [], choices: [] };
+const item = c => (G.menu.items || []).find(i => i.code === c) || { code: c, name: DISH[c] || c, cat: '', variants: [], choices: [] };
 const name = (c, v) => item(c).name + (v ? ' ' + v : '');
 const rupiah = n => 'Rp' + Number(n || 0).toLocaleString(lang === 'id' ? 'id-ID' : 'en-US');
 const wa = (num, text) => 'https://wa.me/' + num + '?text=' + encodeURIComponent(text);
@@ -493,7 +495,8 @@ function joinRooms(g) {
     return g;
 }
 const multi = () => !!(G && G.rooms && G.rooms.length > 1);
-const roomList = () => { const n = multi() ? G.rooms.map(r => r.room) : [G.room || '']; return n.length > 1 ? n.slice(0, -1).join(', ') + t('andW') + n[n.length - 1] : String(n[0]); };
+const joinList = n => n.length > 1 ? n.slice(0, -1).join(', ') + t('andW') + n[n.length - 1] : String(n[0]);
+const roomList = () => joinList(multi() ? G.rooms.map(r => r.room) : [G.room || '']);
 const roomTag = r => fill(t('roomN'), { r });
 async function load(keepView) {
     if (!keepView)
@@ -696,9 +699,32 @@ function orderView() {
     }
     if (O.step === 'sure')
         return ("" + (top) + "<h1 class=\"pt\" style=\"margin:0\">" + (t('sure')) + "</h1>" + (summary()) + "<div class=\"warn\">" + (esc(fill(t('sureWarn'), { d: day(O.d.morning) }))) + "</div>\n      <button class=\"btn2 main\" data-a=\"save\">" + (t('yes')) + "</button><button class=\"btn2 line\" data-a=\"back\">" + (t('backB')) + "</button>");
-    const md = (multi() ? roomTag(O.d.room).toLowerCase() + ', ' : '') + day(mealDay()), nx = nextRoom();
-    const msg = isDinner() ? fill(t('msgDin'), { g: firstName(), d: md, t: O.time }) : fill(t('msgBf'), { g: firstName(), v: O.changed ? t('changed') : t('chose'), d: md, t: O.time });
-    return ("<div class=\"ok\" aria-hidden=\"true\">\u2713</div><h1 class=\"pt center\">" + (t('thanks')) + (firstName() ? ', ' + esc(firstName()) : '') + "!</h1><p class=\"sub center\">" + (t('saved')) + "</p>" + (summary()) + "\n    " + (nx ? ("<button class=\"btn2 main\" data-a=\"start\" data-v=\"" + (nx.morning) + "|" + (O.kind) + "|" + (nx.room) + "\">" + (esc(fill(t('nextRoom'), { r: nx.room }))) + "</button>") : '') + "\n    <p class=\"small\">" + (t('sendHint')) + "</p><a class=\"btn2 wa\" href=\"" + (esc(wa(G.hotelWa, msg))) + "\" target=\"_blank\" rel=\"noopener\">" + (IC.wa) + " " + (t('send')) + "</a>\n    <button class=\"btn2 line\" data-a=\"home\">" + (t('homeB')) + "</button>");
+    const nx = nextRoom(), list = orderedRooms(), msg = fill(t(isDinner() ? 'msgDin' : 'msgBf'), { g: firstName(), v: list.every(x => x.changed) ? t('changed') : t('chose'), w: orderedText(list) });
+    return ("<div class=\"ok\" aria-hidden=\"true\">\u2713</div><h1 class=\"pt center\">" + (t('thanks')) + (firstName() ? ', ' + esc(firstName()) : '') + "!</h1><p class=\"sub center\">" + (t('saved')) + "</p>" + (summary()) + "\n    " + (nx ? ("<button class=\"btn2 main\" data-a=\"start\" data-v=\"" + (nx.morning) + "|" + (O.kind) + "|" + (nx.room) + "\">" + (esc(fill(t('nextRoom'), { r: nx.room }))) + "</button>") : '') + "\n    <p class=\"small\">" + (t(nx ? 'sendAll' : 'sendHint')) + "</p><a class=\"btn2 wa\" href=\"" + (esc(wa(G.hotelWa, msg))) + "\" target=\"_blank\" rel=\"noopener\">" + (IC.wa) + " " + (t('send')) + "</a>\n    <button class=\"btn2 line\" data-a=\"home\">" + (t('homeB')) + "</button>");
+}
+function orderedRooms() {
+    const date = mealDay(), out = [];
+    (G.days || []).forEach(d => {
+        const s = SENT[d.room + '|' + d.morning], o = d.order || {};
+        if (s) {
+            if (s.meal === O.meal && s.date === date)
+                out.push({ room: d.room, time: s.time, changed: s.changed });
+            return;
+        }
+        if (O.changed || !(o.items && o.items.length))
+            return;
+        if (isDinner() ? d.dinnerChosen === date : !d.dinnerChosen && o.service !== 'Dinner' && d.morning === date)
+            out.push({ room: d.room, time: o.time || '', changed: false });
+    });
+    return out.sort((a, b) => a.room - b.room);
+}
+function orderedText(list) {
+    const at = x => x.time ? t('atTime') + x.time : '', dt = day(mealDay()), tag = r => roomTag(r).toLowerCase();
+    if (!multi())
+        return dt + t('atTime') + O.time;
+    if (list.every(x => x.time === list[0].time))
+        return tag(joinList(list.map(x => x.room).filter((r, i, a) => a.indexOf(r) === i))) + ', ' + dt + at(list[0]);
+    return dt + ': ' + list.map(x => tag(x.room) + at(x)).join(', ');
 }
 const pickLine = (p, i) => ("" + (t('guest')) + " " + (i + 1) + " \u00B7 " + (esc(name(p.food, p.fv))) + " \u00B7 " + (esc(name(p.drink, p.dv))) + (notesOf(p, 'food').concat(notesOf(p, 'drink'), p.free.trim() ? [p.free.trim()] : []).length ? ' (' + esc(notesOf(p, 'food').concat(notesOf(p, 'drink'), p.free.trim() ? [p.free.trim()] : []).join(', ')) + ')' : ''));
 const summary = () => ("<div class=\"box gl\"><b>" + (esc(roomPre())) + (isDinner() ? t('din') : t('bf')) + " \u00B7 " + (esc(day(mealDay()))) + " \u00B7 " + (esc(O.time)) + "</b><br>" + (esc(placeName(O.loc))) + "<br>" + (O.picks.map(pickLine).join('<br>')) + "</div>");
@@ -722,7 +748,7 @@ async function save() {
     }
     O.saving = false;
     if (!r.ok) {
-        toast(t(r.message === 'busy' ? 'busy' : r.message === 'error' ? 'error' : 'closedNow'));
+        toast(t(r.message === 'busy' ? 'busy' : r.message === 'error' ? 'error' : r.message === 'menu' ? 'soldOut' : 'closedNow'));
         if (r.message !== 'busy' && r.message !== 'error')
             return load(true).then(() => { V.view = 'order'; draw(); });
         return draw();
@@ -730,6 +756,7 @@ async function save() {
     O.changed = !!r.changed;
     O.step = 'done';
     O.d.saved = true;
+    SENT[O.d.room + '|' + O.d.morning] = { meal: O.meal, date: mealDay(), time: O.time, changed: O.changed };
     window.scrollTo(0, 0);
     draw();
 }
