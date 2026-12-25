@@ -396,7 +396,7 @@ const run = (fn, ...a) => {
     if (fn === 'getPhotos')
         return Promise.resolve(window.NK_PHOTOS || {});
     const req = fn === 'saveGuest' ? fetch(API, { method: 'POST', body: JSON.stringify({ a: 'save', t: a[0], input: a[1] }) })
-        : fetch(API + '?a=get&t=' + encodeURIComponent(a[0]));
+        : fetch(API + '?a=get&t=' + encodeURIComponent(a[0]), { cache: 'no-store' });
     return req.then(r => { if (!r.ok)
         throw new Error('http ' + r.status); return r.json(); });
 };
@@ -501,13 +501,19 @@ const roomTag = r => fill(t('roomN'), { r });
 async function load(keepView) {
     if (!keepView)
         document.getElementById('app').innerHTML = '<div class="load">\u2026</div>';
+    const my = ++GEN;
+    let g;
     try {
-        G = joinRooms(await run('getGuest', TOKEN));
-        loadedAt = Date.now();
+        g = await run('getGuest', TOKEN);
     }
     catch (e) {
-        G = { ok: false, message: 'error' };
+        g = { ok: false, message: 'error' };
     }
+    if (my !== GEN)
+        return;
+    SIG = sigOf(g);
+    G = joinRooms(g);
+    loadedAt = Date.now();
     if (!keepView)
         V.view = 'home';
     O = null;
@@ -516,6 +522,93 @@ async function load(keepView) {
         run('getPhotos', TOKEN).then(p => { PH = p || {}; if (V.view === 'order' || V.view === 'menu')
             draw(); }).catch(() => { });
 }
+let GEN = 0, SIG = '', awayAt = 0, busyRefresh = false;
+const sigOf = g => JSON.stringify(Object.assign({}, g, { nowMin: 0 }));
+async function refresh() {
+    const away = awayAt ? Date.now() - awayAt : 0;
+    awayAt = 0;
+    if (!TOKEN || !G || busyRefresh || (O && O.saving) || Date.now() - loadedAt < 3000)
+        return;
+    if (!G.ok && G.message === 'error')
+        return load();
+    const my = GEN;
+    busyRefresh = true;
+    let g = null;
+    try {
+        g = await run('getGuest', TOKEN);
+    }
+    catch (e) { }
+    busyRefresh = false;
+    if (my !== GEN || !g || (!g.ok && g.message === 'error'))
+        return;
+    const ordering = O && O.step !== 'done';
+    if (API && away > 30 * 60000 && !ordering)
+        return location.reload();
+    const sig = sigOf(g), same = sig === SIG;
+    loadedAt = Date.now();
+    if (same) {
+        G.nowMin = g.nowMin;
+        if (!O && V.view === 'order')
+            draw();
+        return;
+    }
+    SIG = sig;
+    G = joinRooms(g);
+    if (!G.ok) {
+        O = null;
+        V.sheet = '';
+        return draw();
+    }
+    G.days.forEach(d => { if (SENT[d.room + '|' + d.morning])
+        d.saved = true; });
+    if (O)
+        keepOrder(ordering);
+    draw();
+}
+function keepOrder(ordering) {
+    const d = dayOf(O.d.morning, O.d.room);
+    if (!ordering) {
+        if (d)
+            O.d = d;
+        return;
+    }
+    const open = d && (O.kind === 'bf' ? d.breakfastOpen : O.kind === 'same' ? d.sameOpen : d.dinnerOpen);
+    if (!open || d.pax !== O.d.pax) {
+        O = null;
+        if (!open)
+            toast(t('closedNow'));
+        return;
+    }
+    O.d = d;
+    const has = (list, c) => !c || list.some(i => i.code === c);
+    let gone = -1;
+    O.picks.forEach((p, i) => [['food', 'fv', foods()], ['drink', 'dv', drinks()]].forEach(([k, v, list]) => {
+        if (has(list, p[k]))
+            return;
+        p[k] = p[v] = '';
+        Object.keys(p.ch).forEach(x => { if (x.startsWith(k + '|'))
+            delete p.ch[x]; });
+        if (gone < 0)
+            gone = i;
+    }));
+    if (O.time && !slotsNow().includes(O.time)) {
+        O.time = '';
+        if (O.step === 'sure')
+            O.step = 'time';
+    }
+    if (gone >= 0) {
+        O.step = 'menu';
+        O.g = gone;
+        toast(t('soldOut'));
+    }
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden')
+    awayAt = Date.now();
+else
+    refresh(); });
+window.addEventListener('pageshow', e => { if (e.persisted)
+    refresh(); });
+window.addEventListener('online', () => refresh());
 const langSwitch = () => ("<div class=\"lang gl\" role=\"group\" aria-label=\"" + (lang === 'id' ? 'Bahasa' : 'Language') + "\"><button data-a=\"lang\" data-v=\"id\" class=\"" + (lang === 'id' ? 'on' : '') + "\" aria-pressed=\"" + (lang === 'id') + "\">ID</button><button data-a=\"lang\" data-v=\"en\" class=\"" + (lang === 'en' ? 'on' : '') + "\" aria-pressed=\"" + (lang === 'en') + "\">EN</button></div>");
 const logo = () => ("<div class=\"logo\" role=\"img\" aria-label=\"Ndalem Kemetiran Malioboro\">" + (IMG ? ("<img class=\"m\" src=\"" + (IMG) + "nk-mark-ink.png\" alt=\"\"><img class=\"w\" src=\"" + (IMG) + "nk-wordmark-ink.png\" alt=\"\">") : '<span class="tx">Ndalem Kemetiran<br>Malioboro</span>') + "</div>");
 const backBtn = (to, label) => ("<button class=\"back\" data-a=\"go\" data-v=\"" + (to) + "\"><span aria-hidden=\"true\">\u2039</span> " + (esc(label || t('back'))) + "</button>");
@@ -731,6 +824,7 @@ const summary = () => ("<div class=\"box gl\"><b>" + (esc(roomPre())) + (isDinne
 async function save() {
     if (O.saving)
         return;
+    GEN++;
     O.saving = true;
     window.scrollTo(0, 0);
     draw();
